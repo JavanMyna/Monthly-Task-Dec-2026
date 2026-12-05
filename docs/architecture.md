@@ -1,6 +1,6 @@
 # mynarcOS — Architecture
 
-Status: **planned architecture; implementation pending.** File paths below are the intended structure; none should be treated as existing until verified on the branch.
+Status: **implemented and locally verified 2026-12-05; not deployed.** The structure below matches branch `feat/mynarcos-portfolio` through commit `afdf4c1`. The only unmet architecture dependency is Cloudflare Pages authentication, so no production URL exists.
 
 ## 1. Summary
 
@@ -50,7 +50,7 @@ Astro 7 uses Vite 8, which the Tailwind 4.3 Vite plugin supports. `lucide-astro`
 | `.node-version` | `26.13.0` |
 | `.gitignore` | deps, `.astro`, `dist`, `.env*`, Wrangler state, Playwright/audit output |
 | `playwright.config.ts` | Chromium, base URL `http://127.0.0.1:4321`, preview webServer |
-| `README.md` | rewritten project README (not by this docs scope) |
+| `README.md` | project README |
 
 npm scripts:
 
@@ -131,6 +131,12 @@ tests/
 docs/
   asset-licenses/
     myta-catalogue.txt
+    gamefest-hero.txt
+    inter.txt
+    space-grotesk.txt
+    jetbrains-mono.txt
+    press-start-2p.txt
+  screenshots/
 ```
 
 ## 5. Data contracts
@@ -198,9 +204,9 @@ export interface TimelineEntry {
 
 ## 11. Cloudflare Pages deployment runbook (exact)
 
-Current account state: Wrangler `4.130.0` installed but **not authenticated**; no Cloudflare session available at specification time. Use **Git integration**, not Direct Upload. Do not create temporary accounts, switch to Workers, touch `javanmyna.fyi` DNS, Safe2Save, Jess or any existing project.
+Current account state: Wrangler `4.130.0` is **signed out**; `wrangler whoami` reports no user. An available browser was redirected to `https://dash.cloudflare.com/login`; no authorized user-session relay is available. No login was attempted, and **no Pages project, hostname or deployment ID exists**. Use **Git integration**, not Direct Upload. Do not create temporary accounts, switch to Workers, touch `javanmyna.fyi` DNS, Safe2Save, Jess or any existing project.
 
-1. Confirm the feature branch is pushed: `git push -u origin feat/mynarcos-portfolio`. Do not merge `main`.
+1. The feature branch is pushed: `origin/feat/mynarcos-portfolio` tracks through `afdf4c1`. Do not merge `main`.
 2. Cloudflare dashboard → **Workers & Pages** → **Create application** → **Continue to Pages** → **Import existing Git repository**.
 3. GitHub → authorize **only** `JavanMyna/Monthly-Task-Dec-2026`.
 4. Project name: **`mynarcos-workbench`**; if unavailable use **`javanmyna-mynarcos-workbench`** and record the actual assigned hostname.
@@ -224,10 +230,10 @@ If login/authorization cannot be completed: stop only deployment work, leave F13
 
 - Cloudflare auth unavailable → R7/F13 blocked until owner authorization.
 - LinkedIn contents not independently inspectable → R4 partially unverified, documented.
-- GameFest licence pending → screenshot-only preview, no source/asset import.
+- GameFest repository has no LICENSE file (HTTP 404) → attributed editorial screenshot only, no source/asset import.
 - Pinned package versions may drift; substitute the newest stable compatible version in the same major, keep TypeScript within checker-declared peers, document exact resolved versions, never bypass peer errors.
 - Static host: no server-side contact form, no uptime/backend claims.
 
 ## 13. Status
 
-All implementation, testing and deployment items are **pending**. Architecture becomes factual only as the code lands and is verified; deviations must be recorded in `findings.md` and `docs/architecture.md`.
+Implementation and local verification are complete: `npm ci`, `npm run check` (35 files, 0 diagnostics), `npm run build` (1 static page) and 52 Playwright tests passed on the final application commits `be12a68`/`afdf4c1`; the feature branch is pushed. Deployment remains blocked at Cloudflare authentication, so no production URL exists. Deviations and residual limits are recorded in `findings.md` and `docs/testing.md`.

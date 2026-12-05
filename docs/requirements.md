@@ -1,6 +1,6 @@
 # mynarcOS — Requirements
 
-Status: **specification established 2026-12-05; implementation and verification pending.** All status statements in this file describe the approved specification, not observed results. Evidence is recorded in `docs/testing.md`, `done.md` and `findings.md`.
+Status: **implemented and locally verified 2026-12-05; HTTPS deployment blocked; LinkedIn independently unverified.** The requirements below are the shipped contract. Evidence is recorded in `docs/testing.md`, `done.md` and `findings.md`.
 
 ## 1. Project identity
 
@@ -104,7 +104,7 @@ All public claims must be traceable. Source annotations are provenance, not a cl
 - Team credit required; do not claim sole authorship or others' wheel/statistics work
 - Implementation: ES modules, Firebase-backed event state, validated admin workflows, targeted updates
 - Required preview asset: a capture of only `.home-hero` on the unauthenticated demo at 1365px width, observed crop 1200×513, with no personal data; attributed editorial preview, **not** an asset licence grant
-- GameFest MIT licence is **pending**, so: no source import, no bundled fonts, no standalone logos, no historical participant screenshots
+- GameFest repository has **no LICENSE file** (checked 2026-12-05; raw LICENSE returned HTTP 404), so: no source import, no bundled fonts, no standalone logos, no historical participant screenshots
 
 **Contingency:** only if one selected demo is genuinely unavailable in a browser, replace that one entry with **Jess Boubie Craft** (`id: 'jess-boubie-craft'`, period 2026, role Designer & developer · client website, status Live, repository `https://github.com/JavanMyna/jess-boubie-craft`, demo `https://jessboubiecraft.com/`, technologies HTML/CSS/JS/Cloudflare Workers, implementation static browser pages via Cloudflare Static Assets). Create an original neutral catalogue-flow SVG thumbnail (`src/assets/projects/jess-illustration.png`, caption **Project illustration**) with no real products, prices, logo, client name, contacts or proprietary pictures. Reverify the repo/README/source/rendered catalogue first. Never use paused Safe2Save as fallback; never add a third card when both primary demos work.
 
@@ -150,10 +150,10 @@ Version labels are storytelling markers, not historical software releases. No in
 
 ## 6. Open dependencies and blockers
 
-- Cloudflare authentication unavailable at specification time (Wrangler 4.130.0 installed, not authenticated). Deployment scope stays open until an authorized dashboard session exists.
-- LinkedIn page contents are behind a sign-in wall; the link is included as owner-supplied and must be reported as independently unverified.
-- GameFest licence is pending; only an attributed screenshot preview may be used.
-- GitHub Issues API confirmed disabled on the target with zero issues/milestones; the full local register in `docs/project-tracking.md` is authoritative. Issues must not be enabled.
+- Cloudflare authentication unavailable: Wrangler 4.130.0 signed out; an available browser redirected to the login wall and no authorized user-session relay exists. No Pages project or URL exists; F13 remains open.
+- LinkedIn page contents are behind an auth/anti-bot wall (HTTP 999); the link is owner-supplied and reported as independently unverified.
+- GameFest has no LICENSE file; only an attributed screenshot preview is used.
+- GitHub Issues confirmed disabled on the target with zero issues/milestones; the local register in `docs/project-tracking.md` is authoritative. Issues must not be enabled.
 
 ## 7. Related documents
 
@@ -162,5 +162,6 @@ Version labels are storytelling markers, not historical software releases. No in
 - `docs/architecture.md` — stack, file structure, data contracts, deployment runbook
 - `docs/acceptance-criteria.md` — concrete pass conditions per scope
 - `docs/testing.md` — test plan, commands, matrices
-- `docs/project-tracking.md` — 14-scope register and milestone/label state
+- `docs/project-tracking.md` — 14-scope register, milestones and remote issue state
+- `docs/submission-pr.md` — prepared upstream submission, evidence and blockers
 - `done.md`, `findings.md` — status/evidence and provenance/decision record

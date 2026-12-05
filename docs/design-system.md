@@ -1,6 +1,6 @@
 # mynarcOS — Design System
 
-Status: **approved specification; implementation pending.** Nothing here is a claim that a style has been rendered or measured. Visual evidence will be recorded in `docs/testing.md` and `docs/screenshots/`.
+Status: **implemented and visually verified 2026-12-05.** Both palettes, layout shells and the workbench shipped; the selected captures in `docs/screenshots/` and the full 12-case matrix were inspected. Automated results and residual limits are in `docs/testing.md`.
 
 ## 1. Identity and principles
 
@@ -31,7 +31,7 @@ Light text goes on filled red CTAs; small red body copy is not used on dark surf
 | Interactive border | `#A4777B` | `#8A7169` |
 | Success | `#97B79A` | `#2C6847` |
 
-Illustration face shades derive from the same material palette (warm wood, paper, metal, red accent), not unrelated UI accent colors. If an actual AA check fails a pairing, use primary text on the current surface rather than weakening the contrast goal.
+Illustration face shades derive from the same material palette (warm wood, paper, metal, red accent), not unrelated UI accent colors. Calculated contrast across every surface passes: all text pairs ≥4.5:1 (dark minimum 6.06; light minimum 5.23) and functional interactive borders ≥3:1 (dark 4.46; light 3.60). CTA text on filled red is 5.11 dark / 7.13 light. Decorative borders carry no control affordance and no contrast claim.
 
 ## 3. Typography
 

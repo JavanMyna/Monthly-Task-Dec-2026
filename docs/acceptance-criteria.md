@@ -1,6 +1,6 @@
 # mynarcOS — Acceptance Criteria
 
-Status: **criteria defined; none yet demonstrated.** Every scope starts `pending`. A criterion is satisfied only by observed evidence recorded in `docs/testing.md`, `done.md` or the scope register; code generation alone does not close anything. Automated axe is not a WCAG certification.
+Status: **criteria exercised against the final implementation on 2026-12-05.** **12/14 scopes fully verified; F7 partial (LinkedIn HTTP 999); F13 blocked (Cloudflare authentication).** A criterion is satisfied only by observed evidence recorded in `docs/testing.md`, `done.md` or the scope register. Automated axe is not a WCAG certification.
 
 ## 1. Requirement traceability
 
@@ -125,16 +125,37 @@ Status: **criteria defined; none yet demonstrated.** Every scope starts `pending
 - `docs/submission-pr.md` prepared with title **December 2026: mynarcOS — The Builder's Workbench**, owner/target, source branch, real deployment link if any, four-section/two-project checklist, screenshot links, verification results and blockers.
 - No upstream PR created; no invented issue numbers; progress calculation reproducible as fully verified scopes / 14 × 100.
 
-## 3. Global release gates
+## 3. Final outcome snapshot (2026-12-05)
 
-A release claim requires all of:
+| Scope | Outcome | Evidence |
+| --- | --- | --- |
+| F1 | verified | source ledger; preserved assignment; audits |
+| F2 | verified | `npm ci`; check 35/0/0/0; build 1 static page |
+| F3 | verified | both palettes; 12-case matrix; axe found 0 violations; Lighthouse accessibility 100 |
+| F4 | verified | navigation/CTA/Back/active-path/mobile-keyboard/clock tests |
+| F5 | verified | shipped factual profile and skill groups; final checks |
+| F6 | verified | both cards; dialog focus/close/backdrop/360px tests |
+| F7 | **partial** | GitHub/email/personal-world verified; LinkedIn HTTP 999 unverified |
+| F8 | verified | all five workbench controls touch/keyboard; mapped hashes |
+| F9 | verified | first paint, persistence, storage failure, cross-tab, opposite-OS |
+| F10 | verified | eight static chronological entries |
+| F11 | verified | 52 Playwright tests; matrix inspected; axe no violations |
+| F12 | verified | metadata-clean assets; 44/0/1 links; Lighthouse 93/100/100/100 |
+| F13 | **blocked** | Wrangler signed out; dashboard login wall; no Pages project |
+| F14 | verified | docs + submission prepared; README final; no PR |
+
+Progress: **12/14 = 85.7%**; F7 and F13 count zero. Local application verification is complete; official R7 (HTTPS deployment) remains unmet.
+
+## 4. Global release gates
+
+A **release** claim requires all of:
 
 1. `npm ci && npm run check && npm run build` observed passing on the final edit batch.
 2. All four Playwright specs passing on built output.
 3. Link audit printed with no proven broken destinations and unverifiable targets separated.
 4. Lighthouse artifact with recorded metrics.
 5. Visual inspection of the 12-case matrix and retained screenshots.
-6. Deployment proof at a real HTTPS URL, or F13 explicitly open.
+6. Deployment proof at a real HTTPS URL; without it F13 stays open and the upstream submission is incomplete.
 7. External independent checks recorded honestly (LinkedIn unverified; demos inspected as visitors).
 
 No login, account, form submission, Firestore/Supabase write, tournament operation or email delivery test is authorized.

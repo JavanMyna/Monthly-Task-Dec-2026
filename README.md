@@ -1,47 +1,107 @@
-# 🚀 Personal Developer Portfolio
+# mynarcOS — The Builder’s Workbench
 
-### 🎯 Objective
-Build and deploy your own personal developer portfolio! It is time to build a site that represents **you** - something you can put on your resume and LinkedIn for future internship applications.
+A professional portfolio for **Fredricko Emmory Pinso / JavanMyna**, a Computer Science (Intelligent Computing) undergraduate at Universiti Sains Malaysia.
 
-Unlike last month, **the tech stack is open**. You have creative and technical freedom to build this however you see fit.
+An ordinary desk becomes a way to explore: laptop for projects, notebook for biography, toolbox for tools, envelope for contact, and a lamp that changes the whole workspace’s theme.
 
----
+**Source:** [JavanMyna/Monthly-Task-Dec-2026](https://github.com/JavanMyna/Monthly-Task-Dec-2026/tree/feat/mynarcos-portfolio)  
+**Release branch:** `feat/mynarcos-portfolio`  
+**Hosting:** Cloudflare Pages Git integration is blocked on account authentication. No production URL is claimed. The upstream submission PR is prepared, not created.
 
-### 🛠️ Tech Stack & Infrastructure Rules
-* **Framework:** Anything goes! Stick with **Astro** (recommended for speed and content collections), try **React / Next.js / Vue**, or go pure **HTML/CSS/JS**. 
-* **Styling:** Vanilla CSS, Tailwind CSS, Bootstrap, or any UI library you prefer.
-* **Hosting:** **Cloudflare Pages/Workers** is strongly recommended so you stay sharp on our society's deployment pipeline, though Vercel, Netlify, or GitHub Pages are also accepted.
-* **Domain:** Any free subdomain (`.pages.dev`, `.vercel.app`, `.github.io`) or a custom domain if you own one (pro tip: check out the *GitHub Student Developer Pack* using your USM student email for free domain credits!).
+## The workspace
 
----
+![Desktop dark workspace](docs/screenshots/desktop-dark-1440.png)
 
-### 📋 Core Requirements
-Your portfolio does not need to be massive, but it **must** include these four sections:
+![Mobile light workspace](docs/screenshots/mobile-light-390.png)
 
-1. **Hero / Introduction:** Who you are, what you study/do, and a clear call-to-action (e.g., "View Projects" or "Contact Me").
-2. **About & Tech Stack:** A brief bio alongside the programming languages, frameworks, and tools you know (feel free to include Astro & Cloudflare now!).
-3. **Projects Showcase:** Feature at least **2 projects**. Include your Month 1 Event Teaser site, hackathon builds, coursework assignments, or personal experiments. Each project should have:
-   * A short description of what it does.
-   * Tech stack tags.
-   * Links to the **GitHub Repo** and **Live Demo**.
-4. **Contact / Socials:** Links to your GitHub, LinkedIn, and email so recruiters or teammates can reach you.
+The visual language borrows from a builder’s desk, not a simulated operating system. Warm wood, paper, restrained red, technical rules, and readable typography connect the original isometric illustration to the rest of the page. No boot sequence, fake terminal output, or essential content hidden behind objects.
 
----
+### Features
 
-### 🌟 Bonus Challenges (Optional)
-Try adding one or more of these:
-* **Dark / Light Mode Toggle:** Persist the user's theme preference using `localStorage`.
-* **Working Contact Form:** Wire up a real form using Firebase Firestore, Formspree, or Web3Forms so visitors can message you directly without opening their email client.
-* **Responsive Polish:** Test your site on mobile viewports—make sure no text overflows and your navbar collapses cleanly into a mobile menu.
-* **Custom Domain Setup:** Hook up a custom domain via Cloudflare DNS and ensure HTTPS is active.
+- Six sections: Home, About, Projects, Toolbox, Timeline, Contact.
+- Original inline SVG workbench with native, keyboard-accessible object controls.
+- Light and dark themes shared by the lamp and header control; OS defaults, persistence, and cross-tab synchronization.
+- Two evidence-backed builds: **MytaCatalogue** and the team-built **GameFest TETR.IO Showdown**.
+- Native project dialogs with direct repository/demo links, focus restoration, and mobile scrolling.
+- Static, readable content without JavaScript; no analytics, backend, contact form, or client framework.
+- Self-hosted fonts and responsive AVIF/WebP project previews.
 
----
+## Run locally
 
-### 📦 Submission Checklist
-Before dropping your link in the submission channel, verify the following:
-- [ ] Code is hosted in a public GitHub repository with a clean `README.md`.
-- [ ] All placeholder text ("Lorem ipsum") and broken links are removed.
-- [ ] Images are compressed/optimized so the site loads fast.
-- [ ] Live deployment URL is accessible and loads over `https://`.
+Node **26.13.0** is pinned in `.node-version`.
 
-Remember to make a pull request to submit your monthly task!
+```sh
+npm ci
+npm run dev
+```
+
+| Command | Purpose |
+| --- | --- |
+| `npm run check` | Astro and strict TypeScript diagnostics |
+| `npm run build` | Static production output in `dist/` |
+| `npm run preview` | Preview the built site |
+| `npm test` | Focused Chromium/axe browser specs; build first |
+| `npm run test:links -- http://127.0.0.1:4321` | Bounded rendered-link audit; preview must be running |
+| `npm run test:perf -- http://127.0.0.1:4321` | One-page mobile Lighthouse audit; preview must be running |
+
+For browser tests, first run `npx playwright install chromium`. Test configuration starts one static preview and does not rebuild per case. [Testing evidence and limitations](docs/testing.md) records actual results, browser/environment, screenshots, and measurements; axe is not a WCAG certification.
+
+## Stack
+
+Astro **7.4.14**, Tailwind CSS/Vite plugin **4.3.5**, TypeScript **6.0.3**, and `@lucide/astro` **1.88.0**. Verification uses Astro Check **0.9.12**, Playwright **1.65.2**, axe Playwright **4.14.1**, Lighthouse **13.7.0**, and Sharp **0.35.6**.
+
+Self-hosted Space Grotesk, Inter, JetBrains Mono, and Press Start 2P **5.3.0** provide display, body, utility, and short version accents. Exact dependencies are locked; no server adapter or hydrated application framework is required.
+
+```text
+src/
+  assets/          Original scene/social SVG and genuine project previews
+  components/      Layout, six sections, project UI, workbench
+  data/            Typed profile, navigation, projects, skills, timeline
+  layouts/         Static document and metadata
+  pages/           Single entry page
+  scripts/         Theme, navigation, clock, native dialog enhancement
+  styles/          Responsive tokens and visual system
+public/            Favicon and generated social image
+scripts/           Link and Lighthouse audits
+tests/e2e/         Four focused browser specs
+docs/              Requirements, architecture, evidence, scope register
+```
+
+## Cloudflare Pages deployment
+
+Create a **separate Git-integrated Pages project**. Do not use Direct Upload or modify existing domains/projects.
+
+1. Sign in to Cloudflare → Workers & Pages → Create application → Continue to Pages → Import existing Git repository.
+2. Connect GitHub and authorize **only** `JavanMyna/Monthly-Task-Dec-2026`.
+3. Name the project `mynarcos-workbench` (fallback: `javanmyna-mynarcos-workbench`).
+4. Production branch: `feat/mynarcos-portfolio`; root directory: repository root; preset: Astro.
+5. Build command: `npm run build`; output directory: `dist`; build system: v3; environment: `NODE_VERSION=26.13.0`.
+6. Inspect the actual assigned HTTPS deployment on mobile and desktop, including themes, navigation, dialogs, and links.
+7. Only then set `PUBLIC_SITE_URL` to that confirmed HTTPS origin, rebuild, and verify canonical/Open Graph URLs.
+
+Without `PUBLIC_SITE_URL`, no canonical or invented absolute social URL is emitted. No adapter, functions, account IDs, or tokens belong in this repository. [Architecture and deployment runbook](docs/architecture.md) contains the complete handover.
+
+## Content and credits
+
+- Biography and early timeline use owner-published résumé/MytaCatalogue statements, not independently verified credentials. Current CS Society involvement has a [public society profile](https://cssocietyusm.com/about/fredricko-emmory-pinso/).
+- **MytaCatalogue** concept sketch: JavanMyna, [source repository](https://github.com/JavanMyna/myta-catalogue), [preserved MIT notice](docs/asset-licenses/myta-catalogue.txt). Its AI-assisted development process is acknowledged.
+- **GameFest** preview: fresh unauthenticated crop of the public event hero, credited to the GameFest team. Editorial preview only; no software/asset licence grant is implied. No participant records or standalone team assets were imported. Personal contributions are separated from team work.
+- Workbench, favicon, and social illustration are original for mynarcOS. Font notices are preserved in [asset licences](docs/asset-licenses/).
+- The owner-supplied LinkedIn URL is included. Its sign-in wall prevents independent public verification; email is a sourced `mailto`, not a delivery test.
+
+See [findings and source ledger](findings.md). The [original assignment](docs/official-task.md) is preserved verbatim.
+
+## Official-compliance status
+
+| Requirement | Delivery / evidence |
+| --- | --- |
+| Hero and CTA | Real identity, current studies, Projects and Contact anchors |
+| Biography and skills | Factual profile, education/experience/awards, evidence-backed skill groups |
+| Two projects | Description, stack, role/status, public repositories, browser-checked demos |
+| GitHub / LinkedIn / email | Correct sourced hrefs; LinkedIn independently unverified |
+| Public source and clean README | Feature branch in public target fork; local scope register |
+| Optimized images | Genuine previews through Astro’s responsive image pipeline |
+| HTTPS portfolio deployment | **Blocked:** Cloudflare sign-in/repository authorization required |
+| Upstream submission PR | **Prepared only:** owner review required; not created |
+
+The [14-scope register](docs/project-tracking.md), [completion report](done.md), and [prepared submission](docs/submission-pr.md) distinguish verified completion from partial or blocked acceptance. GitHub Issues remain disabled: **zero issues created or closed remotely**.

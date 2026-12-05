@@ -1,6 +1,6 @@
 # mynarcOS — Project Tracking
 
-Status: **local register authoritative. All scopes pending.**
+Status: **final local verification 2026-12-05. 12/14 scopes fully verified; F7 partial; F13 blocked.**
 
 ## 1. Remote issue state
 
@@ -9,21 +9,23 @@ Verified on the target fork `JavanMyna/Monthly-Task-Dec-2026`:
 - GitHub Issues: **disabled**
 - Existing issues: **0**
 - Existing milestones: **0**
-- No labels created
-- No remote issues created or closed
+- Remote issues created/closed by this work: **0/0**
+- Remote milestones created: **0**
+- No labels created remotely
+- Issues were not enabled
 
-Issues must **not** be enabled automatically. Scope IDs `F1`–`F14` are local stable identifiers, **not GitHub issue numbers**. If the owner later enables Issues, create the four milestones, the missing labels and all fourteen issues in the target fork only, using the bodies below verbatim. Permission failure keeps this local register as the fallback; it does not abandon tracking.
+Scope IDs `F1`–`F14` are local stable identifiers, **not GitHub issue numbers**. This file is the authoritative register. If Issues are enabled later, create the four milestones, labels and issues in the target fork only from these bodies.
 
 ## 2. Milestones
 
-| Milestone | Scopes |
-| --- | --- |
-| M1 · Foundation | F1, F2, F3 |
-| M2 · Core Portfolio | F4, F5, F6, F7 |
-| M3 · Creative Identity | F8, F9, F10 |
-| M4 · Quality & Submission | F11, F12, F13, F14 |
+| Milestone | Scopes | Status |
+| --- | --- | --- |
+| M1 · Foundation | F1, F2, F3 | 3/3 verified |
+| M2 · Core Portfolio | F4, F5, F6, F7 | 3/4 verified; F7 partial |
+| M3 · Creative Identity | F8, F9, F10 | 3/3 verified |
+| M4 · Quality & Submission | F11, F12, F13, F14 | 3/4 verified; F13 blocked |
 
-## 3. Labels (create only if remote Issues is enabled)
+## 3. Labels (remote creation not performed)
 
 `priority: essential`, `type: feature`, `type: infrastructure`, `type: documentation`, `type: testing`, `type: design`.
 
@@ -31,53 +33,53 @@ Issues must **not** be enabled automatically. Scope IDs `F1`–`F14` are local s
 
 | ID | Milestone | Title | Type | Depends on | Status |
 | --- | --- | --- | --- | --- | --- |
-| F1 | M1 | Import and audit existing portfolio content and assets | documentation | — | pending |
-| F2 | M1 | Initialize Astro, Tailwind CSS and TypeScript | infrastructure | F1 | pending |
-| F3 | M1 | Establish mynarcOS design system and reusable components | design | F2 | pending |
-| F4 | M2 | Implement OS layout, navigation and hero | feature | F3 | pending |
-| F5 | M2 | Implement About and Toolbox | feature | F1, F3 | pending |
-| F6 | M2 | Implement Projects Showcase and inspector | feature | F1, F3, F4 | pending |
-| F7 | M2 | Implement Contact and social links | feature | F1, F3 | pending |
-| F8 | M3 | Implement interactive isometric workbench | design | F3, F4, F9 contract | pending |
-| F9 | M3 | Implement persistent light/dark theme | feature | F3, F4; integrate F8 | pending |
-| F10 | M3 | Implement System Changelog timeline | feature | F1, F3 | pending |
-| F11 | M4 | Verify responsiveness and accessibility | testing | F4–F10 | pending |
-| F12 | M4 | Optimize assets, performance and links | testing | F6, F8, F9, F11 | pending |
-| F13 | M4 | Configure and verify Cloudflare Pages deployment | infrastructure | F2, F11, F12, auth | pending |
-| F14 | M4 | Finalize documentation and prepare submission PR | documentation | all scopes assessed | pending |
+| F1 | M1 | Import and audit existing portfolio content and assets | documentation | — | verified |
+| F2 | M1 | Initialize Astro, Tailwind CSS and TypeScript | infrastructure | F1 | verified |
+| F3 | M1 | Establish mynarcOS design system and reusable components | design | F2 | verified |
+| F4 | M2 | Implement OS layout, navigation and hero | feature | F3 | verified |
+| F5 | M2 | Implement About and Toolbox | feature | F1, F3 | verified |
+| F6 | M2 | Implement Projects Showcase and inspector | feature | F1, F3, F4 | verified |
+| F7 | M2 | Implement Contact and social links | feature | F1, F3 | **partial** |
+| F8 | M3 | Implement interactive isometric workbench | design | F3, F4, F9 contract | verified |
+| F9 | M3 | Implement persistent light/dark theme | feature | F3, F4; integrate F8 | verified |
+| F10 | M3 | Implement System Changelog timeline | feature | F1, F3 | verified |
+| F11 | M4 | Verify responsiveness and accessibility | testing | F4–F10 | verified |
+| F12 | M4 | Optimize assets, performance and links | testing | F6, F8, F9, F11 | verified |
+| F13 | M4 | Configure and verify Cloudflare Pages deployment | infrastructure | F2, F11, F12, auth | **blocked** |
+| F14 | M4 | Finalize documentation and prepare submission PR | documentation | all scopes assessed | verified |
 
 ## 5. Scope bodies
 
-Each body follows the required structure: Objective, Relevant official requirement, Implementation scope, Task checklist, Acceptance criteria, Dependencies, Priority, Evidence/status. Requirement codes R1–R8 refer to `docs/requirements.md` §2; B1–B10 to §3.
+Requirement codes R1–R8 refer to `docs/requirements.md` §2; B1–B10 to §3.
 
 ---
 
 ### F1 · Foundation · Import and audit existing portfolio content and assets
 
-**Objective.** Establish an audited, provenance-backed content base for mynarcOS and preserve the official assignment, before any UI migration.
+**Objective.** Establish an audited, provenance-backed content base and preserve the official assignment.
 
-**Relevant official requirement.** R1–R6 content and link claims; documentation. Brief: B9.
+**Relevant official requirement.** R1–R6 content/link claims; B9.
 
-**Implementation scope.** Approach step 1 (preserve assignment and establish ownership); Approach step 4 (factual content decisions); verified-content and featured-project records in `docs/requirements.md`; source ledger in `findings.md`.
+**Implementation scope.** Preserve assignment; audit owner-published sources; select two projects; record privacy and asset boundaries.
 
 **Task checklist.**
 
-- [ ] Re-read repository status, branch, remotes and any root instructions; preserve existing user changes.
-- [ ] Create/use `feat/mynarcos-portfolio` without force/reset/rebase; keep `main` unmerged.
+- [x] Re-read repository status, branch, remotes and root instructions; preserve existing user changes.
+- [x] Use `feat/mynarcos-portfolio` without force/reset/rebase; keep `main` unmerged.
 - [x] Copy the original `README.md` verbatim to `docs/official-task.md`.
 - [x] Record identity, education, experience, awards, skills, project, link and asset provenance in the source ledger.
-- [ ] Audit the public résumé, MytaCatalogue, GameFest and CS Society sources against the recorded facts.
-- [ ] Confirm both selected project records have source evidence (repository, README, commits, demo).
-- [ ] Record privacy exclusions and stale content that must not be migrated.
+- [x] Audit the public résumé, MytaCatalogue, GameFest and CS Society sources against the recorded facts.
+- [x] Confirm both selected project records have source evidence (repository, README, commits, demo).
+- [x] Record privacy exclusions and stale content that must not be migrated.
 - [x] Establish the requirements/design/architecture/acceptance/testing documents and this register.
 
-**Acceptance criteria.** Source ledger exists with a source and verification level per claim; no invented claims; no phone, address or referee data migrated; both selected projects have evidence; official README preserved verbatim.
+**Acceptance criteria.** Source ledger with a source and verification level per claim; no invented claims; no phone/address/referee data migrated; both projects evidenced; official README preserved verbatim.
 
 **Dependencies.** None.
 
 **Priority.** essential.
 
-**Evidence/status.** pending. Partial evidence: `docs/official-task.md` preserved; `findings.md` source ledger and `docs/requirements.md` facts recorded. No content audit or branch check has been reported complete.
+**Evidence/status.** **verified.** `docs/official-task.md` is byte-identical to the original README; `findings.md` §2 carries the ledger; both repos/demos returned 200 and rendered publicly. Commit `4e42138` established scope docs; `be12a68` shipped content.
 
 ---
 
@@ -85,55 +87,55 @@ Each body follows the required structure: Objective, Relevant official requireme
 
 **Objective.** Create the pinned, static Astro foundation and reproducible npm workflow.
 
-**Relevant official requirement.** R5 public source/reproducible repo; R7 deployable static output.
+**Relevant official requirement.** R5 public/reproducible source; R7 deployable static output.
 
-**Implementation scope.** Approach step 2.
+**Implementation scope.** Pinned dependencies, static config, strict TypeScript, scripts, lockfile, Node pin and typed data modules.
 
 **Task checklist.**
 
-- [ ] Create `package.json` (`mynarcos-workbench`, `1.0.0`, private, module), `package-lock.json`, `astro.config.mjs`, `tsconfig.json` extending `astro/tsconfigs/strict`.
-- [ ] Add `.node-version` with `26.13.0`.
-- [ ] Add `.gitignore` for dependencies, `.astro`, `dist`, `.env*`, Wrangler state, Playwright output, generated audit artifacts.
-- [ ] Install exact runtime/build and development versions listed in `docs/architecture.md` §2 without `--force`/`--legacy-peer-deps`.
-- [ ] Configure `output: 'static'`, Tailwind Vite plugin and `@import 'tailwindcss'`; no `@astrojs/tailwind`, adapter, React or hydration.
-- [ ] Define the npm scripts for dev/check/build/preview/test/link/perf.
-- [ ] Create typed data modules `src/data/profile.ts`, `projects.ts`, `skills.ts`, `timeline.ts`, `navigation.ts` with the published contracts.
-- [ ] Verify `npm ci`, `npm run check`, `npm run build` on the initialized tree.
+- [x] Create `package.json` (`mynarcos-workbench`, `1.0.0`, private, module), `package-lock.json`, `astro.config.mjs`, `tsconfig.json` extending `astro/tsconfigs/strict`.
+- [x] Add `.node-version` with `26.13.0`.
+- [x] Add `.gitignore` for dependencies, `.astro`, `dist`, `.env*`, Wrangler state, Playwright/audit output.
+- [x] Install the exact listed versions without `--force`/`--legacy-peer-deps`.
+- [x] Configure `output: 'static'`, Tailwind Vite plugin and `@import 'tailwindcss'`; no adapter/React/hydration.
+- [x] Define dev/check/build/preview/test/link/perf scripts.
+- [x] Create typed data modules `profile.ts`, `projects.ts`, `skills.ts`, `timeline.ts`, `navigation.ts`.
+- [x] Verify `npm ci`, `npm run check`, `npm run build`.
 
-**Acceptance criteria.** `npm ci`, `npm run check`, `npm run build` succeed; static output has no backend adapter or hydrated framework; versions/peer constraints as pinned and documented.
+**Acceptance criteria.** `npm ci`, check and build succeed; static output with no backend adapter or hydrated framework; pinned versions documented.
 
 **Dependencies.** F1.
 
 **Priority.** essential.
 
-**Evidence/status.** pending.
+**Evidence/status.** **verified.** `npm ci` passed; `npm run check` 35 files/0 errors/0 warnings/0 hints; `npm run build` produced 1 static page. Foundation commit `54fa24d`.
 
 ---
 
 ### F3 · Foundation · Establish mynarcOS design system and reusable components
 
-**Objective.** Implement both palettes, typography, spacing, borders, controls and shared patterns so sections share one intentional identity.
+**Objective.** Implement both palettes, typography, spacing, borders, controls and shared patterns.
 
 **Relevant official requirement.** R2 presentation; B1/B3.
 
-**Implementation scope.** Approach step 3; `docs/design-system.md`.
+**Implementation scope.** Token CSS, self-hosted fonts, layout shells, shared UI components and contrast/focus treatment.
 
 **Task checklist.**
 
-- [ ] Create `src/styles/global.css` with both token palettes, spacing/radii scales, focus and control styles.
-- [ ] Define Latin-only `@font-face` entries for Space Grotesk, Inter and JetBrains Mono from verified package assets; import Press Start 2P `latin-400.css`; swap/preload rules.
-- [ ] Create `WorkspaceLayout.astro`, `SystemBar.astro`, `Navigation.astro`, `StatusBar.astro`.
-- [ ] Create `SectionHeading.astro`, `ThemeToggle.astro`, `ProjectCard.astro`, `ProjectInspector.astro` shells as needed by later scopes.
-- [ ] Implement the desktop/mobile layout shells, skip link, section numbering and technical background rules.
-- [ ] Check both palettes for readable body/interactive contrast and visible focus; fix failures with primary text.
+- [x] Create global tokens for both palettes, spacing/radii, focus and control styles.
+- [x] Define Latin `@font-face` entries for Space Grotesk, Inter and JetBrains Mono; import Press Start 2P; swap/preload rules.
+- [x] Create `WorkspaceLayout`, `SystemBar`, `Navigation`, `StatusBar`.
+- [x] Create `SectionHeading`, `ThemeToggle`, `ProjectCard`, `ProjectInspector`.
+- [x] Implement desktop/mobile shells, skip link, numbered sections and technical background rules.
+- [x] Check both palettes for readable body/interactive contrast and visible focus; fix failures.
 
-**Acceptance criteria.** Both themes render intentionally; body text ≥16px/1.6 and metadata ≥12px; fonts load correctly; focus/interactive contrast checked; identity is not a résumé/dashboard template.
+**Acceptance criteria.** Both themes intentional; body ≥16px/1.6 and metadata ≥12px; fonts correct; focus/interactive contrast checked; original identity, not a résumé/dashboard template.
 
 **Dependencies.** F2.
 
 **Priority.** essential.
 
-**Evidence/status.** pending.
+**Evidence/status.** **verified.** Both palettes and shell shipped; 12-case matrix inspected; axe found **0 violations**; Lighthouse accessibility scored **100** (separate automated measures).
 
 ---
 
@@ -143,53 +145,53 @@ Each body follows the required structure: Objective, Relevant official requireme
 
 **Relevant official requirement.** R1 hero/CTA; B2/B3/B4 navigation.
 
-**Implementation scope.** Approach steps 3 and 4 (Hero); `full` layout contract in `docs/design-system.md`.
+**Implementation scope.** Six-section composition, native path navigation, responsive shells, status bar, clock, skip link and hero.
 
 **Task checklist.**
 
-- [ ] Compose six stable sections in `index.astro` with IDs `home`, `profile`, `projects`, `toolbox`, `changelog`, `connect`.
-- [ ] Implement six native path-style anchors with exact hrefs.
-- [ ] Implement sticky top bar, desktop rail, tablet wrapping nav, mobile `<details>` nav, bottom status bar and safe-area handling.
-- [ ] Implement the hero: headline, name, alias, USM Intelligent Computing identity, concise sentence, **View Projects** and **Contact Me**.
-- [ ] Add `src/scripts/navigation.ts`: close mobile menu on activation/Escape; IntersectionObserver for one `aria-current='location'` and status path; no history rewrites.
-- [ ] Add `src/scripts/clock.ts`: immediate + per-minute `Intl.DateTimeFormat` for `Asia/Kuala_Lumpur`; no aria-live.
-- [ ] Add skip link, `scroll-margin-top` and correct heading order.
-- [ ] Verify JS-disabled content and anchor usability; hide JS-only controls without JS.
+- [x] Compose sections `home`, `profile`, `projects`, `toolbox`, `changelog`, `connect`.
+- [x] Implement six native path-style anchors with exact hrefs.
+- [x] Implement sticky top bar, desktop rail, tablet wrapping nav, mobile `<details>` nav, status bar and safe areas.
+- [x] Implement hero with name, alias, USM Intelligent Computing identity, sentence and both CTAs.
+- [x] Implement `navigation.ts` (close mobile menu, one `aria-current='location'`, status path, no history rewrite).
+- [x] Implement `clock.ts` immediate/per-minute Kuala Lumpur time; no aria-live.
+- [x] Add skip link, `scroll-margin-top` and heading order.
+- [x] Verify JS-disabled content/anchors and hide JS-only controls without JS.
 
-**Acceptance criteria.** Direct `#projects` landing is not obscured; all nav/CTA paths and Back work; current path updates without history pushes; mobile keyboard flow passes at 390px; skip link works; fixed-instant clock shows `12:34`; no-JS content remains usable.
+**Acceptance criteria.** Direct `#projects` landing unobscured; all nav/CTA paths and Back work; current path updates without history pushes; 390px keyboard menu flow; skip link; fixed-instant clock `12:34`; no-JS usability.
 
 **Dependencies.** F3.
 
 **Priority.** essential.
 
-**Evidence/status.** pending.
+**Evidence/status.** **verified.** Navigation spec passed all listed cases, including the fixed clock and no-JS behavior; commit `be12a68`.
 
 ---
 
 ### F5 · Core Portfolio · Implement About and Toolbox
 
-**Objective.** Present the factual biography, education/experience/awards/involvement and evidence-backed skills.
+**Objective.** Present factual biography, education, experience, awards, involvement and evidence-backed skills.
 
-**Relevant official requirement.** R2 bio and tech stack; B8.
+**Relevant official requirement.** R2 bio/tech stack; B8.
 
-**Implementation scope.** Approach step 4 (Profile, Toolbox); content in `docs/requirements.md` §4.2/§4.4.
+**Implementation scope.** Profile subsections and six skill groups from the verified content table.
 
 **Task checklist.**
 
-- [ ] Implement `Profile.astro`: Life Science → computing transition, USM studies, KML CGPA 4.00, business/festival experience, three SproutCube awards, CS Society involvement.
-- [ ] Summarize prior school/matric leadership only where sourced; add no dates.
-- [ ] Implement `Toolbox.astro` with the six specified categories and evidence-backed descriptions.
-- [ ] Mark "Building with now" as this project, not prior expertise.
-- [ ] Remove "incoming" copy, fixed project counts, phone, address and referees.
-- [ ] Verify all content renders without JS and without overflow at required widths.
+- [x] Implement `Profile.astro`: Life Science → computing transition, USM, KML CGPA 4.00, experience, three SproutCube awards, CS Society involvement.
+- [x] Summarize prior school/matric leadership only where sourced; add no dates.
+- [x] Implement `Toolbox.astro` with the six specified categories and concise descriptions.
+- [x] Mark "Building with now" as this project, not prior expertise.
+- [x] Exclude "incoming" copy, fixed project counts, phone, address and referees.
+- [x] Verify no-JS rendering and no overflow at required widths.
 
-**Acceptance criteria.** Current USM/prior Life Science story present; no outdated incoming claim, fake percentages or unsupported expertise; skill categories correct; content renders without JS.
+**Acceptance criteria.** Current USM/prior Life Science story present; no outdated claim, fake percentages or unsupported expertise; categories correct; no-JS content.
 
 **Dependencies.** F1, F3.
 
 **Priority.** essential.
 
-**Evidence/status.** pending.
+**Evidence/status.** **verified.** Shipped profile and skills match the source ledger; final responsive/accessibility checks passed.
 
 ---
 
@@ -197,28 +199,28 @@ Each body follows the required structure: Objective, Relevant official requireme
 
 **Objective.** Show exactly two complete project cards with genuine previews, direct links and accessible native dialogs.
 
-**Relevant official requirement.** R3 ≥2 projects with description, stack, repo, demo; B6.
+**Relevant official requirement.** R3 ≥2 projects with description/stack/repo/demo; B6.
 
-**Implementation scope.** Approach step 6; Approach step 4 (Selected Builds); project records in `docs/requirements.md` §4.3.
+**Implementation scope.** Two project records, responsive cards, genuine previews, native `<dialog>` inspectors and interaction script.
 
 **Task checklist.**
 
-- [ ] Download/import the MytaCatalogue concept sketch and GameFest `.home-hero` screenshot as `src/assets/projects/myta-concept.png` and `gamefest-hero.png`; inspect actual formats.
-- [ ] Render both cards with preview/caption, name, description, role/status, technologies, direct **Repository**/**Live demo** links and hidden-until-JS **Inspect project**.
-- [ ] Implement distinct card hierarchy (MytaCatalogue larger preview; GameFest denser technical emphasis) and stacking.
-- [ ] Server-render one `<dialog>` per card with titlebar, heading, close, larger preview, purpose, contributions, implementation, technologies, links.
-- [ ] Add `src/scripts/project-inspector.ts`: open/showModal, trigger storage, focus close, restore trigger, scroll lock.
-- [ ] Implement Escape, close button and outside-rectangle backdrop close; block inside content/padding closes.
-- [ ] Add `aria-labelledby` and short `aria-describedby`; ensure 360px fit and internal scrolling.
-- [ ] Verify no nested whole-card link and external new-tab semantics.
+- [x] Import MytaCatalogue concept sketch and GameFest `.home-hero` crop as project assets; inspect formats.
+- [x] Render both cards with preview/caption, name, description, role/status, technologies, direct Repository/Live demo links and JS-only Inspect button.
+- [x] Implement distinct hierarchy and small-screen stacking.
+- [x] Server-render one `<dialog>` per card with titlebar, heading, close, larger preview, purpose, contributions, implementation, technologies and links.
+- [x] Implement open/trigger storage/focus close/scroll lock/restore trigger.
+- [x] Implement Escape, close button and outside-rectangle backdrop close; block inside content/padding closes.
+- [x] Add `aria-labelledby` and short `aria-describedby`; 360px fit and internal scrolling.
+- [x] Ensure direct links are not nested in whole-card controls and external tabs use safe semantics.
 
-**Acceptance criteria.** Two repos/demos independently checked; every R3 field visible; keyboard/Escape/backdrop/focus restore pass; 360px dialogs fit and scroll; direct links work without JS.
+**Acceptance criteria.** Every R3 field visible; correct independent repo/demo hrefs; keyboard/Escape/backdrop/focus restore pass; 360px dialogs fit; links work without JS.
 
 **Dependencies.** F1, F3, F4.
 
 **Priority.** essential.
 
-**Evidence/status.** pending.
+**Evidence/status.** **verified.** Projects spec passed both cards; both repos/demos 200; dialog cases passed; assets metadata-clean. Commit `be12a68`; tests `afdf4c1`.
 
 ---
 
@@ -228,131 +230,131 @@ Each body follows the required structure: Objective, Relevant official requireme
 
 **Relevant official requirement.** R4 GitHub/LinkedIn/email; B.
 
-**Implementation scope.** Approach step 4 (Connect); identity table in `docs/requirements.md` §4.1.
+**Implementation scope.** Contact section with GitHub, sourced email, owner-supplied LinkedIn and personal-world bridge.
 
 **Task checklist.**
 
-- [ ] Implement `Connect.astro` with GitHub, `mailto:javanmyna.dev@gmail.com`, owner-supplied LinkedIn and `https://javanmyna.fyi/` bridge.
-- [ ] Use accessible names and external new-tab semantics.
-- [ ] Omit any contact form, "coming soon" control or fabricated service.
-- [ ] Record the LinkedIn independent-verification limitation for the final compliance report.
-- [ ] Verify hrefs and keyboard/touch activation at required widths.
+- [x] Implement `Connect.astro` with GitHub, `mailto:javanmyna.dev@gmail.com`, the supplied LinkedIn URL and `https://javanmyna.fyi/`.
+- [x] Use accessible names and external new-tab semantics.
+- [x] Omit any contact form, "coming soon" control or fabricated service.
+- [x] Record the LinkedIn independent-verification limitation.
+- [x] Verify GitHub/email/personal-world hrefs and keyboard/touch activation at required widths; LinkedIn endpoint remains unverified.
 
-**Acceptance criteria.** Correct working hrefs and accessible names; no fabricated contact/form; LinkedIn remains documented as owner-supplied/independently unverified if the authwall persists.
+**Acceptance criteria.** Correct working hrefs and accessible names; no fabricated contact/form; LinkedIn documented as owner-supplied/independently unverified.
 
 **Dependencies.** F1, F3.
 
 **Priority.** essential.
 
-**Evidence/status.** pending.
+**Evidence/status.** **partial.** Link audit: 44 verified, 0 broken, 1 unverified — LinkedIn returned **HTTP 999**. GitHub, email and personal-world destinations verified. F7 counts zero until the LinkedIn check is resolved or accepted as a documented limitation.
 
 ---
 
 ### F8 · Creative Identity · Implement interactive isometric workbench
 
-**Objective.** Build the original SVG desk scene with five accurate native controls that map to sections and theme.
+**Objective.** Build the original SVG desk scene with five accurate native controls mapping to sections and theme.
 
-**Relevant official requirement.** B4; design identity (not upstream-mandated).
+**Relevant official requirement.** B4; design identity.
 
-**Implementation scope.** Approach step 5; workbench contract in `docs/design-system.md` §8. Requires the shared theme contract in F9.
+**Implementation scope.** Editable SVG, percentage-positioned native controls, CSS `:has()` highlighting, focus/touch and reduced-motion behavior.
 
 **Task checklist.**
 
-- [ ] Create `src/assets/workbench.svg` with the specified viewBox, desk plane, thickness/legs, five consistently projected objects, one light direction and code motif.
-- [ ] Inline the SVG in `Workbench.astro` with reserved aspect ratio and theme-variable material fills.
-- [ ] Add five native HTML controls positioned from viewBox geometry by percentage; implement laptop/notebook/toolbox/envelope actions and lamp theme toggle.
-- [ ] Enforce ≥44px nonoverlapping touch regions at six widths; keep drawn objects inside their regions.
-- [ ] Add labels, hover/focus highlight via CSS `:has()`, visible focus, reduced-motion handling.
-- [ ] Hide JS-only lamp control until wired; keep scene illustration useful without JS.
-- [ ] Verify no layout shift, no motion loops, and synchronization with F9 controls.
+- [x] Create `workbench.svg` with `viewBox='0 0 960 700'`, desk plane, thickness/legs, five projected objects, single light direction and code motif.
+- [x] Inline the SVG with reserved aspect ratio and theme-variable material fills.
+- [x] Add five native controls from viewBox geometry; laptop/notebook/toolbox/envelope actions and lamp theme toggle.
+- [x] Enforce ≥44px nonoverlapping touch regions at six widths; keep objects inside their regions.
+- [x] Add labels, hover/focus highlight via CSS `:has()`, visible focus and reduced motion.
+- [x] Hide the JS-only lamp until wired; keep the illustration useful without JS.
+- [x] Verify no layout shift, no motion loops, and synchronization with F9 controls.
 
-**Acceptance criteria.** All five objects produce mapped outcomes; four standard links duplicate destinations; keyboard/touch boxes align at six widths; hover/focus labels correct; no layout shift.
+**Acceptance criteria.** All five objects produce mapped outcomes; four standard links duplicate destinations; keyboard/touch boxes align at six widths; labels correct; no layout shift.
 
 **Dependencies.** F3, F4, F9 contract.
 
 **Priority.** essential.
 
-**Evidence/status.** pending.
+**Evidence/status.** **verified.** Touch and keyboard activation of all five objects passed; mapped hashes and theme synchronization passed; SVG is 26,408 B; scene focus capture retained. Commit `be12a68`.
 
 ---
 
 ### F9 · Creative Identity · Implement persistent light/dark theme
 
-**Objective.** Deliver prepaint-correct, persistent, synchronized theming for the whole surface.
+**Objective.** Deliver prepaint-correct, persistent, synchronized theming.
 
-**Relevant official requirement.** B5 (upstream optional dark/light bonus).
+**Relevant official requirement.** B5 (upstream optional dark/light).
 
-**Implementation scope.** Approach step 5; theme contract in `docs/design-system.md` §9 and `docs/architecture.md` §7.
+**Implementation scope.** Synchronous bootstrap, theme module, delegated controls, storage/cross-tab/system handling.
 
 **Task checklist.**
 
-- [ ] Add `src/scripts/theme-bootstrap.js` and inline it synchronously in `<head>` before CSS/body paint.
-- [ ] Read only `mynarcos-theme`; accept only `light`/`dark`; fall back to `prefers-color-scheme`; set `data-theme`, `data-theme-source`, `color-scheme`.
-- [ ] Implement `src/scripts/theme.ts` exports and delegated `[data-theme-toggle]` handling for both controls.
-- [ ] Update both `aria-pressed` states and SVG lighting on change.
-- [ ] Persist manual choices; catch storage failures; toggle in memory when storage throws.
-- [ ] Follow OS changes only while source is `system`; handle cross-tab storage changes, removal and `storage.clear()`.
-- [ ] Add CSS `prefers-color-scheme` fallback when JS is disabled.
-- [ ] Ensure no duplicate listeners and no uncaught storage errors.
+- [x] Add `theme-bootstrap.js` and inline it synchronously in `<head>` before CSS/body paint.
+- [x] Read only `mynarcos-theme`; accept only `light`/`dark`; fall back to `prefers-color-scheme`; set `data-theme`, `data-theme-source`, `color-scheme`.
+- [x] Implement `theme.ts` exports and delegated `[data-theme-toggle]` handling for both controls.
+- [x] Update both `aria-pressed` states and SVG lighting.
+- [x] Persist manual choices; catch storage failures; toggle in memory when storage throws.
+- [x] Follow OS changes only while source is `system`; handle cross-tab changes, removal and `storage.clear()`.
+- [x] Add CSS `prefers-color-scheme` fallback when JS is disabled.
+- [x] Ensure no duplicate listeners and no uncaught storage errors.
 
-**Acceptance criteria.** Both first-visit schemes correct before paint; persisted overrides survive reload; malformed/denied storage handled; OS changes only until manual; cross-tab sync and removal behavior pass; both controls synchronized; reduced motion respected.
+**Acceptance criteria.** Both first-visit schemes correct before paint; persisted overrides survive reload; malformed/denied storage handled; OS changes only until manual; cross-tab sync/removal pass; controls synchronized; reduced motion respected.
 
 **Dependencies.** F3, F4; integrated with F8.
 
 **Priority.** essential.
 
-**Evidence/status.** pending.
+**Evidence/status.** **verified.** Theme spec passed first paint, persistence, opposite-OS prepaint, invalid/denied storage, cross-tab and reduced-motion cases. Commit `be12a68`; tests `afdf4c1`.
 
 ---
 
 ### F10 · Creative Identity · Implement System Changelog timeline
 
-**Objective.** Render the eight factual, dated entries as a static chronological changelog.
+**Objective.** Render eight factual, dated entries as a static chronological changelog.
 
 **Relevant official requirement.** B7.
 
-**Implementation scope.** Approach step 4 (Timeline); timeline table in `docs/requirements.md` §4.5.
+**Implementation scope.** Typed timeline data and ordered static presentation.
 
 **Task checklist.**
 
-- [ ] Populate `src/data/timeline.ts` with the eight entries, version labels, dates, descriptions and source URLs.
-- [ ] Implement ordered `Changelog.astro` with clear version/date hierarchy and no invented release semantics.
-- [ ] Ensure full content renders without JS and reads correctly at all widths.
-- [ ] Cross-check early entries against MytaCatalogue `TIMELINE`, education against the résumé, November against GameFest source.
+- [x] Populate `timeline.ts` with the eight entries, version labels, dates, descriptions and sources.
+- [x] Implement ordered `Changelog.astro` with clear version/date hierarchy and no invented release semantics.
+- [x] Ensure full no-JS content and correct reading at all widths.
+- [x] Cross-check early entries against MytaCatalogue `TIMELINE`, education against the résumé, November against GameFest source.
 
-**Acceptance criteria.** Eight factual entries appear in ascending order without JS; no invented dates/releases; provenance recorded.
+**Acceptance criteria.** Eight factual ascending entries without JS; no invented dates/releases; provenance recorded.
 
 **Dependencies.** F1, F3.
 
 **Priority.** essential.
 
-**Evidence/status.** pending.
+**Evidence/status.** **verified.** Eight entries shipped from the source ledger; no-JS content checks passed. Commit `be12a68`.
 
 ---
 
 ### F11 · Quality & Submission · Verify responsiveness and accessibility
 
-**Objective.** Exercise the implemented surface across widths, themes, input modes and assistive checks; fix real defects.
+**Objective.** Exercise the surface across widths, themes, input modes and assistive checks; fix defects.
 
-**Relevant official requirement.** R1–R4 usability; B10; upstream responsive-polish bonus.
+**Relevant official requirement.** R1–R4 usability; B10; responsive polish.
 
-**Implementation scope.** Approach step 8; `docs/testing.md` §§4–5.
+**Implementation scope.** Four Playwright specs, axe checks, visual matrix, defect fixes and retained evidence.
 
 **Task checklist.**
 
-- [ ] Install Chromium and run the four focused Playwright specs against built output.
-- [ ] Execute the six-width × two-theme matrix, keyboard/no-JS/reduced-motion/dialog/axe checks.
-- [ ] Fix root-cause defects, then rerun affected specs plus final check/build.
-- [ ] Capture and visually inspect the full matrix; retain the selected genuine screenshot set under `docs/screenshots/`.
-- [ ] Record browser version, viewport, theme, result and limitations in `docs/testing.md`.
+- [x] Install Chromium and run the four focused specs against built output.
+- [x] Execute the six-width × two-theme matrix, keyboard/no-JS/reduced-motion/dialog/axe checks.
+- [x] Fix root-cause defects, then rerun affected specs plus final check/build.
+- [x] Capture and inspect the full matrix; retain selected genuine captures under `docs/screenshots/`.
+- [x] Record browser version, viewport, theme, result and limitations in `docs/testing.md`.
 
-**Acceptance criteria.** No horizontal overflow, obscured controls or clipped dialogs at named widths; keyboard paths pass; no axe WCAG A/AA violations; real screenshots reviewed; evidence recorded.
+**Acceptance criteria.** No horizontal overflow, obscured controls or clipped dialogs at named widths; keyboard paths pass; axe no WCAG A/AA violations; screenshots reviewed; evidence recorded.
 
 **Dependencies.** F4–F10.
 
 **Priority.** essential.
 
-**Evidence/status.** pending.
+**Evidence/status.** **verified.** 52 Playwright tests passed in 1.0m; axe found 0 violations; 12-case matrix and selected captures inspected; defects fixed at root cause (see `findings.md` §5). Commit `afdf4c1`.
 
 ---
 
@@ -362,25 +364,25 @@ Each body follows the required structure: Objective, Relevant official requireme
 
 **Relevant official requirement.** R5 no broken links/placeholders; R6 optimized images.
 
-**Implementation scope.** Approach step 7 and Approach step 8 audits; `docs/testing.md` §6–7.
+**Implementation scope.** Responsive images, metadata stripping, favicon/social card, metadata, link audit and Lighthouse artifact.
 
 **Task checklist.**
 
-- [ ] Convert/import project previews through `astro:assets` `<Picture>` with AVIF/WebP, widths 480/800/1200, dimensions, alt, lazy loading.
-- [ ] Verify optimized outputs contain no EXIF/GPS; workbench SVG ≤60KiB; initial compressed JS ≤30KiB.
-- [ ] Create original `public/favicon.svg` and 1200×630 social SVG; convert once with Sharp to `public/assets/social-card.png`.
-- [ ] Add title, description, favicon, OG/Twitter metadata; canonical/absolute URLs only with confirmed `PUBLIC_SITE_URL`.
-- [ ] Implement `scripts/check-links.mjs` and run it against the preview; classify verified/broken/unverified.
-- [ ] Implement and run `scripts/audit-performance.mjs`; record environment, LCP, CLS and category scores.
-- [ ] Fix critical actionable findings and rerun affected checks.
+- [x] Import previews through `astro:assets` with AVIF/WebP, widths, dimensions, alt and lazy loading.
+- [x] Verify no EXIF/XMP/IPTC; workbench SVG ≤60 KiB; application JS ≤30 KiB.
+- [x] Create original favicon and 1200×630 social SVG; convert once with Sharp.
+- [x] Add title, description, favicon and OG/Twitter metadata; canonical only with confirmed `PUBLIC_SITE_URL`.
+- [x] Implement and run `check-links.mjs`; classify verified/broken/unverified.
+- [x] Implement and run `audit-performance.mjs`; record environment, LCP, CLS and scores.
+- [x] Fix critical findings and rerun affected checks.
 
-**Acceptance criteria.** Images have dimensions and stripped metadata; no proven broken links; unverifiable social targets listed separately; measured performance/CLS documented; critical defects fixed.
+**Acceptance criteria.** Images dimensioned and metadata-stripped; no proven broken links; unverifiable targets separate; performance/CLS documented; critical defects fixed.
 
 **Dependencies.** F6, F8, F9, F11.
 
 **Priority.** essential.
 
-**Evidence/status.** pending.
+**Evidence/status.** **verified.** 19 images metadata-clean; social 1200×630; SVG 26,408 B; JS 1,438 B gzip; links 44/0/1; Lighthouse 93/100/100/100, LCP 0.8s, CLS 0.002; canonical absent without an origin. Commit `afdf4c1`.
 
 ---
 
@@ -388,63 +390,71 @@ Each body follows the required structure: Objective, Relevant official requireme
 
 **Objective.** Deploy the feature branch as a separate Pages project and verify the actual HTTPS site.
 
-**Relevant official requirement.** R7 HTTPS deployment; upstream Cloudflare recommendation.
+**Relevant official requirement.** R7 HTTPS deployment.
 
-**Implementation scope.** Approach step 9; runbook in `docs/architecture.md` §11.
+**Implementation scope.** Push branch; Cloudflare Pages Git integration; production verification and metadata origin.
 
 **Task checklist.**
 
-- [ ] Push only `feat/mynarcos-portfolio` with `git push -u origin feat/mynarcos-portfolio`.
-- [ ] Authenticate Cloudflare when an authorized session exists; never expose tokens or use temporary accounts.
+- [x] Push only `feat/mynarcos-portfolio`; remote branch tracks through `afdf4c1`.
+- [ ] Authenticate Cloudflare with an authorized user session; never expose tokens or use temporary accounts.
 - [ ] Create **mynarcos-workbench** (fallback **javanmyna-mynarcos-workbench**) through Pages Git integration.
 - [ ] Set production branch `feat/mynarcos-portfolio`, Astro preset, root, `npm run build`, `dist`, build system v3, `NODE_VERSION=26.13.0`.
 - [ ] Inspect the assigned HTTPS URL: desktop/mobile, navigation, themes, projects and inspector.
-- [ ] Set `PUBLIC_SITE_URL` to the confirmed origin, rebuild, and verify canonical/OG URLs.
+- [ ] Set `PUBLIC_SITE_URL` to the confirmed origin, rebuild and verify canonical/OG URLs.
 - [ ] Record project name, hostname, build/deployment identifiers and commit SHA.
 
-**Acceptance criteria.** Actual independent Pages HTTPS URL renders the site; deployed feature checks pass; metadata resolves to that origin; scope remains open when authentication or deployment is unavailable. A local build is not proof.
+**Acceptance criteria.** Actual Pages HTTPS URL renders the site; deployed checks pass; metadata resolves to that origin. Remains open while authentication/deployment is unavailable.
 
 **Dependencies.** F2, F11, F12 plus Cloudflare account authorization.
 
 **Priority.** essential.
 
-**Evidence/status.** pending — known blocker: Cloudflare unauthenticated (Wrangler 4.130.0, no session). No deployment attempted.
+**Evidence/status.** **blocked.** Wrangler 4.130.0 signed out; available browser redirected to `https://dash.cloudflare.com/login`; no authorized user-session relay. No login attempted; no Pages project, hostname or deployment ID exists. Feature branch push succeeded; R7 remains unmet.
 
 ---
 
 ### F14 · Quality & Submission · Finalize documentation and prepare submission PR
 
-**Objective.** Reconcile evidence into honest documentation, handover and a prepared upstream submission without creating it.
+**Objective.** Reconcile evidence into honest documentation and a prepared upstream submission without creating it.
 
 **Relevant official requirement.** R5 README/public source; R8 submission preparation only.
 
-**Implementation scope.** Approach step 10; final docs and `docs/submission-pr.md`.
+**Implementation scope.** README, required docs, status/evidence reconciliation, submission file and progress calculation.
 
 **Task checklist.**
 
-- [ ] Rewrite `README.md` with brand, intro, verified live URL only when deployed, genuine screenshots, philosophy, features, stack, structure, npm runbook, credits and compliance checklist.
-- [ ] Update implementation/testing/deployment sections of all required docs to observed state.
-- [ ] Update this register, `done.md` and `findings.md` with real evidence, commit references and blockers.
-- [ ] Prepare `docs/submission-pr.md` with title **December 2026: mynarcOS — The Builder's Workbench**, owner/target, branch, deployment link if any, four-section/two-project checklist, screenshot links, verification results and blockers.
-- [ ] Compute scope progress as fully verified scopes / 14 × 100; partial/blocked scopes count zero.
-- [ ] Do not create the upstream PR; do not invent issue numbers.
+- [x] README contains brand, intro, honest hosting status, genuine screenshots, philosophy, features, stack, structure, commands, deployment runbook, credits and compliance.
+- [x] Update implementation/testing/deployment sections of required docs to the final state.
+- [x] Update this register, `done.md` and `findings.md` with real evidence, commit references and blockers.
+- [x] Prepare `docs/submission-pr.md` with the exact title, target/source, checklists, results and blockers.
+- [x] Compute progress as fully verified scopes / 14 × 100.
+- [x] Do not create the upstream PR; do not invent issue numbers.
 
-**Acceptance criteria.** Documentation reflects real state and blockers; prepared submission file exists; no unauthorized upstream PR; progress calculation reproducible; compliance table distinguishes official mandates, brief-only features and unresolved items.
+**Acceptance criteria.** Documentation reflects real state and blockers; submission file exists; no unauthorized PR; progress reproducible; compliance distinguishes official mandates, brief-only features and unresolved items.
 
-**Dependencies.** All scopes assessed (not falsely declared complete).
+**Dependencies.** All scopes assessed.
 
 **Priority.** essential.
 
-**Evidence/status.** pending. Partial: requirement, design, architecture, acceptance, testing, tracking and findings documents exist; README and submission file intentionally not written yet.
+**Evidence/status.** **verified.** Docs reconciled; submission file exists; no PR. Final documentation commit/push includes this record; no self-referential SHA. Known commits `4e42138`, `54fa24d`, `be12a68`, `afdf4c1`.
 
 ## 6. Progress calculation
 
-Scope progress = **fully verified completed scopes / 14 × 100**. Currently **0 / 14 = 0%**. Partial work (documentation scaffolding, preserved README) counts zero until parent-supplied execution evidence satisfies the acceptance criteria. This is scope progress only, not a claim that all mandatory submission requirements pass.
+Scope progress = **fully verified completed scopes / 14 × 100**:
 
-## 7. Evidence reconciliation rules
+- Fully verified: F1, F2, F3, F4, F5, F6, F8, F9, F10, F11, F12, F14 = **12**
+- Partial: F7 (counts zero)
+- Blocked: F13 (counts zero)
 
-- Close/complete a scope only for observed acceptance; code generation is not acceptance.
-- Link actual commits, test output summaries and screenshot paths when available.
-- Keep deployment and independently unverifiable social checks open/partial.
-- Distinguish local scope completion from remote issue state: remote issues created/closed = **0/0**.
-- Never fabricate issue numbers, dates, credentials or test results.
+**12 / 14 × 100 = 85.7%.**
+
+This is scope progress, not a claim that every mandatory submission requirement passes. R7 (HTTPS deployment) is unmet, and F7's LinkedIn check is independently unverified.
+
+## 7. Evidence rules applied
+
+- Scopes were marked verified only for observed acceptance.
+- F7 remains partial despite most links passing because its LinkedIn criterion is unresolved.
+- F13 remains blocked despite a successful branch push because no deployment exists.
+- Remote issue actions remain **0 created / 0 closed**; local IDs are not issue numbers.
+- No credentials, private data or fabricated results are recorded.
