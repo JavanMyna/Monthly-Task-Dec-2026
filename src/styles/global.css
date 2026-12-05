@@ -330,6 +330,15 @@ small,
   display: flex;
   gap: 24px;
 }
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.signature-mark {
+  display: block;
+  flex: none;
+}
 .status-right time {
   color: var(--text);
 }
