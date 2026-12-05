@@ -257,6 +257,39 @@ test.describe('reduced motion', () => {
   });
 });
 
+test('reduced motion keeps permanent workbench translations', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const scene = page.locator('.workbench');
+  await scene.scrollIntoViewIfNeeded();
+  await page.mouse.move(0, 0);
+
+  const groups = {
+    toolbox: '.wb-obj--toolbox',
+    envelope: '.wb-obj--envelope',
+  } as const;
+  const before: Record<string, { x: number; y: number }> = {};
+  for (const [object, selector] of Object.entries(groups)) {
+    const box = await page.locator(selector).boundingBox();
+    expect(box, `${object} resting box`).not.toBeNull();
+    before[object] = { x: box!.x, y: box!.y };
+  }
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [object, selector] of Object.entries(groups)) {
+    await page.locator(`.workbench [data-workbench-object="${object}"]`).hover();
+    await expect
+      .poll(async () =>
+        page.locator(selector).evaluate((el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).m42),
+      )
+      .toBe(0);
+    const after = await page.locator(selector).boundingBox();
+    expect(after, `${object} reduced-motion box`).not.toBeNull();
+    expect(Math.abs(after!.x - before[object].x), `${object} permanent x`).toBeLessThanOrEqual(1);
+    expect(Math.abs(after!.y - before[object].y), `${object} permanent y`).toBeLessThanOrEqual(1);
+  }
+});
+
 test('reduced motion preserves static lamp perspective', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');

@@ -16,12 +16,16 @@ const SECTION_IDS = ['home', 'profile', 'projects', 'toolbox', 'changelog', 'con
 const THEMES = ['light', 'dark'] as const;
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
 const ARTIFACT_DIR = path.join(process.cwd(), 'artifacts', 'screenshots');
-const SCREENSHOT_DIR = path.join(process.cwd(), 'docs', 'screenshots');
+const SCREENSHOT_DIR = path.join(process.cwd(), 'docs', 'screenshots', 'v1.1', 'after');
+const TAGLINE = 'Curious by default. Built with intention.';
+const PAGE_TITLE = "mynarcOS: Fredricko Emmory Pinso | The Builder's Workbench";
 
 async function expectWorkbenchGeometry(page: Page, width: number, height: number): Promise<void> {
   const workbench = page.locator('.workbench');
   await workbench.scrollIntoViewIfNeeded();
   await expect(workbench).toBeVisible();
+  // Park the pointer away from the scene so incidental hover does not shift the art.
+  await page.mouse.move(0, 0);
   const sceneBox = await workbench.boundingBox();
   expect(sceneBox, 'workbench scene box').not.toBeNull();
   expect(sceneBox!.width).toBeGreaterThan(0);
@@ -67,6 +71,50 @@ async function expectWorkbenchGeometry(page: Page, width: number, height: number
         b.y + b.height <= a.y + 0.5;
       expect(separated, `${width}x${height} ${a.object} overlaps ${b.object}`).toBe(true);
     }
+  }
+
+  const artChecks = await workbench.evaluate((root) =>
+    Array.from(root.querySelectorAll<HTMLElement>('[data-workbench-object]')).map((control) => {
+      const object = control.getAttribute('data-workbench-object') ?? '';
+      const art = root.querySelector(`.wb-obj--${object}`);
+      const controlRect = control.getBoundingClientRect();
+      if (!art) {
+        return { object, missing: true, centerX: 0, centerY: 0, control: null };
+      }
+      const artRect = art.getBoundingClientRect();
+      return {
+        object,
+        missing: false,
+        centerX: artRect.x + artRect.width / 2,
+        centerY: artRect.y + artRect.height / 2,
+        control: {
+          x: controlRect.x,
+          y: controlRect.y,
+          width: controlRect.width,
+          height: controlRect.height,
+        },
+      };
+    }),
+  );
+  for (const check of artChecks) {
+    expect(check.missing, `${width}x${height} ${check.object} art group present`).toBe(false);
+    const control = check.control!;
+    expect(
+      check.centerX,
+      `${width}x${height} ${check.object} art center left of control`,
+    ).toBeGreaterThanOrEqual(control.x - 0.5);
+    expect(
+      check.centerX,
+      `${width}x${height} ${check.object} art center right of control`,
+    ).toBeLessThanOrEqual(control.x + control.width + 0.5);
+    expect(
+      check.centerY,
+      `${width}x${height} ${check.object} art center above control`,
+    ).toBeGreaterThanOrEqual(control.y - 0.5);
+    expect(
+      check.centerY,
+      `${width}x${height} ${check.object} art center below control`,
+    ).toBeLessThanOrEqual(control.y + control.height + 0.5);
   }
 }
 

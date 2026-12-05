@@ -2,7 +2,7 @@ import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
 
-const SCREENSHOT_DIR = path.join(process.cwd(), 'docs', 'screenshots');
+const SCREENSHOT_DIR = path.join(process.cwd(), 'docs', 'screenshots', 'v1.1', 'after');
 
 const NAV_ITEMS = [
   { label: 'Home', href: '#home', path: '~/home' },
@@ -170,6 +170,10 @@ test.describe('workspace navigation', () => {
     await page.goto('/');
     const scene = page.locator('.workbench');
     await scene.scrollIntoViewIfNeeded();
+    const sceneBox = await scene.boundingBox();
+    expect(sceneBox).not.toBeNull();
+    const maxUpwardShift = (3 * sceneBox!.width) / 960 + 1;
+    await page.mouse.move(0, 0);
 
     const expectations = [
       { object: 'laptop', tag: 'Projects', group: '.wb-obj--laptop' },
@@ -178,6 +182,13 @@ test.describe('workspace navigation', () => {
       { object: 'lamp', tag: 'Desk lamp · theme', group: '.wb-obj--lamp' },
       { object: 'envelope', tag: 'Contact', group: '.wb-obj--envelope' },
     ] as const;
+
+    const restingBoxes = new Map<string, { x: number; y: number }>();
+    for (const item of expectations) {
+      const box = await page.locator(item.group).boundingBox();
+      expect(box, `${item.object} resting box`).not.toBeNull();
+      restingBoxes.set(item.object, { x: box!.x, y: box!.y });
+    }
 
     for (const item of expectations) {
       const control = scene.locator(`[data-workbench-object="${item.object}"]`);
@@ -196,6 +207,20 @@ test.describe('workspace navigation', () => {
             .evaluate((el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).m42),
         )
         .toBeLessThanOrEqual(-2);
+
+      const resting = restingBoxes.get(item.object)!;
+      const hovered = await page.locator(item.group).boundingBox();
+      expect(hovered, `${item.object} hovered box`).not.toBeNull();
+      expect(
+        Math.abs(hovered!.x - resting.x),
+        `${item.object} keeps its permanent horizontal translation`,
+      ).toBeLessThanOrEqual(1);
+      const upwardShift = resting.y - hovered!.y;
+      expect(upwardShift, `${item.object} hover shifts downward`).toBeGreaterThanOrEqual(-1);
+      expect(
+        upwardShift,
+        `${item.object} hover shift stays within the scaled translate`,
+      ).toBeLessThanOrEqual(maxUpwardShift);
     }
 
     await page.mouse.move(0, 0);
