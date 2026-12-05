@@ -6,7 +6,7 @@ The workspace is an ordinary desk you can explore: laptop for projects, notebook
 
 **Source:** [JavanMyna/Monthly-Task-Dec-2026](https://github.com/JavanMyna/Monthly-Task-Dec-2026/tree/feat/mynarcos-portfolio)  
 **Release branch:** `feat/mynarcos-portfolio`  
-**Hosting:** [mynarcos-workbench.pages.dev](https://mynarcos-workbench.pages.dev/) is an observed deployed baseline. Automatic deployment is checked for each pushed v1.1 head; see [current verification](docs/testing.md#v11-visual-polish). Dashboard build/environment settings remain unverified. The upstream submission PR is prepared, not created.
+**Hosting:** [mynarcos.javanmyna.fyi](https://mynarcos.javanmyna.fyi/) is an observed deployed baseline. Automatic deployment is checked for each pushed v1.1 head; see [current verification](docs/testing.md#v11-visual-polish). Dashboard build/environment settings remain unverified. The upstream submission PR is prepared, not created.
 
 ## The workspace
 
