@@ -1,0 +1,13 @@
+---
+import '../styles/global.css';
+import bootstrap from '../scripts/theme-bootstrap.js?raw';
+import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import headingUrl from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import SystemBar from '../components/layout/SystemBar.astro';
+import Navigation from '../components/layout/Navigation.astro';
+import StatusBar from '../components/layout/StatusBar.astro';
+const title = "mynarcOS — Fredricko Emmory Pinso | The Builder's Workbench";
+const description = 'Fredricko Emmory Pinso / JavanMyna: USM Intelligent Computing undergraduate building practical, creative software. Explore projects, tools, and the story behind the work.';
+const origin = Astro.site;
+---
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><script is:inline set:html={bootstrap}/><title>{title}</title><meta name="description" content={description}/><link rel="icon" type="image/svg+xml" href="/favicon.svg"/><link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin/><link rel="preload" href={headingUrl} as="font" type="font/woff2" crossorigin/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/>{origin && <><link rel="canonical" href={origin.href}/><meta property="og:url" content={origin.href}/><meta property="og:image" content={new URL('/assets/social-card.png',origin).href}/><meta name="twitter:image" content={new URL('/assets/social-card.png',origin).href}/></>}</head><body><a class="skip-link" href="#main-content">Skip to content</a><SystemBar/><Navigation/><main id="main-content" tabindex="-1"><slot/></main><StatusBar/><script>import {initThemeControls} from '../scripts/theme'; import {initNavigation} from '../scripts/navigation'; import {initClock} from '../scripts/clock'; import {initProjectInspectors} from '../scripts/project-inspector'; initThemeControls(); initNavigation(); initClock(); initProjectInspectors();</script></body></html>

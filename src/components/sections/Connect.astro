@@ -1,0 +1,5 @@
+---
+import { profile } from '../../data/profile';
+import SectionHeading from '../ui/SectionHeading.astro';
+---
+<section id="connect" class="section"><SectionHeading number="06" path="~/connect" title="The next thing starts with a hello."/><div class="connect-grid"><div><p class="connect-heading">Got something<br/>on your mind?</p><p class="muted">A project, a collaboration, or a conversation about something interesting — I’m happy to hear it.</p><a class="personal-link" href="https://javanmyna.fyi/">Explore my personal world. ↗</a></div><div class="connect-links">{profile.contacts.map(contact => <a href={contact.href}><span>{contact.label}</span><span aria-hidden="true">↗</span></a>)}</div></div><div class="closing"><span>mynarcOS / The Builder’s Workbench</span><span>Made with curiosity. Built to keep learning.</span></div></section>

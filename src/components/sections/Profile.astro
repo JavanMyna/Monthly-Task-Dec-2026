@@ -1,0 +1,5 @@
+---
+import { profile } from '../../data/profile';
+import SectionHeading from '../ui/SectionHeading.astro';
+---
+<section id="profile" class="section"><SectionHeading number="02" path="~/profile" title="A little context."/><div class="profile-intro">{profile.about.map(text => <p>{text}</p>)}</div><div class="profile-grid"><div class="profile-block"><h3>Education</h3>{profile.education.map(item => <p><strong>{item.title}</strong>{item.detail}</p>)}</div><div class="profile-block"><h3>Experience</h3>{profile.experience.map(item => <p><strong>{item.title}</strong>{item.detail}</p>)}</div><div class="profile-block"><h3>A proud moment</h3><p>{profile.award}</p></div><div class="profile-block"><h3>Community</h3><p>{profile.involvement}</p><a href="https://cssocietyusm.com/about/fredricko-emmory-pinso/">Meet the society ↗</a></div></div></section>

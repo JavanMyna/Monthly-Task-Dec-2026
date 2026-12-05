@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="sc-title sc-desc">
+  <title id="sc-title">mynarcOS — The Builder's Workbench</title>
+  <desc id="sc-desc">Dark brand card with the mynarcOS wordmark, Fredricko Emmory Pinso, and an isometric workbench illustration of a desk, laptop, lamp and mug.</desc>
+
+  <defs>
+    <radialGradient id="sc-glow" cx=".72" cy=".38" r=".55">
+      <stop offset="0" stop-color="#5b1f1c" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#5b1f1c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sc-pool" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffbe83" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#ffbe83" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sc-desk" x1="700" y1="160" x2="1120" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6a4331"/>
+      <stop offset="1" stop-color="#40251d"/>
+    </linearGradient>
+    <linearGradient id="sc-screen" x1="860" y1="200" x2="970" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0f0b0d"/>
+      <stop offset="1" stop-color="#201a1c"/>
+    </linearGradient>
+    <filter id="sc-soft" x="-40%" y="-60%" width="180%" height="220%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="#100E10"/>
+  <ellipse cx="880" cy="300" rx="500" ry="330" fill="url(#sc-glow)"/>
+
+  <g stroke="#563034" stroke-width="1" opacity=".22">
+    <path d="M80 60 H1120 M80 570 H1120"/>
+    <path d="M80 60 V570 M1120 60 V570"/>
+    <path d="M80 90 V56 M1120 90 V56 M80 540 V574 M1120 540 V574"/>
+  </g>
+  <g stroke="#D11A1A" stroke-width="2.5" fill="none" opacity=".9">
+    <path d="M80 118 V80 H118"/>
+    <path d="M1082 80 H1120 V118"/>
+  </g>
+
+  <g font-family="'Space Grotesk', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <g>
+      <rect x="80" y="126" width="8" height="8" fill="#D11A1A"/>
+      <text x="100" y="135" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="17" letter-spacing="4.2" fill="#B9A2A1">PORTFOLIO / 2026</text>
+    </g>
+    <text x="74" y="252" font-size="104" font-weight="700" letter-spacing="-3.5" fill="#F7EEE5">mynarcOS</text>
+    <rect x="80" y="288" width="448" height="2" fill="#D11A1A"/>
+    <text x="80" y="338" font-size="25" font-weight="600" letter-spacing="5.6" fill="#F07570">THE BUILDER&#8217;S WORKBENCH</text>
+    <text x="80" y="408" font-size="33" font-weight="500" letter-spacing="-.4" fill="#F7EEE5">Fredricko Emmory Pinso</text>
+    <text x="80" y="442" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="16" letter-spacing=".4" fill="#B9A2A1">JavanMyna &#183; Computer Science (Intelligent Computing), USM</text>
+    <text x="80" y="502" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="17" fill="#F7EEE5">github.com/JavanMyna</text>
+    <circle cx="332" cy="496" r="2.5" fill="#D11A1A"/>
+    <text x="350" y="502" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="17" fill="#B9A2A1">javanmyna.dev@gmail.com</text>
+    <text x="100" y="534" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="14" fill="#B9A2A1" opacity=".72">Practical software with a creative point of view.</text>
+  </g>
+
+  <g>
+    <ellipse cx="920" cy="548" rx="290" ry="26" fill="#070304" opacity=".6" filter="url(#sc-soft)"/>
+    <g stroke="#241311" stroke-width="2" stroke-linejoin="round">
+      <polygon points="718,286 746,286 746,536 718,536" fill="#2e1a15"/>
+      <polygon points="1094,286 1122,286 1122,536 1094,536" fill="#211310"/>
+      <polygon points="716,526 748,526 748,546 716,546" fill="#3f312c"/>
+      <polygon points="1092,526 1124,526 1124,546 1092,546" fill="#3f312c"/>
+    </g>
+    <polygon points="670,270 920,145 1170,270 920,395" fill="url(#sc-desk)" stroke="#241311" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="670,270 670,286 920,411 920,395" fill="#3b221b" stroke="#241311" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="920,395 920,411 1170,286 1170,270" fill="#2b1814" stroke="#241311" stroke-width="2.5" stroke-linejoin="round"/>
+    <g fill="none" stroke="#221210" stroke-width="1.4" opacity=".45">
+      <path d="M720 292 L970 167"/>
+      <path d="M782 324 L1032 199"/>
+      <path d="M844 356 L1094 231"/>
+      <path d="M906 388 L1156 263"/>
+    </g>
+    <ellipse cx="880" cy="330" rx="150" ry="62" fill="url(#sc-pool)"/>
+
+    <g stroke="#241311" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="794" cy="298" rx="46" ry="12" fill="#070304" opacity=".5" filter="url(#sc-soft)"/>
+      <polygon points="762,274 794,258 826,274 794,290" fill="#8f7b6d" stroke="#4a3b34"/>
+      <polygon points="762,274 794,290 794,297 762,281" fill="#332923" stroke="#4a3b34"/>
+      <polygon points="794,290 826,274 826,281 794,297" fill="#4a3b34" stroke="#4a3b34"/>
+      <path d="M794 270 L836 224" fill="none" stroke="#332923" stroke-width="8"/>
+      <path d="M836 224 L792 180" fill="none" stroke="#332923" stroke-width="7"/>
+      <circle cx="836" cy="224" r="7" fill="#8f7b6d" stroke="#4a3b34"/>
+      <circle cx="792" cy="180" r="5.5" fill="#8f7b6d" stroke="#4a3b34"/>
+      <path d="M797 173 C815 173 831 179 839 186 C832 200 819 214 806 225 C795 216 784 202 783 187 C786 180 790 175 797 173 Z" fill="#332923" stroke="#4a3b34"/>
+      <ellipse cx="826" cy="203" rx="26" ry="9" transform="rotate(127 826 203)" fill="#ffbe83" stroke="#4a3b34"/>
+      <circle cx="826" cy="203" r="4" fill="#ffbe83" stroke="#4a3b34" stroke-width="1.2"/>
+      <path d="M812 214 L902 300 L844 336 Z" fill="#ffbe83" opacity=".1"/>
+    </g>
+
+    <g stroke="#241311" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="915" cy="382" rx="86" ry="20" fill="#070304" opacity=".5" filter="url(#sc-soft)"/>
+      <polygon points="852,300 968,358 906,390 790,332" fill="#2b211e" stroke="#3f312c"/>
+      <path d="M852 300 L968 358" fill="none" stroke="#3f312c" stroke-width="4"/>
+      <polygon points="852,208 968,267 968,358 852,300" fill="#2b211e" stroke="#3f312c"/>
+      <polygon points="861,220 959,269 959,340 861,291" fill="url(#sc-screen)" stroke="#3f312c" stroke-width="1.5"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M869 236 L906 255" stroke="#f07570" stroke-width="3"/>
+        <path d="M878 246 L922 268" stroke="#dcc3ab" stroke-width="2.5"/>
+        <path d="M878 256 L908 271" stroke="#8f7062" stroke-width="2.2"/>
+        <path d="M869 266 L928 295" stroke="#dcc3ab" stroke-width="2.2"/>
+        <path d="M878 276 L898 286" stroke="#8f7062" stroke-width="2"/>
+        <path d="M869 286 L916 309" stroke="#dcc3ab" stroke-width="2.4"/>
+        <path d="M878 296 L910 312" stroke="#f07570" stroke-width="2.4"/>
+      </g>
+      <g fill="#3f312c" stroke="none">
+        <polygon points="836,312 845,316.5 839,319.5 830,315"/>
+        <polygon points="848,318 857,322.5 851,325.5 842,321"/>
+        <polygon points="860,324 869,328.5 863,331.5 854,327"/>
+        <polygon points="872,330 881,334.5 875,337.5 866,333"/>
+        <polygon points="884,336 893,340.5 887,343.5 878,339"/>
+      </g>
+      <g fill="#3f312c" stroke="none" opacity=".85">
+        <polygon points="828,317 837,321.5 831,324.5 822,320"/>
+        <polygon points="840,323 849,327.5 843,330.5 834,326"/>
+        <polygon points="852,329 861,333.5 855,336.5 846,332"/>
+        <polygon points="864,335 873,339.5 867,342.5 858,338"/>
+      </g>
+    </g>
+
+    <g stroke="#241311" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="1036" cy="352" rx="36" ry="14" fill="#070304" opacity=".4" filter="url(#sc-soft)"/>
+      <path d="M1052 316 C1068 314 1069 334 1048 334" fill="none" stroke="#3a1e1a" stroke-width="8"/>
+      <path d="M1052 316 C1064 316 1065 332 1048 332" fill="none" stroke="#7c1f21" stroke-width="5"/>
+      <path d="M1014 306 L1014 330 Q1032 344 1050 330 L1050 306 Z" fill="#a62d2c" stroke="#3a1e1a"/>
+      <ellipse cx="1032" cy="306" rx="18" ry="9" fill="#d6c2a4" stroke="#3a1e1a"/>
+      <ellipse cx="1032" cy="307" rx="14" ry="6.5" fill="#3a1e1a"/>
+      <path d="M1022 309 Q1032 315 1042 309" fill="none" stroke="#94663a" stroke-width="1.2" opacity=".7"/>
+    </g>
+
+
+  </g>
+</svg>

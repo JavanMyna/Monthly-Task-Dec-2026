@@ -1,0 +1,370 @@
+---
+import workbenchSvg from '../../assets/workbench.svg?raw';
+---
+
+<div class="workbench" data-workbench>
+  <div class="workbench__scene" aria-hidden="true">
+    <div class="workbench__svg">
+      <Fragment set:html={workbenchSvg} />
+    </div>
+  </div>
+
+  <div class="workbench__controls">
+    <a class="wb-hit wb-hit--laptop" href="#projects" aria-label="View projects" data-workbench-object="laptop">
+      <span class="wb-tag" aria-hidden="true">Projects</span>
+    </a>
+    <a class="wb-hit wb-hit--notebook" href="#profile" aria-label="Read about Fredricko" data-workbench-object="notebook">
+      <span class="wb-tag" aria-hidden="true">About</span>
+    </a>
+    <a class="wb-hit wb-hit--toolbox" href="#toolbox" aria-label="Explore the toolbox" data-workbench-object="toolbox">
+      <span class="wb-tag" aria-hidden="true">Toolbox</span>
+    </a>
+    <button
+      type="button"
+      class="wb-hit wb-hit--lamp"
+      data-theme-toggle
+      data-workbench-object="lamp"
+      aria-label="Dark theme"
+      aria-pressed="false"
+      hidden
+    >
+      <span class="wb-tag wb-tag--lamp" aria-hidden="true">
+        <span class="wb-tag__full">Desk lamp · theme</span>
+        <span class="wb-tag__short">Theme</span>
+      </span>
+    </button>
+    <a class="wb-hit wb-hit--envelope" href="#connect" aria-label="Contact Fredricko" data-workbench-object="envelope">
+      <span class="wb-tag" aria-hidden="true">Contact</span>
+    </a>
+  </div>
+</div>
+
+<style>
+  .workbench {
+    --wb-ambient: #5b1f1c;
+    --wb-ambient-op: 0.55;
+    --wb-shadow: #070304;
+    --wb-desk-1: #6a4331;
+    --wb-desk-2: #40251d;
+    --wb-desk-edge: #241311;
+    --wb-desk-face-l: #3b221b;
+    --wb-desk-face-r: #2b1814;
+    --wb-desk-edge-hi: #a06a4c;
+    --wb-grain: #221210;
+    --wb-leg: #2e1a15;
+    --wb-leg-hi: #4f3127;
+    --wb-stroke: #1b0f11;
+    --wb-metal: #9a8275;
+    --wb-metal-hi: #e0cbb8;
+    --wb-metal-2: #6f5c53;
+    --wb-metal-3: #3f312c;
+    --wb-metal-deep: #2b211e;
+    --wb-paper: #eddfc7;
+    --wb-paper-2: #d6c2a4;
+    --wb-paper-3: #b39d7e;
+    --wb-ink: #45362c;
+    --wb-book: #88443b;
+    --wb-book-2: #68322b;
+    --wb-book-edge: #3a1e1a;
+    --wb-book-label: #e8d7b8;
+    --wb-screen: #201a1c;
+    --wb-screen-2: #0f0b0d;
+    --wb-code: #dcc3ab;
+    --wb-code-dim: #8f7062;
+    --wb-code-accent: #f07570;
+    --wb-key: #2f2426;
+    --wb-key-line: #150f10;
+    --wb-tool: #a62d2c;
+    --wb-tool-2: #7c1f21;
+    --wb-tool-3: #56151a;
+    --wb-tool-hi: #d35850;
+    --wb-cable: #160e0f;
+    --wb-glow: #ffbe83;
+    --wb-pool-op: 0.9;
+    --wb-screen-op: 1;
+    --wb-scan: #ffffff;
+    --wb-scan-op: 0.022;
+    --wb-object-glow: rgba(240, 117, 112, 0.45);
+
+    position: relative;
+    width: 100%;
+    aspect-ratio: 960 / 700;
+    isolation: isolate;
+    container-type: inline-size;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :global(html:not([data-theme])) .workbench {
+      --wb-ambient: #f3d9b4;
+      --wb-ambient-op: 0.75;
+      --wb-shadow: #6b4e30;
+      --wb-desk-1: #ddb07a;
+      --wb-desk-2: #bb8a55;
+      --wb-desk-edge: #8a5f38;
+      --wb-desk-face-l: #ad7d4c;
+      --wb-desk-face-r: #90643a;
+      --wb-desk-edge-hi: #f3d6ab;
+      --wb-grain: #94663a;
+      --wb-leg: #7d5533;
+      --wb-leg-hi: #a4784a;
+      --wb-stroke: #3b2a22;
+      --wb-metal: #8f7b6d;
+      --wb-metal-hi: #e6d5c2;
+      --wb-metal-2: #6e5b51;
+      --wb-metal-3: #4a3b34;
+      --wb-metal-deep: #332923;
+      --wb-paper: #fffaf0;
+      --wb-paper-2: #f2e4ce;
+      --wb-paper-3: #cbb79b;
+      --wb-ink: #4a3a2e;
+      --wb-book: #a75147;
+      --wb-book-2: #8a423a;
+      --wb-book-edge: #5e2e28;
+      --wb-book-label: #fff3dc;
+      --wb-screen: #241d1f;
+      --wb-screen-2: #100b0d;
+      --wb-code: #e6cdb4;
+      --wb-code-dim: #977767;
+      --wb-code-accent: #f07570;
+      --wb-key: #3a2d2e;
+      --wb-key-line: #221a1b;
+      --wb-tool: #9f252b;
+      --wb-tool-2: #7d1a20;
+      --wb-tool-3: #5c1218;
+      --wb-tool-hi: #d2685f;
+      --wb-cable: #241a17;
+      --wb-glow: #ffc98d;
+      --wb-pool-op: 0.5;
+      --wb-screen-op: 0.85;
+      --wb-scan: #3b2519;
+      --wb-scan-op: 0.014;
+      --wb-object-glow: rgba(127, 30, 35, 0.35);
+    }
+  }
+
+  :global([data-theme='light']) .workbench {
+    --wb-ambient: #f3d9b4;
+    --wb-ambient-op: 0.75;
+    --wb-shadow: #6b4e30;
+    --wb-desk-1: #ddb07a;
+    --wb-desk-2: #bb8a55;
+    --wb-desk-edge: #8a5f38;
+    --wb-desk-face-l: #ad7d4c;
+    --wb-desk-face-r: #90643a;
+    --wb-desk-edge-hi: #f3d6ab;
+    --wb-grain: #94663a;
+    --wb-leg: #7d5533;
+    --wb-leg-hi: #a4784a;
+    --wb-stroke: #3b2a22;
+    --wb-metal: #8f7b6d;
+    --wb-metal-hi: #e6d5c2;
+    --wb-metal-2: #6e5b51;
+    --wb-metal-3: #4a3b34;
+    --wb-metal-deep: #332923;
+    --wb-paper: #fffaf0;
+    --wb-paper-2: #f2e4ce;
+    --wb-paper-3: #cbb79b;
+    --wb-ink: #4a3a2e;
+    --wb-book: #a75147;
+    --wb-book-2: #8a423a;
+    --wb-book-edge: #5e2e28;
+    --wb-book-label: #fff3dc;
+    --wb-screen: #241d1f;
+    --wb-screen-2: #100b0d;
+    --wb-code: #e6cdb4;
+    --wb-code-dim: #977767;
+    --wb-code-accent: #f07570;
+    --wb-key: #3a2d2e;
+    --wb-key-line: #221a1b;
+    --wb-tool: #9f252b;
+    --wb-tool-2: #7d1a20;
+    --wb-tool-3: #5c1218;
+    --wb-tool-hi: #d2685f;
+    --wb-cable: #241a17;
+    --wb-glow: #ffc98d;
+    --wb-pool-op: 0.5;
+    --wb-screen-op: 0.85;
+    --wb-scan: #3b2519;
+    --wb-scan-op: 0.014;
+    --wb-object-glow: rgba(127, 30, 35, 0.35);
+  }
+
+  .workbench__scene {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .workbench__scene::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(180deg, var(--wb-scan) 0 1px, transparent 1px 3px);
+    opacity: var(--wb-scan-op);
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+  }
+
+  .workbench__svg,
+  .workbench__svg :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .workbench__controls {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .wb-hit {
+    position: absolute;
+    display: block;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+  }
+
+  .wb-hit:focus-visible {
+    outline: 3px solid var(--accent, #f07570);
+    outline-offset: 5px;
+  }
+
+  .wb-hit[hidden] {
+    display: none;
+  }
+
+  .wb-hit--laptop {
+    left: 45.8333%;
+    top: 25.7143%;
+    width: 24.4792%;
+    height: 31.4286%;
+  }
+
+  .wb-hit--notebook {
+    left: 26.5625%;
+    top: 47.8571%;
+    width: 18.2292%;
+    height: 16.4286%;
+  }
+
+  .wb-hit--toolbox {
+    left: 72.3958%;
+    top: 47.1429%;
+    width: 16.6667%;
+    height: 16.4286%;
+  }
+
+  .wb-hit--lamp {
+    left: 19.7917%;
+    top: 19.2857%;
+    width: 14.5833%;
+    height: 25.7143%;
+  }
+
+  .wb-hit--envelope {
+    left: 45.8333%;
+    top: 67.1429%;
+    width: 16.1458%;
+    height: 12.1429%;
+  }
+
+  .wb-tag {
+    position: absolute;
+    left: 8px;
+    top: 6px;
+    padding: 4px 8px;
+    font-family: Mono, ui-monospace, monospace;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    color: var(--text, #f7eee5);
+    background: var(--surface, #25191c);
+    border: 1px solid var(--interactive, #a4777b);
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.22);
+    opacity: 0;
+    transform: translateY(2px);
+    transition: opacity 150ms ease, transform 150ms ease;
+    pointer-events: none;
+  }
+
+  .wb-hit:hover .wb-tag,
+  .wb-hit:focus-visible .wb-tag {
+    opacity: 1;
+    transform: none;
+  }
+
+  .wb-tag__short {
+    display: none;
+  }
+
+  @container (max-width: 460px) {
+    .wb-tag--lamp .wb-tag__full {
+      display: none;
+    }
+
+    .wb-tag--lamp .wb-tag__short {
+      display: inline;
+    }
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .wb-tag {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .workbench__svg :global(.wb-obj) {
+    transition: transform 150ms ease, filter 150ms ease;
+  }
+
+  .workbench:has(.wb-hit--laptop:is(:hover, :focus-visible)) :global(.wb-obj--laptop),
+  .workbench:has(.wb-hit--notebook:is(:hover, :focus-visible)) :global(.wb-obj--notebook),
+  .workbench:has(.wb-hit--toolbox:is(:hover, :focus-visible)) :global(.wb-obj--toolbox),
+  .workbench:has(.wb-hit--lamp:is(:hover, :focus-visible)) :global(.wb-obj--lamp),
+  .workbench:has(.wb-hit--envelope:is(:hover, :focus-visible)) :global(.wb-obj--envelope) {
+    transform: translateY(-3px);
+    filter: drop-shadow(0 7px 10px var(--wb-object-glow));
+  }
+
+  .workbench__svg :global(.wb-lamplight) {
+    opacity: var(--wb-pool-op);
+    transition: opacity 200ms ease;
+  }
+
+  .workbench__svg :global(.wb-screen-glow) {
+    opacity: var(--wb-screen-op);
+    transition: opacity 200ms ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .workbench__svg :global(.wb-obj),
+    .workbench__svg :global(.wb-lamplight),
+    .workbench__svg :global(.wb-screen-glow),
+    .wb-tag {
+      transition: none;
+    }
+
+    .workbench:has(.wb-hit--laptop:is(:hover, :focus-visible)) :global(.wb-obj--laptop),
+    .workbench:has(.wb-hit--notebook:is(:hover, :focus-visible)) :global(.wb-obj--notebook),
+    .workbench:has(.wb-hit--toolbox:is(:hover, :focus-visible)) :global(.wb-obj--toolbox),
+    .workbench:has(.wb-hit--lamp:is(:hover, :focus-visible)) :global(.wb-obj--lamp),
+    .workbench:has(.wb-hit--envelope:is(:hover, :focus-visible)) :global(.wb-obj--envelope) {
+      transform: none;
+    }
+  }
+</style>

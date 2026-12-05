@@ -1,0 +1,7 @@
+---
+import { Picture } from 'astro:assets';
+import type { Project } from '../../data/projects';
+interface Props { project: Project }
+const {project} = Astro.props;
+---
+<article class="project-card" data-project-card={project.id}><figure class="project-preview"><Picture src={project.preview} formats={['avif','webp']} widths={[480,800,1200]} sizes="(max-width: 767px) 90vw, 45vw" alt={project.previewAlt} loading="lazy"/><figcaption class="caption">{project.previewCaption}</figcaption></figure><div class="project-body"><div class="meta"><span>{project.period}</span><span>{project.status}</span></div><h3>{project.name}</h3><p class="project-role">{project.role}</p><p>{project.description}</p><ul class="tags" aria-label="Technologies">{project.technologies.map(tech => <li class="tag">{tech}</li>)}</ul><div class="project-links"><a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">Repository <span class="sr-only">(opens in new tab)</span>↗</a><a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live demo <span class="sr-only">(opens in new tab)</span>↗</a></div><button hidden class="button inspect-button" data-project-open={'project-'+project.id}>Inspect project <span class="sr-only">{project.name}</span><span aria-hidden="true">＋</span></button></div></article>

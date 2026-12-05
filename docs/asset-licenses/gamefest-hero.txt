@@ -1,0 +1,19 @@
+GameFest TETR.IO Showdown — hero preview provenance
+==================================================
+
+File: src/assets/projects/gamefest-hero.png
+Dimensions: 1200 x 513 PNG, no metadata chunks.
+
+Source: unauthenticated screenshot of the public demo
+https://gamefest-tetrio-2026.web.app/ (.home-hero only), taken 2026-12-05 at a
+1365px viewport in headless Chromium. It contains no participant names,
+e-mails or IDs.
+
+Attribution: GDGoC-USM / GameFest TETR.IO Showdown team, project repository
+https://github.com/GDGoC-USM/gamefest-tetrio-2026.
+
+Licensing status: the GameFest repository has no LICENSE file (checked
+2026-12-05; raw LICENSE returned HTTP 404), so this image is used as an
+attributed editorial preview of the public event site and is not redistributed
+under an MIT or other open-source grant. No GameFest source code, bundled
+fonts, standalone logos, or historical participant screenshots were imported.

@@ -1,0 +1,379 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" class="wb-scene" role="presentation" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="wb-desk-top" x1="120" y1="150" x2="760" y2="580" gradientUnits="userSpaceOnUse">
+      <stop offset="0" style="stop-color:var(--wb-desk-1)"/>
+      <stop offset="1" style="stop-color:var(--wb-desk-2)"/>
+    </linearGradient>
+    <linearGradient id="wb-desk-shade" x1="500" y1="150" x2="500" y2="570" gradientUnits="userSpaceOnUse">
+      <stop offset="0" style="stop-color:#000;stop-opacity:0"/>
+      <stop offset="1" style="stop-color:#000;stop-opacity:.22"/>
+    </linearGradient>
+    <linearGradient id="wb-metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" style="stop-color:var(--wb-metal-hi)"/>
+      <stop offset=".45" style="stop-color:var(--wb-metal)"/>
+      <stop offset="1" style="stop-color:var(--wb-metal-3)"/>
+    </linearGradient>
+    <linearGradient id="wb-metal-deep" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" style="stop-color:var(--wb-metal-2)"/>
+      <stop offset="1" style="stop-color:var(--wb-metal-3)"/>
+    </linearGradient>
+    <linearGradient id="wb-screen" x1="540" y1="180" x2="650" y2="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0" style="stop-color:var(--wb-screen-2)"/>
+      <stop offset="1" style="stop-color:var(--wb-screen)"/>
+    </linearGradient>
+    <linearGradient id="wb-paper" x1="445" y1="478" x2="570" y2="548" gradientUnits="userSpaceOnUse">
+      <stop offset="0" style="stop-color:var(--wb-paper)"/>
+      <stop offset="1" style="stop-color:var(--wb-paper-2)"/>
+    </linearGradient>
+    <linearGradient id="wb-cover" x1="300" y1="356" x2="420" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" style="stop-color:var(--wb-book)"/>
+      <stop offset="1" style="stop-color:var(--wb-book-2)"/>
+    </linearGradient>
+    <linearGradient id="wb-tool-lid" x1="745" y1="350" x2="850" y2="405" gradientUnits="userSpaceOnUse">
+      <stop offset="0" style="stop-color:var(--wb-tool-hi)"/>
+      <stop offset=".5" style="stop-color:var(--wb-tool)"/>
+      <stop offset="1" style="stop-color:var(--wb-tool-2)"/>
+    </linearGradient>
+    <radialGradient id="wb-ambient-glow" cx=".42" cy=".34" r=".62">
+      <stop offset="0" style="stop-color:var(--wb-ambient);stop-opacity:.62"/>
+      <stop offset=".6" style="stop-color:var(--wb-ambient);stop-opacity:.18"/>
+      <stop offset="1" style="stop-color:var(--wb-ambient);stop-opacity:0"/>
+    </radialGradient>
+    <radialGradient id="wb-pool" cx=".5" cy=".5" r=".5">
+      <stop offset="0" style="stop-color:var(--wb-glow);stop-opacity:.5"/>
+      <stop offset=".55" style="stop-color:var(--wb-glow);stop-opacity:.2"/>
+      <stop offset="1" style="stop-color:var(--wb-glow);stop-opacity:0"/>
+    </radialGradient>
+    <linearGradient id="wb-cone" x1="290" y1="200" x2="420" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" style="stop-color:var(--wb-glow);stop-opacity:.28"/>
+      <stop offset="1" style="stop-color:var(--wb-glow);stop-opacity:0"/>
+    </linearGradient>
+    <linearGradient id="wb-screen-fade" x1="550" y1="190" x2="650" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0" style="stop-color:#fff;stop-opacity:.09"/>
+      <stop offset=".55" style="stop-color:#fff;stop-opacity:.01"/>
+      <stop offset="1" style="stop-color:#fff;stop-opacity:0"/>
+    </linearGradient>
+    <filter id="wb-soft" x="-40%" y="-60%" width="180%" height="220%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="wb-soft-sm" x="-40%" y="-60%" width="180%" height="220%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="wb-soft-lg" x="-40%" y="-120%" width="180%" height="340%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <clipPath id="wb-screen-clip">
+      <polygon points="550,188 650,238 650,332 550,282"/>
+    </clipPath>
+  </defs>
+
+  <g class="wb-ambient" opacity="var(--wb-ambient-op)">
+    <ellipse cx="470" cy="330" rx="620" ry="440" fill="url(#wb-ambient-glow)"/>
+  </g>
+
+  <g class="wb-floor">
+    <ellipse cx="500" cy="648" rx="372" ry="30" fill="var(--wb-shadow)" opacity=".55" filter="url(#wb-soft-lg)"/>
+    <ellipse cx="176" cy="650" rx="58" ry="11" fill="var(--wb-shadow)" opacity=".7" filter="url(#wb-soft)"/>
+    <ellipse cx="828" cy="650" rx="58" ry="11" fill="var(--wb-shadow)" opacity=".7" filter="url(#wb-soft)"/>
+  </g>
+
+  <g class="wb-desk">
+    <g class="wb-legs">
+      <g stroke="var(--wb-desk-edge)" stroke-width="2" stroke-linejoin="round">
+        <polygon points="112,374 140,374 140,636 112,636" fill="var(--wb-leg)"/>
+        <polygon points="140,374 152,380 152,642 140,636" fill="var(--wb-leg-hi)" fill-opacity=".55"/>
+        <polygon points="820,374 848,374 848,636 820,636" fill="var(--wb-leg)"/>
+        <polygon points="808,380 820,374 820,636 808,642" fill="var(--wb-leg-hi)" fill-opacity=".55"/>
+      </g>
+      <g fill="none" stroke="var(--wb-desk-edge-hi)" stroke-width="1.2" opacity=".35">
+        <path d="M120 386 V630"/>
+        <path d="M828 386 V630"/>
+      </g>
+      <g stroke="var(--wb-metal-3)" stroke-width="2" stroke-linejoin="round">
+        <polygon points="108,626 144,626 144,646 108,646" fill="var(--wb-metal-deep)"/>
+        <polygon points="816,626 852,626 852,646 816,646" fill="var(--wb-metal-deep)"/>
+      </g>
+      <g fill="none" stroke="var(--wb-metal-hi)" stroke-width="1.3" opacity=".45">
+        <path d="M113 630 H139"/>
+        <path d="M821 630 H847"/>
+      </g>
+    </g>
+
+    <g class="wb-desk-faces">
+      <polygon points="80,360 80,382 500,592 500,570" fill="var(--wb-desk-face-l)" stroke="var(--wb-desk-edge)" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="500,570 500,592 920,382 920,360" fill="var(--wb-desk-face-r)" stroke="var(--wb-desk-edge)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M92 380 L500 586 L908 380" fill="none" stroke="var(--wb-desk-edge)" stroke-width="1.4" opacity=".45"/>
+      <path d="M80 360 L500 570 L920 360" fill="none" stroke="var(--wb-desk-edge-hi)" stroke-width="1.6" opacity=".5"/>
+      <g fill="var(--wb-metal-3)" opacity=".55">
+        <circle cx="128" cy="392" r="2.4"/>
+        <circle cx="872" cy="392" r="2.4"/>
+        <circle cx="500" cy="586" r="2.6"/>
+      </g>
+    </g>
+
+    <polygon points="80,360 500,150 920,360 500,570" fill="url(#wb-desk-top)" stroke="var(--wb-desk-edge)" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="80,360 500,150 920,360 500,570" fill="url(#wb-desk-shade)"/>
+
+    <g class="wb-grain" fill="none" stroke="var(--wb-grain)" stroke-width="1.3" opacity=".42">
+      <path d="M130 385 L550 175"/>
+      <path d="M197 418 L617 208"/>
+      <path d="M264 452 L684 242"/>
+      <path d="M332 486 L752 276"/>
+      <path d="M400 520 L820 310"/>
+      <path d="M468 554 L888 344"/>
+      <path d="M167 405 Q214 390 253 414 T337 424" opacity=".55"/>
+      <path d="M574 296 Q618 278 654 296 T734 300" opacity=".55"/>
+      <path d="M320 470 Q356 452 392 466 T456 470" opacity=".45"/>
+      <path d="M660 386 Q692 372 720 384 T772 386" opacity=".5"/>
+      <path d="M212 500 Q244 490 268 502" opacity=".4"/>
+      <ellipse cx="700" cy="460" rx="25" ry="12" stroke="var(--wb-grain)" stroke-width="1.6" opacity=".5"/>
+      <path d="M676 457 Q700 470 724 457" opacity=".35"/>
+    </g>
+
+    <g fill="none" stroke="var(--wb-desk-edge-hi)" stroke-width="1.4" opacity=".4">
+      <path d="M86 363 L500 566"/>
+      <path d="M500 566 L914 363"/>
+    </g>
+  </g>
+
+  <g class="wb-lamplight" opacity="var(--wb-pool-op)">
+    <polygon points="274,222 310,188 468,330 340,392" fill="url(#wb-cone)" filter="url(#wb-soft-sm)"/>
+    <ellipse cx="386" cy="318" rx="158" ry="64" fill="url(#wb-pool)"/>
+    <ellipse cx="352" cy="296" rx="84" ry="34" fill="url(#wb-pool)" opacity=".7"/>
+  </g>
+
+  <g id="scene-lamp" class="wb-obj wb-obj--lamp" stroke="var(--wb-stroke)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="262" cy="312" rx="52" ry="14" fill="var(--wb-shadow)" opacity=".45" filter="url(#wb-soft)"/>
+    <path d="M282 304 C300 310 306 318 296 324 C288 329 276 323 272 316" fill="none" stroke="var(--wb-cable)" stroke-width="3"/>
+    <g>
+      <polygon points="224,290 258,273 292,290 258,307" fill="url(#wb-metal)" stroke="var(--wb-metal-3)"/>
+      <polygon points="224,290 258,307 258,315 224,298" fill="var(--wb-metal-deep)" stroke="var(--wb-metal-3)"/>
+      <polygon points="258,307 292,290 292,298 258,315" fill="var(--wb-metal-3)" stroke="var(--wb-metal-3)"/>
+      <ellipse cx="258" cy="286" rx="9" ry="5" fill="var(--wb-metal-deep)" stroke="var(--wb-metal-3)"/>
+      <circle cx="272" cy="298" r="3.2" fill="var(--wb-book)"/>
+    </g>
+    <path d="M258 283 L306 230" fill="none" stroke="var(--wb-metal-deep)" stroke-width="10"/>
+    <path d="M258 283 L306 230" fill="none" stroke="var(--wb-metal)" stroke-width="5.5"/>
+    <path d="M260 279 L303 231" fill="none" stroke="var(--wb-metal-hi)" stroke-width="1.4" opacity=".8"/>
+    <path d="M306 230 L256 178" fill="none" stroke="var(--wb-metal-deep)" stroke-width="9"/>
+    <path d="M306 230 L256 178" fill="none" stroke="var(--wb-metal)" stroke-width="4.5"/>
+    <path d="M303 226 L258 181" fill="none" stroke="var(--wb-metal-hi)" stroke-width="1.3" opacity=".8"/>
+    <path d="M282 252 l7 -8 4 7 7 -8 4 7" fill="none" stroke="var(--wb-metal-3)" stroke-width="2" opacity=".8"/>
+    <circle cx="306" cy="230" r="8.5" fill="url(#wb-metal)" stroke="var(--wb-metal-3)"/>
+    <circle cx="306" cy="230" r="3" fill="var(--wb-metal-3)"/>
+    <circle cx="256" cy="178" r="6.5" fill="url(#wb-metal)" stroke="var(--wb-metal-3)"/>
+    <path d="M262 170 C282 170 300 176 309 183 C302 198 288 214 274 226 C262 216 250 202 248 185 C252 178 256 172 262 170 Z" fill="var(--wb-metal-deep)" stroke="var(--wb-metal-3)"/>
+    <path d="M262 170 C280 171 296 177 306 183" fill="none" stroke="var(--wb-metal-hi)" stroke-width="1.5" opacity=".65"/>
+    <ellipse cx="291" cy="204" rx="28" ry="10" transform="rotate(127 291 204)" fill="var(--wb-glow)" stroke="var(--wb-metal-3)"/>
+    <ellipse cx="291" cy="204" rx="19" ry="6" transform="rotate(127 291 204)" fill="var(--wb-metal-hi)" opacity=".35"/>
+    <circle cx="291" cy="204" r="4.5" fill="var(--wb-glow)" stroke="var(--wb-metal-3)" stroke-width="1.2"/>
+  </g>
+
+  <g id="scene-laptop" class="wb-obj wb-obj--laptop" stroke="var(--wb-stroke)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <polygon points="546,304 666,364 592,400 474,340" fill="var(--wb-shadow)" opacity=".5" filter="url(#wb-soft)"/>
+    <polygon points="540,292 658,351 584,388 466,329" fill="var(--wb-metal-deep)" stroke="var(--wb-metal-3)"/>
+    <polygon points="540,292 658,351 584,388 466,329" fill="var(--wb-screen-2)" opacity=".25"/>
+    <polygon points="466,329 584,388 584,394 466,335" fill="var(--wb-metal-3)" stroke="var(--wb-metal-3)"/>
+    <polygon points="584,388 658,351 658,357 584,394" fill="var(--wb-metal-3)" stroke="var(--wb-metal-3)"/>
+    <path d="M470 330 L582 386" fill="none" stroke="var(--wb-metal-hi)" stroke-width="1.4" opacity=".55"/>
+    <g fill="var(--wb-key)" stroke="var(--wb-key-line)" stroke-width="1">
+      <polygon points="528,306 537.5,310.75 531.1,313.95 521.6,309.2"/>
+      <polygon points="540,312 549.5,316.75 543.1,319.95 533.6,315.2"/>
+      <polygon points="552,318 561.5,322.75 555.1,325.95 545.6,321.2"/>
+      <polygon points="564,324 573.5,328.75 567.1,331.95 557.6,327.2"/>
+      <polygon points="576,330 585.5,334.75 579.1,337.95 569.6,333.2"/>
+      <polygon points="588,336 597.5,340.75 591.1,343.95 581.6,339.2"/>
+      <polygon points="600,342 609.5,346.75 603.1,349.95 593.6,345.2"/>
+      <polygon points="519,310.5 528.5,315.25 522.1,318.45 512.6,313.7"/>
+      <polygon points="531,316.5 540.5,321.25 534.1,324.45 524.6,319.7"/>
+      <polygon points="543,322.5 552.5,327.25 546.1,330.45 536.6,325.7"/>
+      <polygon points="555,328.5 564.5,333.25 558.1,336.45 548.6,331.7"/>
+      <polygon points="567,334.5 576.5,339.25 570.1,342.45 560.6,337.7"/>
+      <polygon points="579,340.5 588.5,345.25 582.1,348.45 572.6,343.7"/>
+      <polygon points="591,346.5 600.5,351.25 594.1,354.45 584.6,349.7"/>
+      <polygon points="510,315 519.5,319.75 513.1,322.95 503.6,318.2"/>
+      <polygon points="522,321 531.5,325.75 525.1,328.95 515.6,324.2"/>
+      <polygon points="534,327 543.5,331.75 537.1,334.95 527.6,330.2"/>
+      <polygon points="546,333 555.5,337.75 549.1,340.95 539.6,336.2"/>
+      <polygon points="558,339 567.5,343.75 561.1,346.95 551.6,342.2"/>
+      <polygon points="570,345 579.5,349.75 573.1,352.95 563.6,348.2"/>
+      <polygon points="582,351 591.5,355.75 585.1,358.95 575.6,354.2"/>
+      <polygon points="501,319.5 510.5,324.25 504.1,327.45 494.6,322.7"/>
+      <polygon points="513,325.5 522.5,330.25 516.1,333.45 506.6,328.7"/>
+      <polygon points="525,331.5 534.5,336.25 528.1,339.45 518.6,334.7"/>
+      <polygon points="537,337.5 546.5,342.25 540.1,345.45 530.6,340.7"/>
+      <polygon points="549,343.5 558.5,348.25 552.1,351.45 542.6,346.7"/>
+      <polygon points="561,349.5 570.5,354.25 564.1,357.45 554.6,352.7"/>
+      <polygon points="573,355.5 582.5,360.25 576.1,363.45 566.6,358.7"/>
+    </g>
+    <polygon points="528,346 550,357 538,363 516,352" fill="var(--wb-metal-3)" stroke="var(--wb-metal-2)" stroke-width="1.2"/>
+    <path d="M532 349 L546 356" stroke="var(--wb-metal-hi)" stroke-width="1" opacity=".4"/>
+    <g fill="var(--wb-metal-3)" stroke="none">
+      <circle cx="574" cy="309" r="1.6"/>
+      <circle cx="586" cy="315" r="1.6"/>
+      <circle cx="598" cy="321" r="1.6"/>
+      <circle cx="580" cy="311" r="1.4" opacity=".6"/>
+      <circle cx="592" cy="317" r="1.4" opacity=".6"/>
+    </g>
+    <polygon points="540,176 658,235 658,351 540,292" fill="var(--wb-metal-deep)" stroke="var(--wb-metal-3)"/>
+    <polygon points="540,176 658,235 658,351 540,292" fill="var(--wb-screen-2)" opacity=".4"/>
+    <polygon points="550,188 650,238 650,332 550,282" fill="url(#wb-screen)" stroke="var(--wb-metal-3)" stroke-width="1.6"/>
+    <g class="wb-screen-glow" opacity="var(--wb-screen-op)">
+      <ellipse cx="600" cy="246" rx="58" ry="52" fill="url(#wb-screen-fade)" clip-path="url(#wb-screen-clip)"/>
+    </g>
+    <g clip-path="url(#wb-screen-clip)">
+      <g fill="none" stroke-linecap="round">
+        <path d="M558 206 L598 226" stroke="var(--wb-code-accent)" stroke-width="2.8"/>
+        <path d="M570 216 L622 242" stroke="var(--wb-code)" stroke-width="2.4"/>
+        <path d="M570 226 L602 242" stroke="var(--wb-code-dim)" stroke-width="2.2"/>
+        <path d="M558 236 L630 272" stroke="var(--wb-code)" stroke-width="2.2"/>
+        <path d="M570 246 L596 259" stroke="var(--wb-code-dim)" stroke-width="2"/>
+        <path d="M570 256 L642 292" stroke="var(--wb-code)" stroke-width="2.4"/>
+        <path d="M558 266 L612 293" stroke="var(--wb-code-dim)" stroke-width="2"/>
+        <path d="M570 276 L590 286" stroke="var(--wb-code-dim)" stroke-width="2"/>
+        <polygon points="598,288 606,292 606,298 598,294" fill="var(--wb-code-accent)" stroke="none"/>
+        <path d="M550 198 L650 248" stroke="var(--wb-code-dim)" stroke-width="1" opacity=".45"/>
+      </g>
+      <polygon points="550,188 650,238 650,282 550,232" fill="url(#wb-screen-fade)"/>
+    </g>
+    <circle cx="597" cy="207" r="2.2" fill="var(--wb-metal-3)" stroke="none"/>
+    <circle cx="597" cy="207" r="1" fill="var(--wb-metal-hi)" stroke="none"/>
+    <path d="M536 296 L661 358" fill="none" stroke="var(--wb-metal-3)" stroke-width="5"/>
+    <path d="M536 296 L661 358" fill="none" stroke="var(--wb-metal-2)" stroke-width="2"/>
+    <g fill="var(--wb-metal-3)" stroke="none" opacity=".8">
+      <rect x="652" y="360" width="8" height="3" rx="1" transform="rotate(26 656 361)"/>
+      <rect x="646" y="367" width="9" height="3" rx="1" transform="rotate(26 650 368)"/>
+    </g>
+  </g>
+
+  <g id="scene-toolbox" class="wb-obj wb-obj--toolbox" stroke="var(--wb-stroke)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <polygon points="752,392 860,392 838,436 726,436" fill="var(--wb-shadow)" opacity=".45" filter="url(#wb-soft)"/>
+    <polygon points="738,384 795,412 795,443 738,415" fill="var(--wb-tool-2)" stroke="var(--wb-tool-3)"/>
+    <polygon points="795,412 852,384 852,415 795,443" fill="var(--wb-tool-3)" stroke="var(--wb-tool-3)"/>
+    <path d="M744 392 L792 416" fill="none" stroke="var(--wb-tool-hi)" stroke-width="1.4" opacity=".55"/>
+    <path d="M744 404 L792 428" fill="none" stroke="var(--wb-tool-3)" stroke-width="1.4" opacity=".8"/>
+    <polygon points="738,374.5 795,403 795,412 738,383.5" fill="var(--wb-tool-2)" stroke="var(--wb-tool-3)"/>
+    <polygon points="795,403 852,374.5 852,383.5 795,412" fill="var(--wb-tool-3)" stroke="var(--wb-tool-3)"/>
+    <polygon points="795,346 852,374.5 795,403 738,374.5" fill="url(#wb-tool-lid)" stroke="var(--wb-tool-3)"/>
+    <path d="M738 374.5 L795 403 L852 374.5" fill="none" stroke="var(--wb-tool-3)" stroke-width="2.4"/>
+    <path d="M738 383.5 L795 412 L852 383.5" fill="none" stroke="var(--wb-metal-3)" stroke-width="2"/>
+    <g fill="var(--wb-metal)" stroke="var(--wb-metal-3)" stroke-width="1.6">
+      <polygon points="795,346 806,351.5 795,357 784,351.5"/>
+      <polygon points="738,374.5 749,380 738,385.5 727,380"/>
+      <polygon points="852,374.5 863,380 852,385.5 841,380"/>
+    </g>
+    <g stroke="var(--wb-metal-3)" stroke-width="1.5">
+      <rect x="762" y="396" width="13" height="21" rx="3" fill="var(--wb-metal-2)"/>
+      <rect x="815" y="396" width="13" height="21" rx="3" fill="var(--wb-metal-2)"/>
+      <path d="M762 392 h13" stroke="var(--wb-metal-hi)" stroke-width="2" fill="none"/>
+      <path d="M815 392 h13" stroke="var(--wb-metal-hi)" stroke-width="2" fill="none"/>
+    </g>
+    <g fill="var(--wb-tool-3)" stroke="none">
+      <circle cx="768.5" cy="406" r="2.2"/>
+      <circle cx="821.5" cy="406" r="2.2"/>
+    </g>
+    <g fill="none" stroke="var(--wb-metal-hi)" stroke-width="1" opacity=".5">
+      <path d="M766 399 h5"/>
+      <path d="M819 399 h5"/>
+    </g>
+    <path d="M779 363 L779 351" fill="none" stroke="var(--wb-metal-3)" stroke-width="6"/>
+    <path d="M811 379 L811 367" fill="none" stroke="var(--wb-metal-3)" stroke-width="6"/>
+    <path d="M774 351 Q779 344 790 347 L800 355 Q811 361 816 371" fill="none" stroke="var(--wb-metal-3)" stroke-width="10"/>
+    <path d="M774 351 Q779 344 790 347 L800 355 Q811 361 816 371" fill="none" stroke="var(--wb-metal-2)" stroke-width="6.5"/>
+    <path d="M776 350 Q780 346 789 349 L799 356 Q809 361 814 369" fill="none" stroke="var(--wb-metal-hi)" stroke-width="1.4" opacity=".8"/>
+    <g fill="var(--wb-metal-deep)" stroke="var(--wb-metal-3)" stroke-width="1.4">
+      <polygon points="779,363 786,366.5 779,370 772,366.5"/>
+      <polygon points="811,379 818,382.5 811,386 804,382.5"/>
+    </g>
+    <g fill="none" stroke="var(--wb-tool-hi)" stroke-width="1.2" opacity=".45">
+      <path d="M752 370 l10 5"/>
+      <path d="M812 358 l9 4"/>
+      <path d="M742 400 l8 4"/>
+    </g>
+    <g fill="var(--wb-metal-3)" stroke="none" opacity=".7">
+      <circle cx="745" cy="382" r="1.5"/>
+      <circle cx="845" cy="382" r="1.5"/>
+    </g>
+  </g>
+
+  <g id="scene-notebook" class="wb-obj wb-obj--notebook" stroke="var(--wb-stroke)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="366" cy="424" rx="78" ry="20" fill="var(--wb-shadow)" opacity=".45" filter="url(#wb-soft)"/>
+    <polygon points="352,368 424,404 370,431 298,395" fill="var(--wb-book-edge)" stroke="var(--wb-book-edge)"/>
+    <polygon points="298,395 370,431 370,436 298,400" fill="var(--wb-book-edge)" stroke="var(--wb-book-edge)"/>
+    <polygon points="370,431 424,404 424,409 370,436" fill="var(--wb-book-2)" stroke="var(--wb-book-edge)"/>
+    <path d="M300 394 L364 425" fill="none" stroke="var(--wb-paper-3)" stroke-width="2" opacity=".5"/>
+    <g stroke="var(--wb-paper-3)" stroke-width="1">
+      <polygon points="300,389 370,426 370,431 300,394" fill="var(--wb-paper-2)"/>
+      <polygon points="370,426 422,400 422,405 370,431" fill="var(--wb-paper-2)"/>
+      <path d="M303 393 L368 427" fill="none" opacity=".7"/>
+      <path d="M303 397 L368 431" fill="none" opacity=".5"/>
+      <path d="M373 428 L420 402" fill="none" opacity=".6"/>
+    </g>
+    <polygon points="352,356 424,392 370,419 298,383" fill="url(#wb-cover)" stroke="var(--wb-book-edge)"/>
+    <polygon points="298,383 370,419 370,425 298,389" fill="var(--wb-book-2)" stroke="var(--wb-book-edge)"/>
+    <polygon points="370,419 424,392 424,398 370,425" fill="var(--wb-book-2)" stroke="var(--wb-book-edge)"/>
+    <path d="M302 385 L368 419" fill="none" stroke="var(--wb-book-edge)" stroke-width="5" opacity=".55"/>
+    <path d="M352 358 L420 392" fill="none" stroke="var(--wb-book-edge)" stroke-width="1.4" opacity=".5"/>
+    <path d="M354 360 L304 385" fill="none" stroke="var(--wb-book-label)" stroke-width="1.2" opacity=".35"/>
+    <g fill="none" stroke="var(--wb-book-label)" stroke-width="1.2" opacity=".55" stroke-dasharray="2 4">
+      <path d="M306 387 L366 417"/>
+    </g>
+    <polygon points="396.6,378.3 403.6,381.8 349.6,408.8 342.6,405.3" fill="var(--wb-book-edge)" stroke="var(--wb-book-edge)"/>
+    <path d="M399 381 L347 407" fill="none" stroke="var(--wb-book-label)" stroke-width="1" opacity=".3"/>
+    <polygon points="330,376 364,393 342,404 308,385" fill="var(--wb-book-label)" stroke="var(--wb-paper-3)" stroke-width="1.2"/>
+    <g fill="none" stroke="var(--wb-ink)" stroke-width="1.4" opacity=".65">
+      <path d="M318 382 L348 397"/>
+      <path d="M320 389 L340 399"/>
+      <path d="M316 387 L322 390"/>
+    </g>
+    <polygon points="370,419 380,414 375,423 367,426" fill="var(--wb-book-label)" stroke="var(--wb-paper-3)" stroke-width="1"/>
+    <g transform="translate(0 0)">
+      <polygon points="273,416 314,436 314,440 273,420" fill="var(--wb-metal-2)" stroke="var(--wb-metal-3)" stroke-width="1.2"/>
+      <polygon points="273,412 314,432 314,436 273,416" fill="var(--wb-paper-3)" stroke="var(--wb-paper-2)" stroke-width="1.2"/>
+      <path d="M276 414 L311 431" stroke="var(--wb-metal-hi)" stroke-width="1.1" opacity=".5" fill="none"/>
+      <polygon points="314,432 325,437 316,440 314,436" fill="var(--wb-ink)" stroke="var(--wb-stroke)" stroke-width="1"/>
+      <polygon points="268,414 273,412 273,420 268,422" fill="var(--wb-book)" stroke="var(--wb-book-edge)" stroke-width="1"/>
+    </g>
+  </g>
+
+  <g id="scene-envelope" class="wb-obj wb-obj--envelope" stroke="var(--wb-stroke)" stroke-width="2" stroke-linejoin="round">
+    <ellipse cx="515" cy="551" rx="88" ry="18" fill="var(--wb-shadow)" opacity=".45" filter="url(#wb-soft)"/>
+    <polygon points="445,508 525,548 525,554 445,514" fill="var(--wb-paper-2)" stroke="var(--wb-paper-3)"/>
+    <polygon points="525,548 585,518 585,524 525,554" fill="var(--wb-paper-3)" stroke="var(--wb-paper-3)"/>
+    <polygon points="505,478 585,518 525,548 445,508" fill="url(#wb-paper)" stroke="var(--wb-paper-3)"/>
+    <polygon points="445,508 585,518 515,530" fill="var(--wb-paper-2)" opacity=".55" stroke="none"/>
+    <g fill="none" stroke="var(--wb-paper-3)" stroke-width="1.4">
+      <path d="M445,508 L515,530"/>
+      <path d="M585,518 L515,530"/>
+      <path d="M505,478 L515,530" opacity=".35"/>
+    </g>
+    <g fill="none" stroke="var(--wb-ink)" stroke-width="1.4" opacity=".38" stroke-linecap="round">
+      <path d="M468,512 L506,531"/>
+      <path d="M470,520 L496,533"/>
+      <path d="M478,526 L492,533"/>
+    </g>
+    <polygon points="542,489 562,499 553,503.5 533,493.5" fill="var(--wb-book)" stroke="var(--wb-book-edge)" stroke-width="1.2"/>
+    <polygon points="546,492 558,498 553,500.5 541,494.5" fill="none" stroke="var(--wb-book-label)" stroke-width="1.2" opacity=".8"/>
+    <path d="M549 496 L556 496" stroke="var(--wb-book-label)" stroke-width="1.2" opacity=".7"/>
+    <circle cx="515" cy="530" r="11" fill="var(--wb-book)" stroke="var(--wb-book-edge)" stroke-width="1.6"/>
+    <circle cx="515" cy="530" r="7.5" fill="none" stroke="var(--wb-book-label)" stroke-width="1" opacity=".55"/>
+    <path d="M515 524 L518 530 L515 536 L512 530 Z" fill="var(--wb-book-label)" opacity=".75"/>
+    <path d="M509 527 L521 533" stroke="var(--wb-book-label)" stroke-width="1" opacity=".45"/>
+    <path d="M447 509 L583 519" fill="none" stroke="var(--wb-paper-3)" stroke-width="1" opacity=".6"/>
+  </g>
+  <g class="wb-prop wb-prop--mug" stroke="var(--wb-stroke)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="654" cy="474" rx="46" ry="20" fill="var(--wb-shadow)" opacity=".4" filter="url(#wb-soft)"/>
+    <ellipse cx="654" cy="468" rx="37" ry="18" fill="none" stroke="var(--wb-grain)" stroke-width="1.6" opacity=".45"/>
+    <path d="M676 448 C699 446 700 470 675 470" fill="none" stroke="var(--wb-book-edge)" stroke-width="10"/>
+    <path d="M676 448 C696 448 697 468 675 468" fill="none" stroke="var(--wb-tool-2)" stroke-width="6"/>
+    <path d="M628 440 L628 464 Q654 483 680 464 L680 440 Z" fill="var(--wb-tool)" stroke="var(--wb-book-edge)"/>
+    <path d="M628 440 L628 464 Q640 473 654 474" fill="none" stroke="var(--wb-tool-hi)" stroke-width="2.2" opacity=".7"/>
+    <path d="M636 458 L636 469" fill="none" stroke="var(--wb-tool-3)" stroke-width="2" opacity=".6"/>
+    <ellipse cx="654" cy="440" rx="26" ry="13" fill="var(--wb-paper-2)" stroke="var(--wb-book-edge)"/>
+    <ellipse cx="654" cy="441" rx="21" ry="9.5" fill="var(--wb-book-edge)" opacity=".9"/>
+    <path d="M638 443 Q654 452 670 443" fill="none" stroke="var(--wb-grain)" stroke-width="1.4" opacity=".7"/>
+    <path d="M632 437 Q654 425 676 437" fill="none" stroke="var(--wb-paper)" stroke-width="1.3" opacity=".5"/>
+    <path d="M676 446 C688 448 688 464 674 466" fill="none" stroke="var(--wb-tool-hi)" stroke-width="1.1" opacity=".45"/>
+    <circle cx="670" cy="454" r="1.6" fill="var(--wb-tool-hi)" stroke="none" opacity=".7"/>
+  </g>
+</svg>
