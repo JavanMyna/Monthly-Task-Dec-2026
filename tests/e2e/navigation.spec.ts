@@ -4,6 +4,12 @@ import { expect, test } from '@playwright/test';
 
 const SCREENSHOT_DIR = path.join(process.cwd(), 'docs', 'screenshots', 'v1.1', 'after');
 
+const CONTACTS = [
+  { label: 'GitHub', href: 'https://github.com/JavanMyna' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/fredricko-emmory-pinso-49b481449/' },
+  { label: 'javanmyna.dev@gmail.com', href: 'mailto:javanmyna.dev@gmail.com' },
+] as const;
+
 const NAV_ITEMS = [
   { label: 'Home', href: '#home', path: '~/home' },
   { label: 'About', href: '#profile', path: '~/profile' },
@@ -244,6 +250,55 @@ test.describe('workspace navigation', () => {
   });
 });
 
+test.describe('contact brand links', () => {
+  for (const theme of ['light', 'dark'] as const) {
+    for (const width of [390, 1440] as const) {
+      test(`${width}px ${theme}: brand icons keep names, hrefs and sizing`, async ({ page }) => {
+        await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+        await page.emulateMedia({ colorScheme: theme });
+        await page.goto('/');
+        const links = page.locator('.connect-links');
+        await links.scrollIntoViewIfNeeded();
+
+        for (const contact of CONTACTS) {
+          const link = links.getByRole('link', { name: contact.label, exact: true });
+          await expect(link).toHaveCount(1);
+          await expect(link).toBeVisible();
+          await expect(link).toHaveAttribute('href', contact.href);
+          const icon = link.locator('svg');
+          await expect(icon).toHaveCount(1);
+          await expect(icon).toHaveAttribute('aria-hidden', 'true');
+          await expect(icon).toHaveAttribute('focusable', 'false');
+          await expect(icon.locator('title')).toHaveCount(0);
+          await expect(link.locator('span[aria-hidden="true"]')).toHaveCount(1);
+          expect(
+            await link.evaluate((el) => el.getBoundingClientRect().right <= innerWidth + 1),
+            `${contact.label} link within viewport`,
+          ).toBe(true);
+        }
+
+        const iconBoxes = await page
+          .locator('.connect-links .contact-label > svg')
+          .evaluateAll((elements) =>
+            elements.map((el) => {
+              const rect = el.getBoundingClientRect();
+              return { width: rect.width, height: rect.height };
+            }),
+          );
+        expect(iconBoxes, 'three contact icons').toHaveLength(3);
+        for (const box of iconBoxes) {
+          expect(box.width).toBeGreaterThanOrEqual(19.5);
+          expect(box.width).toBeLessThanOrEqual(20.5);
+          expect(box.height).toBeGreaterThanOrEqual(19.5);
+          expect(box.height).toBeLessThanOrEqual(20.5);
+        }
+        const widths = iconBoxes.map((box) => box.width);
+        expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(0.5);
+      });
+    }
+  }
+});
+
 test.describe('mobile navigation', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
@@ -312,6 +367,12 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('.timeline > li')).toHaveCount(8);
     await expect(page.locator('.project-card')).toHaveCount(2);
     await expect(page.locator('#connect')).toContainText('javanmyna.dev@gmail.com');
+    for (const contact of CONTACTS) {
+      const link = page.locator('.connect-links').getByRole('link', { name: contact.label, exact: true });
+      await expect(link).toHaveCount(1);
+      await expect(link).toHaveAttribute('href', contact.href);
+      await expect(link.locator('svg[aria-hidden="true"][focusable="false"]')).toHaveCount(1);
+    }
 
     for (const item of WORKBENCH_ACTIONS) {
       const control = page.locator(`.workbench [data-workbench-object="${item.object}"]`);

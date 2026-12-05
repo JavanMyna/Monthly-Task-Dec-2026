@@ -724,6 +724,22 @@ figure {
   text-decoration: none;
   overflow-wrap: anywhere;
 }
+.contact-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.contact-label > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.contact-label > svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: currentColor;
+}
 .personal-link {
   display: inline-flex;
   align-items: center;
