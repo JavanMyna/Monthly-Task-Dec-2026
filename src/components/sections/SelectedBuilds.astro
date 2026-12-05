@@ -4,4 +4,4 @@ import SectionHeading from '../ui/SectionHeading.astro';
 import ProjectCard from '../ui/ProjectCard.astro';
 import ProjectInspector from '../ui/ProjectInspector.astro';
 ---
-<section id="projects" class="section"><SectionHeading number="03" path="~/projects" title="Selected builds." subtitle="One personal world. One shared event. Two different reasons to make something work."/><div class="project-grid">{projects.map(project => <ProjectCard project={project}/>)}</div>{projects.map(project => <ProjectInspector project={project}/>)}</section>
+<section id="projects" class="section"><SectionHeading number="03" path="~/projects" title="Selected builds." subtitle="A personal world and a shared event, built for two different reasons."/><div class="project-grid">{projects.map(project => <ProjectCard project={project}/>)}</div>{projects.map(project => <ProjectInspector project={project}/>)}</section>

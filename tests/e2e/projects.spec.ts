@@ -10,7 +10,7 @@ const PROJECTS = [
     role: 'Designer & developer',
     status: 'Live',
     description:
-      'An interactive personal portfolio built around a clickable room, with creative galleries and a Supabase-backed guestbook.',
+      'My personal portfolio, with a clickable room, creative galleries, and a Supabase-backed guestbook.',
     technologies: ['HTML', 'CSS', 'JavaScript', 'Supabase', 'PostgreSQL', 'GitHub Pages'],
     repository: 'https://github.com/JavanMyna/myta-catalogue',
     live: 'https://javanmyna.fyi/',
@@ -22,14 +22,14 @@ const PROJECTS = [
     role: 'Developer & maintainer · team project',
     status: 'Event completed · demo online',
     description:
-      'A team-built tournament platform for match results, audience predictions, rankings and an administrator-operated Lucky Draw.',
+      'A team-built platform for tournament results, audience predictions, rankings, and an administrator-operated Lucky Draw.',
     technologies: ['HTML', 'CSS', 'JavaScript', 'Firebase Authentication', 'Cloud Firestore', 'Firebase Hosting'],
     repository: 'https://github.com/GDGoC-USM/gamefest-tetrio-2026',
     live: 'https://gamefest-tetrio-2026.web.app/',
   },
 ] as const;
 
-const SCREENSHOT_DIR = path.join(process.cwd(), 'docs', 'screenshots');
+const SCREENSHOT_DIR = path.join(process.cwd(), 'docs', 'screenshots', 'v1.1', 'after');
 
 function card(page: Page, id: string) {
   return page.locator(`[data-project-card="${id}"]`);

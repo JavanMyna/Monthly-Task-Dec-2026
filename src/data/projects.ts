@@ -27,9 +27,9 @@ export const projects: readonly Project[] = [
     role: "Designer & developer",
     status: "Live",
     description:
-      "An interactive personal portfolio built around a clickable room, with creative galleries and a Supabase-backed guestbook.",
+      "My personal portfolio, with a clickable room, creative galleries, and a Supabase-backed guestbook.",
     purpose:
-      "Make personal creative work explorable through physical objects rather than a conventional list.",
+      "Let people explore my creative work by clicking objects in a room rather than browsing a list.",
     contributions: [
       "Original room and hotspot concept, interface design, and interactions.",
       "Supabase guestbook integration and custom-domain setup.",
@@ -65,7 +65,7 @@ export const projects: readonly Project[] = [
     role: "Developer & maintainer · team project",
     status: "Event completed · demo online",
     description:
-      "A team-built tournament platform for match results, audience predictions, rankings and an administrator-operated Lucky Draw.",
+      "A team-built platform for tournament results, audience predictions, rankings, and an administrator-operated Lucky Draw.",
     purpose:
       "Support a live community tournament with shared event state and validated administrator workflows. The event concluded on 28 November 2026.",
     contributions: [

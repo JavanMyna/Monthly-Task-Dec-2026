@@ -1,18 +1,18 @@
-# mynarcOS — The Builder’s Workbench
+# mynarcOS: The Builder’s Workbench
 
 A professional portfolio for **Fredricko Emmory Pinso / JavanMyna**, a Computer Science (Intelligent Computing) undergraduate at Universiti Sains Malaysia.
 
-An ordinary desk becomes a way to explore: laptop for projects, notebook for biography, toolbox for tools, envelope for contact, and a lamp that changes the whole workspace’s theme.
+The workspace is an ordinary desk you can explore: laptop for projects, notebook for biography, toolbox for tools, envelope for contact, and a lamp that changes the theme.
 
 **Source:** [JavanMyna/Monthly-Task-Dec-2026](https://github.com/JavanMyna/Monthly-Task-Dec-2026/tree/feat/mynarcos-portfolio)  
 **Release branch:** `feat/mynarcos-portfolio`  
-**Hosting:** Cloudflare Pages Git integration is blocked on account authentication. No production URL is claimed. The upstream submission PR is prepared, not created.
+**Hosting:** [mynarcos-workbench.pages.dev](https://mynarcos-workbench.pages.dev/) is an observed deployed baseline. Automatic deployment is checked for each pushed v1.1 head; see [current verification](docs/testing.md#v11-visual-polish). Dashboard build/environment settings remain unverified. The upstream submission PR is prepared, not created.
 
 ## The workspace
 
-![Desktop dark workspace](docs/screenshots/desktop-dark-1440.png)
+![Desktop dark workspace](docs/screenshots/v1.1/after/desktop-dark-hero.png)
 
-![Mobile light workspace](docs/screenshots/mobile-light-390.png)
+![Mobile light workspace](docs/screenshots/v1.1/after/mobile-light-hero.png)
 
 The visual language borrows from a builder’s desk, not a simulated operating system. Warm wood, paper, restrained red, technical rules, and readable typography connect the original isometric illustration to the rest of the page. No boot sequence, fake terminal output, or essential content hidden behind objects.
 
@@ -21,10 +21,12 @@ The visual language borrows from a builder’s desk, not a simulated operating s
 - Six sections: Home, About, Projects, Toolbox, Timeline, Contact.
 - Original inline SVG workbench with native, keyboard-accessible object controls.
 - Light and dark themes shared by the lamp and header control; OS defaults, persistence, and cross-tab synchronization.
-- Two evidence-backed builds: **MytaCatalogue** and the team-built **GameFest TETR.IO Showdown**.
+- Two documented projects: **MytaCatalogue** and the team-built **GameFest TETR.IO Showdown**.
 - Native project dialogs with direct repository/demo links, focus restoration, and mobile scrolling.
 - Static, readable content without JavaScript; no analytics, backend, contact form, or client framework.
 - Self-hosted fonts and responsive AVIF/WebP project previews.
+
+Portrait exploration stays outside the website: [Option A, portrait-free](docs/visual-alternatives/issue-03-profile/option-a.html) and [Option B, identity-card mockup](docs/visual-alternatives/issue-03-profile/option-b.html). Option A is recommended for now; [issue #3](https://github.com/JavanMyna/Monthly-Task-Dec-2026/issues/3) awaits the owner’s decision. No real photograph is included.
 
 ## Run locally
 
@@ -69,7 +71,7 @@ docs/              Requirements, architecture, evidence, scope register
 
 ## Cloudflare Pages deployment
 
-Create a **separate Git-integrated Pages project**. Do not use Direct Upload or modify existing domains/projects.
+The Git-integrated project **already exists**. Do not recreate it or modify hosting, DNS or environment settings for visual polish. The recipe below is historical setup guidance, not observed dashboard configuration.
 
 1. Sign in to Cloudflare → Workers & Pages → Create application → Continue to Pages → Import existing Git repository.
 2. Connect GitHub and authorize **only** `JavanMyna/Monthly-Task-Dec-2026`.
@@ -101,7 +103,7 @@ See [findings and source ledger](findings.md). The [original assignment](docs/of
 | GitHub / LinkedIn / email | Correct sourced hrefs; LinkedIn independently unverified |
 | Public source and clean README | Feature branch in public target fork; local scope register |
 | Optimized images | Genuine previews through Astro’s responsive image pipeline |
-| HTTPS portfolio deployment | **Blocked:** Cloudflare sign-in/repository authorization required |
+| HTTPS portfolio deployment | [Observed Pages baseline](https://mynarcos-workbench.pages.dev/); exact v1.1 deployment evidence in [testing](docs/testing.md#v11-visual-polish) |
 | Upstream submission PR | **Prepared only:** owner review required; not created |
 
-The [14-scope register](docs/project-tracking.md), [completion report](done.md), and [prepared submission](docs/submission-pr.md) distinguish verified completion from partial or blocked acceptance. GitHub Issues remain disabled: **zero issues created or closed remotely**.
+The [14-scope register](docs/project-tracking.md), [completion report](done.md), and [prepared submission](docs/submission-pr.md) preserve the original release assessment. Seven separate issues track [v1.1 Visual Polish](https://github.com/JavanMyna/Monthly-Task-Dec-2026/issues?q=is%3Aissue+milestone%3A%22v1.1+%E2%80%94+Visual+Polish%22); their current results are recorded separately, without rescoring F1–F14.

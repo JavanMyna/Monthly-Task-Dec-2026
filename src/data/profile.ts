@@ -4,8 +4,8 @@ export const profile = {
   intro:
     "A Computer Science undergraduate at Universiti Sains Malaysia, specialising in Intelligent Computing. I make practical software with a creative point of view.",
   about: [
-    "From Life Science at Kolej Matrikulasi Labuan to computing at USM, curiosity has been the common thread. I teach myself by building things I want to use.",
-    "I work with browser technologies and collaborate on real projects. My process starts with a brief, uses AI-assisted implementation, and continues with personal review, testing, and debugging.",
+    "I moved from Life Science at Kolej Matrikulasi Labuan to computing at USM. I learn by building things I want to use.",
+    "I build with browser technologies and work with others on projects. I start with a brief, use AI-assisted implementation, then review, test, and debug the result.",
   ],
   education: [
     {

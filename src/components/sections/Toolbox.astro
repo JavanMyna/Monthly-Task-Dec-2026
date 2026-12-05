@@ -2,4 +2,4 @@
 import { skills } from '../../data/skills';
 import SectionHeading from '../ui/SectionHeading.astro';
 ---
-<section id="toolbox" class="section"><SectionHeading number="04" path="~/toolbox" title="Tools, not trophies." subtitle="A working inventory of what I use, what I have tried, and what I am learning next."/><div class="skills-grid">{skills.map(group => <article class="skill-group"><h3>{group.title}</h3><p>{group.description}</p><ul>{group.items.map(item => <li>{item}</li>)}</ul></article>)}</div></section>
+<section id="toolbox" class="section"><SectionHeading number="04" path="~/toolbox" title="Tools, not trophies." subtitle="What I use, what I have tried, and what I am learning."/><div class="skills-grid">{skills.map(group => <article class="skill-group"><h3>{group.title}</h3><p>{group.description}</p><ul>{group.items.map(item => <li>{item}</li>)}</ul></article>)}</div></section>

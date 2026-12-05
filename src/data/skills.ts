@@ -6,8 +6,8 @@ export interface SkillGroup {
 export const skills: readonly SkillGroup[] = [
   {
     title: "Languages",
-    description: "The languages I use and am learning.",
-    items: ["JavaScript", "Python — basic", "C++ — basic"],
+    description: "Languages I use or am learning.",
+    items: ["JavaScript", "Python (basic)", "C++ (basic)"],
   },
   {
     title: "Frontend",
@@ -25,7 +25,7 @@ export const skills: readonly SkillGroup[] = [
   },
   {
     title: "Developer tools",
-    description: "A brief, a build, and careful review.",
+    description: "Planning, version control, and debugging.",
     items: [
       "Git",
       "GitHub",
