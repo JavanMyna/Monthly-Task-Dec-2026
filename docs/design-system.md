@@ -1,0 +1,165 @@
+# mynarcOS — Design System
+
+Status: **approved specification; implementation pending.** Nothing here is a claim that a style has been rendered or measured. Visual evidence will be recorded in `docs/testing.md` and `docs/screenshots/`.
+
+## 1. Identity and principles
+
+mynarcOS presents a developer's **workbench**, not a dashboard or résumé template. The public surface is a workspace: system bar, path-style navigation, a desk scene, technical rules and a status bar. Every creative element must stay subordinate to readable content.
+
+Principles:
+
+1. Content first: all essential copy exists in initial HTML without JS.
+2. One coherent material world: warm wood, quiet paper/metal, single upper-left light.
+3. Honest system metaphor: "Workspace ready" and a real local clock, never fake uptime or backend activity.
+4. Restraint: one accent family (red), no neon/glass, no motion loops.
+5. Accessibility is structural: focus, contrast, 44px targets, no hidden essential copy.
+
+## 2. Color tokens
+
+Light text goes on filled red CTAs; small red body copy is not used on dark surfaces. Decorative borders carry no control affordance; interactive borders/focus use the stronger tokens.
+
+| Role | Dark | Light |
+| --- | --- | --- |
+| Background | `#100E10` | `#F5EFE5` |
+| Secondary background | `#161215` | `#EEE4D7` |
+| Raised surface | `#25191C` | `#FFFAF2` |
+| Primary text | `#F7EEE5` | `#292326` |
+| Secondary text | `#B9A2A1` | `#685A59` |
+| Brand red / filled CTA | `#D11A1A` | `#9F252B` |
+| Text accent / focus | `#F07570` | `#7F1E23` |
+| Decorative border | `#563034` | `#CBB8AD` |
+| Interactive border | `#A4777B` | `#8A7169` |
+| Success | `#97B79A` | `#2C6847` |
+
+Illustration face shades derive from the same material palette (warm wood, paper, metal, red accent), not unrelated UI accent colors. If an actual AA check fails a pairing, use primary text on the current surface rather than weakening the contrast goal.
+
+## 3. Typography
+
+| Use | Family | Size/behavior |
+| --- | --- | --- |
+| Large headings / hero | Space Grotesk Variable | hero `clamp`, roughly 40–72px |
+| Body | Inter Variable | 16px minimum, 1.6 line height |
+| Paths, metadata, labels | JetBrains Mono Variable | 12px minimum |
+| Short brand/version accents | Press Start 2P | 12px minimum only |
+
+- Latin-only `@font-face` entries use verified package assets:
+  - `@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2`
+  - `@fontsource-variable/inter/files/inter-latin-wght-normal.woff2`
+  - `@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2`
+  - `@fontsource/press-start-2p/latin-400.css` imported normally
+- The variable packages do **not** expose `latin.css`; do not reference that entry.
+- `font-display: swap`; preload only Inter and heading WOFF2 with system fallbacks.
+- No pixel fonts for paragraphs. Headings scale with `clamp`.
+- Preserve font license notices.
+
+## 4. Space, shape, borders
+
+- Spacing scale: 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96px.
+- Radii: 4 / 8 / 12px. Technical rules are 1px.
+- Restrained grid background behind hero/workspace only.
+- Status dots always carry text labels; color is never the sole carrier.
+- Section headings numbered in actual document order (01–06).
+- Scanlines only inside the SVG scene, never over body text.
+
+## 5. Layout shell
+
+Single document scroll; no nested viewport scroll panes.
+
+| Range | Behavior |
+| --- | --- |
+| ≥1024px | Sticky 48px top system bar; fixed 184px navigation rail below it; main content offset accordingly, max-width 1280px; 28px bottom status bar with reserved bottom padding |
+| 768–1023px | Compact wrapping horizontal navigation below the header |
+| <768px | Sticky compact header; native `<details>` navigation in flow; stacked content; static (non-obstructive) bottom status |
+
+- Safe-area padding and correct `scroll-margin-top` for anchored sections under the sticky bar.
+- Hero desktop split roughly 46% copy / 54% workbench; below 1024px copy then scene.
+- Real name and CTAs readable at 360px.
+
+## 6. Navigation contract
+
+| Label | Path | href |
+| --- | --- | --- |
+| Home | `~/home` | `#home` |
+| About | `~/profile` | `#profile` |
+| Projects | `~/projects` | `#projects` |
+| Toolbox | `~/toolbox` | `#toolbox` |
+| Timeline | `~/changelog` | `#changelog` |
+| Contact | `~/connect` | `#connect` |
+
+- Native anchors own history/direct links; no JS routing.
+- `src/scripts/navigation.ts` closes mobile `<details>` after activation/Escape and uses IntersectionObserver to set exactly one `aria-current='location'` plus status-path updates, without rewriting history during ordinary scrolling.
+- Skip link to `#main-content`; one semantic `<main>`; coherent headings; visible focus; 44×44px targets.
+
+## 7. Status bar
+
+- Shows truthful **Workspace ready**, `v1.0.0`, current section path, and a `<time>` formatted by `Intl.DateTimeFormat('en-MY', { timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', minute: '2-digit', hour12: false })`.
+- `src/scripts/clock.ts` formats immediately and updates once per minute; no seconds polling; no `aria-live` clock announcements.
+- Never imply server uptime, analytics or live backend activity.
+
+## 8. Workbench scene
+
+- `src/components/workbench/Workbench.astro` + editable `src/assets/workbench.svg`.
+- `viewBox='0 0 960 700'`, reserved `aspect-ratio: 960 / 700` to prevent layout shift; inline SVG (no hero image/base64).
+- One desk plane with corners approximately (80,360) → (500,150) → (920,360) → (500,570), visible thickness/legs.
+- Consistently projected laptop, notebook, toolbox, jointed lamp and envelope; single upper-left light; warm wood, quiet paper/metal faces; ~2px strokes.
+- Laptop screen shows a tiny readable code motif, not a fake animated terminal.
+- Dark/light material fills via CSS variables shared with the theme contract.
+- Named SVG groups per object; five native HTML anchor/button overlays positioned by percentage from viewBox geometry.
+
+Starting overlay rectangles (disjoint; preserve separation when enforcing ≥44px touch regions):
+
+| Object | x | y | w | h | Control | Action |
+| --- | --- | --- | --- | --- | --- | --- |
+| Laptop | 440 | 180 | 235 | 220 | anchor | View projects → `#projects` |
+| Notebook | 255 | 335 | 175 | 115 | anchor | Read about Fredricko → `#profile` |
+| Toolbox | 695 | 330 | 160 | 115 | anchor | Explore the toolbox → `#toolbox` |
+| Lamp | 190 | 135 | 140 | 180 | button | Dark theme; toggles shared preference, `aria-pressed` true iff dark |
+| Envelope | 440 | 470 | 155 | 85 | anchor | Contact Fredricko → `#connect` |
+
+- Keep drawn objects inside their regions; adjust visual polygons, not inconsistent perspective.
+- Standard navigation duplicates every object destination; no essential content hidden in the scene.
+- Brief labels/annotations, object highlight and visible focus on hover/focus. Coarse pointers see stable labels and one-tap activation.
+- CSS `:has()` on the workbench root highlights the SVG group matching the hovered/focused HTML control; no delegated highlighting script or geometry recalculation.
+- Hover translation ≤3px, ~150ms feedback, no loops. Reduced motion removes transforms, smooth scroll and transitions.
+- Lamp label explanatory: "Desk lamp · theme". Ambient light follows the active theme without dimming readable content or making hotspots undiscoverable.
+- JS-only lamp/toggle controls hidden until wiring exists; scene illustration and normal navigation remain useful without JS.
+
+## 9. Theme contract
+
+- Root attributes: `data-theme` (`light`/`dark`), `data-theme-source` (`manual`/`system`), `color-scheme`.
+- Storage key **`mynarcos-theme`**, accepted values **`light`/`dark`** only; invalid values behave as no preference; otherwise resolve `prefers-color-scheme`.
+- `src/scripts/theme-bootstrap.js` imported as raw text into a synchronous inline head script before CSS/body paint.
+- `src/scripts/theme.ts` exports `type Theme = 'light' | 'dark'`, `setTheme(theme: Theme, persist = true): void`, `initThemeControls(): void`.
+- Conventional toggle and lamp button both use `[data-theme-toggle]` semantics with identical label/pressed meaning; one delegated listener.
+- Manual choices persist; storage failure still toggles in memory; follow OS changes only while source is `system`; handle cross-tab changes and removal/`storage.clear()` using OS preference; never duplicate listeners.
+- CSS supports OS preference when JS is disabled and no attribute exists.
+- Catch storage access failures only; no uncaught errors.
+
+## 10. Projects and inspector
+
+- Two cards: MytaCatalogue slightly larger preview area; GameFest denser technical emphasis; stack below tablet.
+- Card: real preview/caption, name, description, actual role/status, technologies, direct **Repository** and **Live demo** links, **Inspect project**.
+- Links never nested inside whole-card links/buttons; external new-tab links use `rel='noopener noreferrer'` and accessible new-tab context.
+- `ProjectInspector.astro` server-renders one `<dialog id={'project-' + project.id}>` per card with titlebar, labelled heading, close control, larger preview/caption, overview/purpose, contributions, implementation, technologies, both links.
+- Static Astro text only; no runtime `innerHTML`/injected JSON.
+- `src/scripts/project-inspector.ts` exports `initProjectInspectors(): void`; binds `[data-project-open]` to matching `showModal()`, stores trigger, unhides JS-only inspect buttons after binding.
+- Native modality/focus trapping and Escape; focus close control on open; restore exact trigger after every close; lock background scroll while open and restore.
+- Close via explicit button, Escape, and backdrop click only outside dialog rectangle; content/padding clicks do not close.
+- `aria-labelledby` + short `aria-describedby` summary, not entire inspector.
+- At 360px: fits viewport margins, wrapping title, reachable close, content scrolls within `max-height: calc(100dvh - 32px)`.
+- Direct card links remain independent of dialogs and scripts.
+
+## 11. Responsive and accessibility acceptance surfaces
+
+- Required widths: 360, 390, 768, 1024, 1440, 1920; height 900 (844 for phone), both themes.
+- No horizontal overflow (`scrollWidth <= clientWidth + 1`), no obscured controls/clipped dialogs, no obstructive fixed bars.
+- Keyboard order, hover/focus states, touch targets and both palettes manually inspected.
+- axe (WCAG 2.0/2.1/2.2 A/AA tags) on both themes, open mobile nav and open inspector; automated axe is not a WCAG certification.
+
+## 12. Metadata and brand assets
+
+- Title **mynarcOS — Fredricko Emmory Pinso | The Builder's Workbench**; description naming USM Intelligent Computing and practical/creative software.
+- Original `public/favicon.svg`.
+- Original 1200×630 `src/assets/social-card.svg`, converted once with Sharp to `public/assets/social-card.png` with no metadata.
+- Open Graph/Twitter summary-large-image; optional `PUBLIC_SITE_URL` HTTPS origin sets `site`, canonical and absolute OG URLs only when confirmed; otherwise omit canonical/absolute URL fields.
+- No analytics or embeds.
