@@ -458,3 +458,26 @@ This is scope progress, not a claim that every mandatory submission requirement 
 - F13 remains blocked despite a successful branch push because no deployment exists.
 - Remote issue actions remain **0 created / 0 closed**; local IDs are not issue numbers.
 - No credentials, private data or fabricated results are recorded.
+
+## v1.1 Visual Polish appendix
+
+Recorded 2026-12-06. This milestone is separate from F1–F14. The original scope table, scores, historical availability notes, dated measurements and screenshot evidence above are unchanged. Earlier “Issues disabled/no deployment” statements describe that earlier assessment, not the current repository.
+
+| GitHub issue | Delivered scope | State | Evidence |
+| --- | --- | --- | --- |
+| [#1](https://github.com/JavanMyna/Monthly-Task-Dec-2026/issues/1) | Signature favicon/footer, native-size inspection, both themes | Closed and verified | `068ca9d`; [native proof](screenshots/v1.1/after/favicon-native-browser.png) |
+| [#2](https://github.com/JavanMyna/Monthly-Task-Dec-2026/issues/2) | Toolbox, existing Coffee mug, Contact; aligned 44px targets and stable transforms | Closed and verified | `32e8978`; [before](screenshots/v1.1/before/desktop-dark-workbench.png) / [after](screenshots/v1.1/after/desktop-dark-workbench.png) |
+| [#3](https://github.com/JavanMyna/Monthly-Task-Dec-2026/issues/3) | Desktop/mobile, both-theme A/B studies only | **Open: owner decision** | `4a85fbf`; [A](visual-alternatives/issue-03-profile/option-a.html) / [B mockup](visual-alternatives/issue-03-profile/option-b.html) |
+| [#4](https://github.com/JavanMyna/Monthly-Task-Dec-2026/issues/4) | Exact tagline once in hero; no duplicate sidebar wording or dots | Closed and verified | `fd22431`; [mobile](screenshots/v1.1/after/mobile-light-hero.png) |
+| [#5](https://github.com/JavanMyna/Monthly-Task-Dec-2026/issues/5) | Sole Workspace ready LED; static two-theme glow | Closed and verified | `fd22431`; [footer](screenshots/v1.1/after/desktop-dark-footer.png) |
+| [#6](https://github.com/JavanMyna/Monthly-Task-Dec-2026/issues/6) | Licensed SVG contact brands, exact accessible names/destinations | Closed and verified | `812e341`; [contact](screenshots/v1.1/after/mobile-light-contact.png) |
+| [#7](https://github.com/JavanMyna/Monthly-Task-Dec-2026/issues/7) | Owner-source copy pass, punctuation and consumer assertions | Closed and verified | `fadcd27`; [testing](testing.md#v11-visual-polish) |
+
+Completed checkboxes only were updated; full requirements and historical planning boundaries remain intact. Separate evidence comments cite full relevant SHAs, observed checks and screenshots. #3 has its first four exploration/comparison/composition tasks checked; owner approval and conditional photo optimisation stay unchecked. No production portrait or placeholder was added.
+
+**Overall milestone:** 6 closed-and-verified / 7 × 100 = **85.71%**.  
+**Actionable issues:** 6 / 6 × 100 = **100%**.
+
+Final local proof: check/build succeeded, **67 browser tests passed**, links **44/0/1**, Lighthouse **96/100/100/100**, LCP **0.8s**, CLS **0.001**. Automated axe is not a WCAG certification. LinkedIn HTTP 999 remains independently unverified; this does not change original F7.
+
+Automatic deployment succeeded for pushed `4a85fbff5e5790fc0c821131bb4e765db000ea1e`; its real immutable URL **https://c6f6bf56.mynarcos-workbench.pages.dev** was browser-verified on desktop/mobile in both themes. Existing Pages configuration was not recreated or modified; dashboard build/environment settings are unverified. See [complete environment, before/after evidence and commit references](testing.md#v11-visual-polish).

@@ -80,3 +80,41 @@ Exact remaining runbook is in `docs/architecture.md` §11 and `docs/submission-p
 ## 7. Status statement
 
 The static site is implemented, verified locally and pushed to the public feature branch. It is **not** deployed over HTTPS, so the official submission checklist is not fully satisfied. Any completion claim must point to the recorded results above plus a real Pages URL once available.
+
+## v1.1 Visual Polish handover
+
+**2026-12-06:** six actionable issues implemented, verified, pushed and closed. The original F1–F14 assessment above is preserved unchanged; its old deployment and Issues limitations are historical, superseded for the current v1.1 state by this appendix.
+
+| Issue / title | Implementation | Evidence | Remote state / blocker |
+| --- | --- | --- | --- |
+| #1 Favicon and footer branding | Shared black-on-white signature; original header/version/clock preserved | [native favicon](docs/screenshots/v1.1/after/favicon-native-browser.png), [footer](docs/screenshots/v1.1/after/desktop-dark-footer.png); `068ca9d` | Closed; none |
+| #2 Workbench positioning | Complete Toolbox, Coffee mug and Contact moves; coupled targets, stable hover/reduced motion and compact non-overlap | [before](docs/screenshots/v1.1/before/desktop-dark-workbench.png) / [after](docs/screenshots/v1.1/after/desktop-dark-workbench.png); `32e8978` | Closed; none |
+| #3 Portrait exploration | Two isolated responsive studies; no production portrait or placeholder | [A](docs/visual-alternatives/issue-03-profile/option-a.html) / [B mockup](docs/visual-alternatives/issue-03-profile/option-b.html); `4a85fbf` | **Open: owner decision**, conditional photo work not done |
+| #4 Hero tagline | Exact wording once in the hero; sidebar duplicate/dots removed | [desktop](docs/screenshots/v1.1/after/desktop-light-hero.png), [mobile](docs/screenshots/v1.1/after/mobile-dark-hero.png); `fd22431` | Closed; none |
+| #5 Workspace ready LED | Static bright core/rim/glow, both themes, unchanged text | [dark](docs/screenshots/v1.1/after/desktop-dark-footer.png), [light](docs/screenshots/v1.1/after/mobile-light-footer.png); `fd22431` | Closed; none |
+| #6 Contact brand icons | Licensed decorative GitHub/LinkedIn/Gmail icons; exact names/hrefs, 20px sizing | [contact](docs/screenshots/v1.1/after/mobile-light-contact.png), [licence](docs/asset-licenses/tabler-icons.txt); `812e341` | Closed; LinkedIn identity still independently unverified under original F7 |
+| #7 Copy and punctuation | Practical first-person voice; facts, team credit, basic skill limits preserved; colon metadata title | [full page](docs/screenshots/v1.1/after/mobile-light-page.png), project consumer assertions, no em-dash matches; `fadcd27` | Closed; none |
+
+Progress: **6 closed-and-verified / 7 = 85.71% overall**; **6 / 6 = 100% actionable**. Only #3 awaits the owner; no photograph was sourced, committed or published.
+
+### Verification and deployment
+
+- After the final application edit: Astro check/build succeeded; **67 browser tests passed**, including the 12-case responsive matrix, axe, no-JS, native dialogs, keyboard/touch and theme persistence. The initial compact target overlap was corrected without relaxing assertions.
+- Links: **44 verified / 0 broken / 1 unverified** (LinkedIn HTTP 999); email syntax only, not delivery.
+- Final Lighthouse: **96/100/100/100**, LCP **0.8s**, CLS **0.001**. Historical baseline: 93/100/100/100, 0.8s, 0.002; not rerun. Full environment, generated-trace diagnostic hints and limits are in [testing](docs/testing.md#v11-visual-polish).
+- Twenty immutable before images and matching twenty final after images are retained under `docs/screenshots/v1.1/{before,after}/`, plus native favicon and existing focused test captures. No historical screenshot was overwritten.
+- Branch `feat/mynarcos-portfolio` pushed through `4a85fbff5e5790fc0c821131bb4e765db000ea1e`. Automatic [Pages check succeeded](https://github.com/JavanMyna/Monthly-Task-Dec-2026/runs/145742146444); **https://c6f6bf56.mynarcos-workbench.pages.dev** passed real Chromium checks and visual inspection at 1440px/390px, both themes. Live evidence: `docs/screenshots/v1.1/deployed-4a85fbf/`.
+- Dashboard build/environment settings remain unverified. No hosting, DNS, environment, dependency or release-version change was made. No merge or upstream submission PR was opened.
+
+### Portrait alternatives
+
+**Recommend A now:** preserves the current biography hierarchy and lets the illustrated workbench remain the visual anchor. B offers potential personality/recognition, but adds visual weight, crop decisions and asset maintenance. Both use the same final biography/facts and local font roles; the B silhouette is explicitly a review placeholder, not a real photograph.
+
+| Study | Desktop dark | Mobile light |
+| --- | --- | --- |
+| A: portrait-free | [capture](docs/visual-alternatives/issue-03-profile/option-a-desktop-dark.png) | [capture](docs/visual-alternatives/issue-03-profile/option-a-mobile-light.png) |
+| B: identity-card mockup | [capture](docs/visual-alternatives/issue-03-profile/option-b-desktop-dark.png) | [capture](docs/visual-alternatives/issue-03-profile/option-b-mobile-light.png) |
+
+Both remaining theme variants are alongside these files. Approval and conditional real-photo optimisation remain unchecked in [#3](https://github.com/JavanMyna/Monthly-Task-Dec-2026/issues/3).
+
+Full implementation commit SHAs are recorded in [testing](docs/testing.md#application-and-study-commits). The final documentation/evidence commit follows those six commits; its own SHA is reported in the handover rather than embedded self-referentially.

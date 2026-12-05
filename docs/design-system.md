@@ -163,3 +163,16 @@ Starting overlay rectangles (disjoint; preserve separation when enforcing ≥44p
 - Original 1200×630 `src/assets/social-card.svg`, converted once with Sharp to `public/assets/social-card.png` with no metadata.
 - Open Graph/Twitter summary-large-image; optional `PUBLIC_SITE_URL` HTTPS origin sets `site`, canonical and absolute OG URLs only when confirmed; otherwise omit canonical/absolute URL fields.
 - No analytics or embeds.
+
+## v1.1 Visual Polish
+
+This appendix supersedes only the listed visual details; original release records remain above.
+
+- Signature: white 32×32 tile; black chevron `M17 8 7 16 17 24`, 3-unit round stroke, dot `(24,24)` radius 2.5. The favicon and decorative 16×16 footer tile share this geometry. Header branding, `v1.0.0` and clock stay unchanged.
+- One tagline, in the hero: **Curious by default. Built with intention.** Sentence spans wrap in normal flow; 12px/1.8 Mono, muted, 32px top margin (24px below 1024px). The duplicate sidebar tagline and all redundant dots are removed, following the owner’s execution adjustment.
+- Workspace ready alone has an 8px static physical LED: radial bright core, green body, dark rim and restrained inset/outer shadow. Local dark rim/body/core/glow: `#176b35` / `#39ff68` / `#eaffef` / 28% green; light: `#24753e` / `#24d64f` / `#effff2` / 16% green. No animation or transition; global success colors unchanged.
+- Complete Toolbox, envelope and decorative red Coffee mug move upper-left by `(-48,-32)`, `(-24,-28)` and `(-24,-20)` SVG units. Outer translation groups keep hover/reduced-motion transforms independent. Toolbox control: `(675,300,160,120)`; envelope: `(416,450,160,90)`, within the unchanged 960×700 scene. Five controls remain; Coffee is not interactive.
+  At scene widths ≤368px, Contact’s left edge is `44.7917%`, aligned with the notebook’s right edge. Its 44px minimum height otherwise extends into Contact at 360/390px viewports. This compact-only correction preserves the desktop rectangle, art center alignment and strict non-overlap checks.
+- Contact icons: pinned Tabler GitHub/LinkedIn filled and Gmail outline paths, `currentColor`, 20×20, 12px label gap, decorative hidden/focus-disabled SVGs. Labels and destinations remain the source of meaning. MIT notice: [Tabler attribution](asset-licenses/tabler-icons.txt).
+- Document/OG/Twitter title: `mynarcOS: Fredricko Emmory Pinso | The Builder's Workbench`. No version bump or metadata-origin change.
+- Production About remains portrait-free. [Option A](visual-alternatives/issue-03-profile/option-a.html) preserves the composition; [Option B](visual-alternatives/issue-03-profile/option-b.html) is an isolated identity-card mockup. Both contain identical final biography/facts. B adds recognition potential but extra visual weight, crop decisions and asset maintenance; A is recommended until owner approval. Neither study ships through Astro.

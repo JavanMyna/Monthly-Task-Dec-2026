@@ -144,3 +144,83 @@ All text pairs meet 4.5:1 and functional borders meet 3:1. No accessibility clai
 ## 12. Unauthorized tests
 
 No live account/login, form submission, Firestore/Supabase write, tournament operation or contact-email delivery test was performed. External demos were inspected only as unauthenticated visitors.
+
+## v1.1 Visual Polish
+
+Verified 2026-12-06 against the final application tree, shipped through `4a85fbff5e5790fc0c821131bb4e765db000ea1e`. Earlier measurements and deployment limitations above are historical; this appendix is the current polish evidence. Package and footer version remain `1.0.0` / `v1.0.0`.
+
+### Environment and commands
+
+Windows 10.0.26300 x64; Node 26.13.0; npm 11.20.0; Playwright 1.65.2 / Chromium 159; Lighthouse 13.7.0 / Chrome 159. The separate visual browser reports Chrome 158. Automated retained screenshots use Chromium 159.
+
+The inherited read-only `dist/` server on 4321 was identified by its command line and left intact. Baseline capture and final supervised Astro preview used the free owned port **4322**. Browser specs reused 4321 after the final build; the server reads current files from disk. The inherited `CI` value initially prevented server reuse; `CI=` was supplied explicitly for the successful local browser run. No hosting, dependency or test configuration was changed.
+
+| Check after the last application edit | Observed result |
+| --- | --- |
+| `npm run check` | success; 43 files, 0 errors, 0 warnings, 183 hints confined to ignored generated Playwright trace bundles |
+| `npm run build` | success; 1 static page, 19 optimized image variants |
+| `CI= npm test -- --workers=4 --retries=0` | **67 passed**, 1.2m; all four specs, six widths × two themes, axe, no-JS, dialogs, theme persistence, keyboard/touch and new polish regressions |
+| `npm run test:links -- http://127.0.0.1:4322` | **44 verified, 0 broken, 1 unverified** |
+| `npm run test:perf -- http://127.0.0.1:4322` | **96/100/100/100**, LCP **0.8s**, CLS **0.001**; targets pass |
+| `rg -n '—\|&mdash;\|&#8212;\|&#x2014;' src README.md` | no matches, expected exit 1 |
+| Additional LED theme-switch script | 390/1440px × normal/reduced motion: initial dark and dark/light/dark switches retain radial fill, shadow, correct rim and zero element/pseudo-element animations |
+| Portrait study browser check | 8 captures; fonts loaded, no overflow or page/asset errors; all 8 visually inspected |
+| Native favicon browser inspection | recognisable at actual 16px and 32px; [native-size browser proof](screenshots/v1.1/after/favicon-native-browser.png) |
+
+The first browser run caught four compact-width notebook/Contact target overlaps. The notebook’s 44px minimum height caused the overlap, not the artwork. A ≤368px scene-width Contact correction fixed it without weakening the existing overlap tolerance. The final run above passed every case. Astro’s generated-trace hints are not application errors; no unrelated configuration fix was made.
+
+### Comparable evidence
+
+Before captures came from the existing build **without rebuilding**. After captures came from the final built application. Both use fresh contexts, DPR 1, 1440×900 desktop / 390×844 mobile, matching pointer/touch settings, reduced motion, fonts/images ready, real theme controls and fixed clock `2026-12-05T04:34:00Z`. Historical unversioned screenshots are untouched. Each before/after directory contains full page, hero, workbench, contact and footer for all four cases.
+
+| Surface | Before | After |
+| --- | --- | --- |
+| Desktop dark hero | [before](screenshots/v1.1/before/desktop-dark-hero.png) | [after](screenshots/v1.1/after/desktop-dark-hero.png) |
+| Desktop light hero | [before](screenshots/v1.1/before/desktop-light-hero.png) | [after](screenshots/v1.1/after/desktop-light-hero.png) |
+| Mobile dark hero | [before](screenshots/v1.1/before/mobile-dark-hero.png) | [after](screenshots/v1.1/after/mobile-dark-hero.png) |
+| Mobile light hero | [before](screenshots/v1.1/before/mobile-light-hero.png) | [after](screenshots/v1.1/after/mobile-light-hero.png) |
+| Desktop dark workbench | [before](screenshots/v1.1/before/desktop-dark-workbench.png) | [after](screenshots/v1.1/after/desktop-dark-workbench.png) |
+| Mobile light contact | [before](screenshots/v1.1/before/mobile-light-contact.png) | [after](screenshots/v1.1/after/mobile-light-contact.png) |
+| Desktop dark footer | [before](screenshots/v1.1/before/desktop-dark-footer.png) | [after](screenshots/v1.1/after/desktop-dark-footer.png) |
+| Mobile light full page | [before](screenshots/v1.1/before/mobile-light-page.png) | [after](screenshots/v1.1/after/mobile-light-page.png) |
+
+All 12 responsive matrix cases remain in ignored `artifacts/screenshots/`. Full-page sheets, matching hero/scene/contact/footer captures and actual LED/favicon appearance were inspected. Rendered headings, biography, project descriptions, skill limits, eight timeline entries, tooltips and footer were read in context. No layout overflow or obscured production controls was observed.
+
+Portrait review only: [Option A](visual-alternatives/issue-03-profile/option-a.html), [Option B mockup](visual-alternatives/issue-03-profile/option-b.html), with desktop/mobile light/dark PNGs beside each document. Production About remains portrait-free.
+
+### Lighthouse comparison
+
+Same recorded mobile profile: 412×823, DPR 1.75, simulated 150ms RTT, 1638.4kbps, CPU 4×, Chrome 159 / Lighthouse 13.7.0. Historical baseline was not rerun.
+
+| Measurement | Historical baseline | Final v1.1 |
+| --- | --- | --- |
+| Performance | 93 | 96 |
+| Accessibility | 100 | 100 |
+| Best practices | 100 | 100 |
+| SEO | 100 | 100 |
+| LCP | 0.8s | 0.8s |
+| CLS | 0.002 | 0.001 |
+| TBT | 310ms | 220ms |
+
+Final FCP 0.8s, Speed Index 0.9s, transfer 169.5KiB / 9 requests. Raw ignored reports: `artifacts/lighthouse/lighthouse-2026-12-05T16-23-45-456Z.report.json` and `.html`; fetch time reported by the audit `2026-12-05T16:23:50.196Z`. These are local lab measurements, not field data or a guaranteed performance improvement.
+
+### Observed automatic deployment
+
+Push of `4a85fbff5e5790fc0c821131bb4e765db000ea1e` triggered a successful [Cloudflare Pages check](https://github.com/JavanMyna/Monthly-Task-Dec-2026/runs/145742146444). Its real immutable preview is **https://c6f6bf56.mynarcos-workbench.pages.dev**, deployment `c6f6bf56-4edf-4315-99a9-6a2ae741ac22`.
+
+That URL passed a real Chromium browser smoke check at 1440×900 and 390×844 in both themes: exact single tagline, all three object translations, working signature favicon, footer signature/status/version, exact three contact destinations/icons and no runtime/asset errors. Twelve live captures are retained under [deployed-4a85fbf](screenshots/v1.1/deployed-4a85fbf/desktop-dark-hero.png). No manual deployment or hosting/DNS/environment edit was performed. Dashboard build/environment configuration remains unverified; the historical runbook is not evidence of those settings.
+
+Limits remain: LinkedIn HTTP 999 is **unverified**, not broken or independently confirmed; email delivery was not tested. Axe is not WCAG certification. No actual photograph was sourced or published. Original F1–F14 scores remain historical and unchanged.
+
+### Application and study commits
+
+| Issue | Commit |
+| --- | --- |
+| #1 signature | `068ca9de43d6cf91a222fa9788b98fc737fdce14` |
+| #2 workbench and comparable evidence | `32e8978b7788925a2823b960b2157c5a7996b9c4` |
+| #4 / #5 tagline and LED | `fd22431725bf5a322ad0779a6f942ddc1159c943` |
+| #6 contact icons and shared invitation markup | `812e341c36b853ecd957e2a1f468e74d4fae9a00` |
+| #7 copy and metadata | `fadcd275ef556238080ad7ddf7e7352fbd64a890` |
+| #3 isolated studies | `4a85fbff5e5790fc0c821131bb4e765db000ea1e` |
+
+Shared source lines and regression helpers span issue boundaries: the footer’s decorative LED hook accompanies its one-line signature markup; the concise invitation accompanies the one-line icon markup; public-surface metadata/copy assertions accompany the LED regression block. All application/test changes were verified together in the final green run before any push.
