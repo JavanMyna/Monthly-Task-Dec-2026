@@ -289,25 +289,22 @@ small,
   font-size: 14px;
   color: var(--accent);
 }
-.rail-footer {
-  font:
-    12px/1.8 Mono,
-    monospace;
-  color: var(--muted);
-  margin: auto 12px 0;
-}
-.rail-footer small {
-  padding-left: 12px;
-}
-.status-dot {
+.workspace-led {
   display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 100%;
-  background: var(--success);
+  width: 8px;
+  height: 8px;
+  flex: none;
+  vertical-align: middle;
   margin-right: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--workspace-led-core) 0 12%, var(--workspace-led-body) 42%, var(--workspace-led-rim) 100%);
+  box-shadow: inset 0 0 0 1px var(--workspace-led-rim), 0 0 4px 1px var(--workspace-led-glow);
 }
 .status-bar {
+  --workspace-led-rim: #176b35;
+  --workspace-led-body: #39ff68;
+  --workspace-led-core: #eaffef;
+  --workspace-led-glow: rgb(57 255 104 / .28);
   position: fixed;
   bottom: 0;
   left: 0;
@@ -324,6 +321,20 @@ small,
     12px Mono,
     monospace;
   color: var(--muted);
+}
+[data-theme="light"] .status-bar {
+  --workspace-led-rim: #24753e;
+  --workspace-led-body: #24d64f;
+  --workspace-led-core: #effff2;
+  --workspace-led-glow: rgb(36 214 79 / .16);
+}
+@media (prefers-color-scheme: light) {
+  html:not([data-theme]) .status-bar {
+    --workspace-led-rim: #24753e;
+    --workspace-led-body: #24d64f;
+    --workspace-led-core: #effff2;
+    --workspace-led-glow: rgb(36 214 79 / .16);
+  }
 }
 .status-right {
   margin-left: auto;
@@ -444,14 +455,13 @@ main {
   filter: brightness(1.1);
 }
 .hero-footnote {
-  font:
-    12px Mono,
-    monospace;
+  font: 12px/1.8 Mono, monospace;
   color: var(--muted);
-  margin-top: 40px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  margin: 32px 0 0;
+  max-width: 100%;
+}
+.hero-footnote > span {
+  display: inline-block;
 }
 .scene-column {
   min-width: 0;
@@ -859,7 +869,6 @@ figure {
     border-bottom: 1px solid var(--border);
   }
   .rail-label,
-  .rail-footer,
   .nav-number,
   .nav-arrow,
   .navigation small {

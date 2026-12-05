@@ -163,6 +163,35 @@ for (const theme of THEMES) {
         'hero CTA within viewport',
       ).toBe(true);
 
+      const footnote = page.locator('.hero-footnote');
+      await expect(footnote).toBeVisible();
+      await expect(footnote).toHaveText(TAGLINE);
+      const footnoteLayout = await footnote.evaluate((el) => {
+        const rect = el.getBoundingClientRect();
+        const spans = Array.from(el.querySelectorAll(':scope > span'));
+        return {
+          display: spans.map((span) => getComputedStyle(span).display),
+          counts: spans.length,
+          noOverflow:
+            el.scrollWidth <= el.clientWidth + 1 &&
+            spans.every((span) => span.scrollWidth <= span.clientWidth + 1),
+          inViewport: rect.left >= -1 && rect.right <= innerWidth + 1,
+        };
+      });
+      expect(footnoteLayout.counts, 'tagline sentence spans').toBe(2);
+      expect(footnoteLayout.display).toEqual(['inline-block', 'inline-block']);
+      expect(footnoteLayout.noOverflow, 'tagline overflow').toBe(true);
+      expect(footnoteLayout.inViewport, 'tagline within viewport').toBe(true);
+      await expect(page.locator('.hero-footnote i')).toHaveCount(0);
+      await expect(page.locator('aside.navigation')).not.toContainText('Curious by default');
+      await expect(page.locator('.status-dot')).toHaveCount(0);
+
+      const footer = page.locator('footer.status-bar');
+      await expect(footer).toHaveCount(1);
+      await expect(footer).toContainText('Workspace ready');
+      await expect(page.locator('.workspace-led')).toHaveCount(1);
+      await expect(footer.locator('.workspace-led')).toHaveCount(1);
+
       await expectWorkbenchGeometry(page, viewport.width, viewport.height);
 
       const layout = await page.evaluate(() => {
@@ -279,6 +308,132 @@ test.describe('axe WCAG 2 A/AA, 2.1 AA, 2.2 AA', () => {
       await page.locator('[data-project-open="project-gamefest-tetrio"]').click();
       await expect(page.locator('#project-gamefest-tetrio')).toBeVisible();
       await expectNoAxeViolations(page, `project inspector open ${theme}`);
+    });
+  }
+});
+
+test.describe('workspace LED', () => {
+  for (const theme of THEMES) {
+    for (const viewportWidth of [390, 1440] as const) {
+      for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+        test(`${theme} ${viewportWidth}px ${reducedMotion}: one static illuminated LED`, async ({ page }) => {
+          await page.setViewportSize({ width: viewportWidth, height: viewportWidth === 390 ? 844 : 900 });
+          await page.emulateMedia({ colorScheme: theme, reducedMotion });
+          await page.goto('/');
+
+          const led = page.locator('footer.status-bar .workspace-led');
+          await expect(led).toHaveCount(1);
+          await expect(led).toBeVisible();
+          await expect(page.locator('.workspace-led')).toHaveCount(1);
+          await expect(page.locator('footer.status-bar')).toContainText('Workspace ready');
+
+          const probe = await led.evaluate((el) => {
+            const style = getComputedStyle(el);
+            const before = getComputedStyle(el, '::before');
+            const after = getComputedStyle(el, '::after');
+            const box = el.getBoundingClientRect();
+            return {
+              width: box.width,
+              height: box.height,
+              borderRadius: style.borderRadius,
+              backgroundImage: style.backgroundImage,
+              boxShadow: style.boxShadow,
+              animationName: style.animationName,
+              beforeAnimationName: before.animationName,
+              afterAnimationName: after.animationName,
+              transitionDurations: style.transitionDuration
+                .split(',')
+                .map((value) => Number.parseFloat(value)),
+              runningAnimations: el.getAnimations().length,
+            };
+          });
+
+          expect(probe.width).toBeGreaterThanOrEqual(7.5);
+          expect(probe.width).toBeLessThanOrEqual(8.5);
+          expect(probe.height).toBeGreaterThanOrEqual(7.5);
+          expect(probe.height).toBeLessThanOrEqual(8.5);
+          expect(probe.borderRadius).toBe('50%');
+          expect(probe.backgroundImage).toContain('radial-gradient');
+          expect(probe.boxShadow).not.toBe('none');
+          expect(probe.animationName).toBe('none');
+          expect(probe.beforeAnimationName).toBe('none');
+          expect(probe.afterAnimationName).toBe('none');
+          expect(probe.transitionDurations.every((duration) => duration === 0)).toBe(true);
+          expect(probe.runningAnimations).toBe(0);
+        });
+      }
+    }
+  }
+});
+
+test.describe('public surface regression', () => {
+  for (const theme of THEMES) {
+    test(`${theme}: no runtime errors, metadata and copy intact`, async ({ page, baseURL }) => {
+      const consoleErrors: string[] = [];
+      const pageErrors: string[] = [];
+      const failedResponses: string[] = [];
+      const failedRequests: string[] = [];
+      const origin = new URL(baseURL!).origin;
+
+      page.on('console', (message) => {
+        if (message.type() === 'error') consoleErrors.push(message.text());
+      });
+      page.on('pageerror', (error) => pageErrors.push(error.message));
+      page.on('response', (response) => {
+        if (new URL(response.url()).origin !== origin) return;
+        if (response.status() >= 400) failedResponses.push(`${response.status()} ${response.url()}`);
+      });
+      page.on('requestfailed', (request) => {
+        if (new URL(request.url()).origin !== origin) return;
+        failedRequests.push(`${request.failure()?.errorText ?? 'failed'} ${request.url()}`);
+      });
+
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto('/');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+
+      const toggle = page.locator('header [data-theme-toggle]');
+      await toggle.click();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme === 'dark' ? 'light' : 'dark');
+      await toggle.click();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+
+      await page.locator('.workbench [data-workbench-object="toolbox"]').click();
+      await expect(page).toHaveURL(/#toolbox$/);
+      await expect(page.locator('#toolbox')).toBeVisible();
+      await page.locator('.workbench [data-workbench-object="envelope"]').click();
+      await expect(page).toHaveURL(/#connect$/);
+      await expect(page.locator('#connect')).toBeVisible();
+
+      await page.locator('[data-project-open="project-myta-catalogue"]').click();
+      const inspector = page.locator('#project-myta-catalogue');
+      await expect(inspector).toBeVisible();
+      await inspector.getByRole('button', { name: 'Close project inspector' }).click();
+      await expect(inspector).toBeHidden();
+
+      expect(await page.title()).toBe(PAGE_TITLE);
+      await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', PAGE_TITLE);
+      await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', PAGE_TITLE);
+      await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/favicon.svg');
+      await expect(page.locator('link[rel="icon"]')).toHaveAttribute('type', 'image/svg+xml');
+
+      const favicon = await page.request.get('/favicon.svg');
+      expect(favicon.ok()).toBe(true);
+      expect(favicon.headers()['content-type']).toContain('svg');
+
+      const languages = page.locator('#toolbox .skill-group').filter({
+        has: page.locator('h3', { hasText: 'Languages' }),
+      });
+      await expect(languages).toHaveCount(1);
+      await expect(languages).toContainText('Python (basic)');
+      await expect(languages).toContainText('C++ (basic)');
+      expect(await languages.innerText()).not.toMatch(/\b(proficien\w*|advanced|expert)\b/i);
+
+      expect(consoleErrors, 'console errors').toEqual([]);
+      expect(pageErrors, 'uncaught page errors').toEqual([]);
+      expect(failedResponses, 'broken same-origin responses').toEqual([]);
+      expect(failedRequests, 'failed same-origin requests').toEqual([]);
     });
   }
 });
