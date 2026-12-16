@@ -358,8 +358,7 @@ test.describe('without JavaScript', () => {
     const page = await context.newPage();
     await page.goto('/');
 
-    await expect(page.locator('#hero-heading')).toContainText('I build things.');
-    await expect(page.locator('#hero-heading')).toContainText('I stay curious.');
+    await expect(page.locator('#hero-heading')).toHaveText('I make websites and small tools.');
     await expect(page.locator('.hero .identity')).toHaveText('Fredricko Emmory Pinso');
     await expect(page.locator('.hero-footnote')).toHaveText('Curious by default. Built with intention.');
     await expect(page.locator('aside.navigation [data-nav-link][href="#profile"]')).toBeVisible();
