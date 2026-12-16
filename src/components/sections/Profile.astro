@@ -5,7 +5,7 @@ import SectionHeading from '../ui/SectionHeading.astro';
 <section id="profile" class="section"><SectionHeading number="02" path="~/profile" title="A little context."/><div class="profile-intro">{profile.about.map(text => <p>{text}</p>)}</div><div class="profile-grid"><div class="profile-block"><h3>Education</h3>{profile.education.map(item => <p><strong>{item.title}</strong>{item.detail}</p>)}</div><div class="profile-block"><h3>Experience</h3>{profile.experience.map(item => <p><strong>{item.title}</strong>{item.detail}</p>)}</div><div class="profile-block"><h3>A proud moment</h3><p>{profile.award}</p></div><div class="profile-block"><h3>Community</h3><ul class="community-entries" role="list">
   {profile.involvement.map((entry) => (
     <li>
-      <p>{"organisation" in entry && <strong>{entry.organisation}</strong>}{entry.detail}</p>
+      <p><strong>{entry.organisation}</strong>{entry.detail}</p>
       {"link" in entry && <a href={entry.link.href}>{entry.link.label}</a>}
     </li>
   ))}

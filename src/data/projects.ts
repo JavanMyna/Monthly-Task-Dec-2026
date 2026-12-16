@@ -1,6 +1,12 @@
 import type { ImageMetadata } from "astro";
-import myta from "../assets/projects/myta-concept.png";
+import mytaStart from "../assets/projects/myta-start.webp";
+import mytaRoom from "../assets/projects/myta-room.webp";
 import gamefest from "../assets/projects/gamefest-hero.png";
+interface ProjectPreview {
+  image: ImageMetadata;
+  alt: string;
+  caption: string;
+}
 export interface Project {
   id: string;
   name: string;
@@ -14,9 +20,8 @@ export interface Project {
   technologies: readonly string[];
   repositoryUrl: string;
   liveUrl: string;
-  preview: ImageMetadata;
-  previewAlt: string;
-  previewCaption: string;
+  preview: ProjectPreview;
+  introPreview?: ProjectPreview;
   sources: readonly string[];
 }
 export const projects: readonly Project[] = [
@@ -49,10 +54,16 @@ export const projects: readonly Project[] = [
     ],
     repositoryUrl: "https://github.com/JavanMyna/myta-catalogue",
     liveUrl: "https://javanmyna.fyi/",
-    preview: myta,
-    previewAlt:
-      "Original hand-drawn mobile and desktop room wireframes with furniture and interface annotations.",
-    previewCaption: "Original interface concept sketch · JavanMyna · MIT",
+    preview: {
+      image: mytaRoom,
+      alt: "The MytaCatalogue shelf after entering, with red hotspots over the objects and a music player along the bottom.",
+      caption: "Inside MytaCatalogue",
+    },
+    introPreview: {
+      image: mytaStart,
+      alt: "The MytaCatalogue start screen with a red pixel title and a click-to-enter prompt over a darkened shelf.",
+      caption: "MytaCatalogue start screen",
+    },
     sources: [
       "https://github.com/JavanMyna/myta-catalogue",
       "https://github.com/JavanMyna/myta-catalogue/blob/main/README.md",
@@ -88,10 +99,11 @@ export const projects: readonly Project[] = [
     ],
     repositoryUrl: "https://github.com/GDGoC-USM/gamefest-tetrio-2026",
     liveUrl: "https://gamefest-tetrio-2026.web.app/",
-    preview: gamefest,
-    previewAlt:
-      "Public GameFest TETR.IO Showdown hero with its tournament title and geometric block artwork.",
-    previewCaption: "Public event hero · GameFest team · editorial preview",
+    preview: {
+      image: gamefest,
+      alt: "Public GameFest TETR.IO Showdown hero with its tournament title and geometric block artwork.",
+      caption: "Public event hero · GameFest team · editorial preview",
+    },
     sources: [
       "https://github.com/GDGoC-USM/gamefest-tetrio-2026",
       "https://github.com/GDGoC-USM/gamefest-tetrio-2026/commit/d56d775f16",

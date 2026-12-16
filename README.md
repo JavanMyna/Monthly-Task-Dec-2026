@@ -1,31 +1,31 @@
-# mynarcOS: The Builder’s Workbench
+# mynarcOS
 
 A professional portfolio for **Fredricko Emmory Pinso / JavanMyna**, a Computer Science (Intelligent Computing) undergraduate at Universiti Sains Malaysia.
 
 The workspace is an ordinary desk you can explore: laptop for projects, notebook for biography, toolbox for tools, envelope for contact, and a lamp that changes the theme.
 
-**Source:** [JavanMyna/Monthly-Task-Dec-2026](https://github.com/JavanMyna/Monthly-Task-Dec-2026/tree/feat/mynarcos-portfolio)  
-**Release branch:** `feat/mynarcos-portfolio`  
-**Hosting:** [mynarcos.javanmyna.fyi](https://mynarcos.javanmyna.fyi/) is an observed deployed baseline. Automatic deployment is checked for each pushed v1.1 head; see [current verification](docs/testing.md#v11-visual-polish). Dashboard build/environment settings remain unverified. The upstream submission PR is prepared, not created.
+- **Version** v1.4.0
+- **Source and release branch** [feat/mynarcos-portfolio](https://github.com/JavanMyna/Monthly-Task-Dec-2026/tree/feat/mynarcos-portfolio)
+- **Live site** [mynarcos.javanmyna.fyi](https://mynarcos.javanmyna.fyi/)
 
 ## The workspace
 
-![Desktop dark workspace](docs/screenshots/v1.1/after/desktop-dark-hero.png)
+![Workbench in dark mode on desktop](docs/screenshots/v1.3/after/desktop-dark-1440-workbench.webp)
 
-![Mobile light workspace](docs/screenshots/v1.1/after/mobile-light-hero.png)
-
-The visual language borrows from a builder’s desk, not a simulated operating system. Warm wood, paper, restrained red, technical rules, and readable typography connect the original isometric illustration to the rest of the page. All portfolio content remains available from the main workspace.
+[Mobile workbench in light mode](docs/screenshots/v1.3/after/mobile-light-390-workbench.webp) · [Workbench before-and-after captures](docs/screenshots/v1.3/)
 
 ### Features
 
 - Six sections: Home, About, Projects, Toolbox, Timeline, Contact.
-- Original inline SVG workbench with native, keyboard-accessible object controls.
+- Inline SVG workbench with four inset supports, a red toolbox, and keyboard-accessible object controls.
 - Pixel boot screen with automatic audio preparation, one-time intro music and a persistent Sound toggle that pauses and resumes the intro in place.
 - Light and dark themes shared by the lamp and header control; OS defaults, persistence, and cross-tab synchronization.
-- Two documented projects: **MytaCatalogue** and the team-built **GameFest TETR.IO Showdown**.
+- The Community section lists CS Society USM and GDGoC USM’s Fullstack Development Department.
+- The MytaCatalogue inspector shows its start screen and the room after entry. The second project is the team-built **GameFest TETR.IO Showdown**.
 - Native project dialogs with direct repository/demo links, focus restoration, and mobile scrolling.
 - Static, readable content without JavaScript; no analytics, backend, contact form, or client framework.
 - Self-hosted fonts and responsive AVIF/WebP project previews.
+- The footer shows the `<.` text mark, release version, and Malaysian time.
 
 Portrait exploration stays outside the website: [Option A, portrait-free](docs/visual-alternatives/issue-03-profile/option-a.html) and [Option B, identity-card mockup](docs/visual-alternatives/issue-03-profile/option-b.html). Option A is recommended for now; [issue #3](https://github.com/JavanMyna/Monthly-Task-Dec-2026/issues/3) awaits the owner’s decision. No real photograph is included.
 
@@ -87,7 +87,7 @@ Without `PUBLIC_SITE_URL`, no canonical or invented absolute social URL is emitt
 ## Content and credits
 
 - Biography and early timeline use owner-published résumé/MytaCatalogue statements, not independently verified credentials. Current CS Society involvement has a [public society profile](https://cssocietyusm.com/about/fredricko-emmory-pinso/).
-- **MytaCatalogue** concept sketch: JavanMyna, [source repository](https://github.com/JavanMyna/myta-catalogue), [preserved MIT notice](docs/asset-licenses/myta-catalogue.txt). Its AI-assisted development process is acknowledged.
+- **MytaCatalogue** screenshots were taken from [the project README](https://github.com/JavanMyna/myta-catalogue/blob/main/README.md#screenshots) by JavanMyna. The historical [concept sketch notice](docs/asset-licenses/myta-catalogue.txt) is preserved.
 - **GameFest** preview: fresh unauthenticated crop of the public event hero, credited to the GameFest team. Editorial preview only; no software/asset licence grant is implied. No participant records or standalone team assets were imported. Personal contributions are separated from team work.
 - Workbench, favicon, and social illustration are original for mynarcOS. Font notices are preserved in [asset licences](docs/asset-licenses/).
 - Gmail mark adapted from [gilbarbara’s logo via SVG Repo](https://www.svgrepo.com/svg/353812/google-gmail/).

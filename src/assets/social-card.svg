@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="sc-title sc-desc">
-  <title id="sc-title">mynarcOS: The Builder's Workbench</title>
+  <title id="sc-title">mynarcOS</title>
   <desc id="sc-desc">Dark brand card with the mynarcOS wordmark, Fredricko Emmory Pinso, and an isometric workbench illustration of a desk, laptop, lamp and mug.</desc>
 
   <defs>
@@ -44,9 +44,8 @@
     </g>
     <text x="74" y="252" font-size="104" font-weight="700" letter-spacing="-3.5" fill="#F7EEE5">mynarcOS</text>
     <rect x="80" y="288" width="448" height="2" fill="#D11A1A"/>
-    <text x="80" y="338" font-size="25" font-weight="600" letter-spacing="5.6" fill="#F07570">THE BUILDER&#8217;S WORKBENCH</text>
-    <text x="80" y="408" font-size="33" font-weight="500" letter-spacing="-.4" fill="#F7EEE5">Fredricko Emmory Pinso</text>
-    <text x="80" y="442" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="16" letter-spacing=".4" fill="#B9A2A1">JavanMyna &#183; Computer Science (Intelligent Computing), USM</text>
+    <text x="80" y="362" font-size="33" font-weight="500" letter-spacing="-.4" fill="#F7EEE5">Fredricko Emmory Pinso</text>
+    <text x="80" y="396" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="16" letter-spacing=".4" fill="#B9A2A1">JavanMyna &#183; Computer Science (Intelligent Computing), USM</text>
     <text x="80" y="502" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="17" fill="#F7EEE5">github.com/JavanMyna</text>
     <circle cx="332" cy="496" r="2.5" fill="#D11A1A"/>
     <text x="350" y="502" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="17" fill="#B9A2A1">javanmyna.dev@gmail.com</text>

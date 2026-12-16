@@ -19,7 +19,7 @@ const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
 const ARTIFACT_DIR = path.join(process.cwd(), 'artifacts', 'screenshots');
 const SCREENSHOT_DIR = path.join(process.cwd(), 'docs', 'screenshots', 'v1.1', 'after');
 const TAGLINE = 'Curious by default. Built with intention.';
-const PAGE_TITLE = "mynarcOS: Fredricko Emmory Pinso | The Builder's Workbench";
+const PAGE_TITLE = "mynarcOS";
 
 async function expectWorkbenchGeometry(page: Page, width: number, height: number): Promise<void> {
   const workbench = page.locator('.workbench');
@@ -436,18 +436,21 @@ test.describe('public surface regression', () => {
       });
       const entries = community.getByRole('listitem');
       await expect(entries).toHaveCount(2);
-      await expect(entries.first()).toContainText('Coordinator of Technical · CS Society USM · 2026/2027');
+      await expect(entries.first().locator('strong')).toHaveText('CS Society USM');
+      await expect(entries.first()).toContainText('Coordinator of Technical Department · 2026/2027');
       await expect(entries.first().getByRole('link')).toHaveAttribute(
         'href',
         'https://cssocietyusm.com/about/fredricko-emmory-pinso/',
       );
       const gdg = community.getByRole('listitem').filter({ hasText: 'Fullstack Development Department' });
       await expect(gdg).toHaveCount(1);
-      await expect(gdg).toContainText('Google Developer Groups on Campus (GDGoC USM)');
+      await expect(gdg.locator('strong')).toHaveText('Google Developer Groups on Campus (GDGoC USM)');
       await expect(gdg).toContainText('Fullstack Development Department · Universiti Sains Malaysia');
       await expect(gdg.getByRole('link')).toHaveCount(0);
       await expect(page.getByText('Fullstack Development Department', { exact: false })).toHaveCount(1);
-      await expect(page.locator('.footer-brand')).toHaveText('v1.3.0');
+      await expect(page.locator('.footer-brand [aria-hidden]')).toHaveText('<.');
+      await expect(page.locator('.footer-brand svg')).toHaveCount(0);
+      await expect(page.locator('[data-version]')).toHaveText('v1.4.0');
 
       const languages = page.locator('#toolbox .skill-group').filter({
         has: page.locator('h3', { hasText: 'Languages' }),
