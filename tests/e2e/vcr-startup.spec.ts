@@ -153,7 +153,7 @@ test.describe('VHS / VCR Startup Experience', () => {
 
     // Mute via Sound button
     await sound(page).click();
-    await expect(sound(page)).toHaveText('Sound Off');
+    await expect(sound(page)).toHaveAttribute('title', 'Turn sound on');
     await expect(page.locator('html[data-vcr-playing]')).toHaveCount(0);
     await expect(vcrStartup(page)).toBeHidden();
 

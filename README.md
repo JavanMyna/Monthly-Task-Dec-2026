@@ -4,7 +4,7 @@ A professional portfolio for **Fredricko Emmory Pinso / JavanMyna**, a Computer 
 
 The workspace is an ordinary desk you can explore: laptop for projects, notebook for biography, toolbox for tools, envelope for contact, and a lamp that changes the theme.
 
-- **Version** v1.4.3
+- **Version** v1.5.0
 - **Source and release branch** [feat/mynarcos-portfolio](https://github.com/JavanMyna/Monthly-Task-Dec-2026/tree/feat/mynarcos-portfolio)
 - **Live site** [mynarcos.javanmyna.fyi](https://mynarcos.javanmyna.fyi/)
 

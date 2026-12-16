@@ -263,7 +263,7 @@ for (const musicFailure of ['HTTP', 'deadline'] as const) {
       await expect.poll(() => musicFailures).toEqual(['net::ERR_ABORTED']);
     }
     releaseMusic();
-    await expect(sound(page)).toHaveText('Sound On');
+    await expect(sound(page)).toHaveAttribute('title', 'Turn sound off');
     await theme(page).click();
     await sound(page).click();
     await sound(page).click();
@@ -280,7 +280,7 @@ test('routes theme, lamp, inspector and generic actions once, and keeps automati
   await enter(page);
   await expect.poll(() => playLog(page)).toEqual([vcr]);
   await page.evaluate((name) => window.audioProbe.end(name), vcr);
-  await theme(page).locator('span').first().click();
+  await theme(page).locator('svg:visible').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   const lamp = page.locator('.workbench [data-theme-toggle]');
   await lamp.press('Space');
@@ -320,13 +320,13 @@ test('mute pauses intro playback, restores SFX without requests, and persists on
   await sound(page).press('Space');
   await expect(page.locator('html[data-vcr-playing]')).toHaveCount(0);
   await expect(sound(page)).toHaveAttribute('aria-pressed', 'false');
-  await expect(sound(page)).toHaveText('Sound Off');
+  await expect(sound(page)).toHaveAttribute('title', 'Turn sound on');
   await expect.poll(() => page.evaluate(() => window.audioProbe.suspended)).toBe(1);
   expect(await page.evaluate(() => window.audioProbe.stopped)).toEqual([]);
   await theme(page).click();
   expect(await playLog(page)).toEqual([vcr, toggleCue]);
   await sound(page).click();
-  await expect(sound(page)).toHaveText('Sound On');
+  await expect(sound(page)).toHaveAttribute('title', 'Turn sound off');
   await expect(page.locator('html[data-vcr-playing]')).toHaveCount(1);
   await theme(page).click();
   expect(await playLog(page)).toEqual([vcr, toggleCue, toggleCue, lightsOn]);
@@ -544,6 +544,16 @@ test.describe('touch and reduced motion', () => {
     await page.locator('[data-mobile-menu] summary').tap();
     await expect(page.locator('[data-mobile-menu]')).not.toHaveAttribute('open', '');
     expect(await playLog(page)).toEqual([vcr, click, closeMenu]);
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x: soundBox.x + soundBox.width / 2, y: soundBox.y + soundBox.height / 2 }],
+    });
+    await expect(sound(page)).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(theme(page)).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
+    await expect(sound(page)).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(sound(page)).toHaveAttribute('aria-pressed', 'true');
     await sound(page).tap();
     await expect.poll(() => playLog(page)).toEqual([vcr, click, closeMenu, toggleCue]);
   });

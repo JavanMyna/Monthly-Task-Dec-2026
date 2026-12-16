@@ -1,1 +1,18 @@
-<button class="system-toggle theme-toggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" hidden><span aria-hidden="true">◐</span><span>Dark theme</span></button>
+---
+import { Moon, Sun } from '@lucide/astro';
+---
+
+<button class="system-toggle theme-toggle" type="button" data-theme-toggle aria-label="Dark theme" aria-pressed="false" title="Toggle dark theme" hidden>
+  <Sun size={18} class="light-theme-icon" aria-hidden="true" />
+  <Moon size={18} class="dark-theme-icon" aria-hidden="true" />
+</button>
+
+<style>
+  .dark-theme-icon,
+  .theme-toggle[aria-pressed="true"] .light-theme-icon {
+    display: none;
+  }
+  .theme-toggle[aria-pressed="true"] .dark-theme-icon {
+    display: block;
+  }
+</style>

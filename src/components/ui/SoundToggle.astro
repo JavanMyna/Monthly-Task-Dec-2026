@@ -2,10 +2,9 @@
 import { Volume2, VolumeX } from '@lucide/astro';
 ---
 <div class="sound-control">
-  <button class="system-toggle sound-toggle" type="button" data-sound-toggle aria-label="Sound" aria-pressed="false" aria-describedby="sound-status" hidden>
+  <button class="system-toggle sound-toggle" type="button" data-sound-toggle aria-label="Sound" aria-pressed="false" aria-describedby="sound-status" title="Turn sound on" hidden>
     <Volume2 size={18} class="sound-on-icon" aria-hidden="true" />
     <VolumeX size={18} class="sound-off-icon" aria-hidden="true" />
-    <span data-sound-label>Sound Off</span>
   </button>
   <span class="sound-status" data-sound-status id="sound-status" role="status"></span>
 </div>
@@ -28,5 +27,4 @@ import { Volume2, VolumeX } from '@lucide/astro';
     pointer-events: none;
   }
   .sound-status:empty { padding: 0; border: 0; }
-  [data-sound-label] { white-space: nowrap; }
 </style>
