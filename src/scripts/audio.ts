@@ -8,6 +8,7 @@ const files = {
   closeMenu: "clickMouse.wav",
   toggle: "clickMouse2.wav",
   ost: "zeldaOST.mp3",
+  coffee: "coffeeSip.mp3",
 } as const;
 
 type Sound = keyof typeof files;
@@ -15,7 +16,7 @@ type Effect = Exclude<Sound, "vcr" | "ost" | "toggle">;
 type SoundState = "off" | "loading" | "ready" | "error";
 type Playback = { source: AudioBufferSourceNode; gain: GainNode; ended: () => void };
 
-const bootSounds = (Object.keys(files) as Sound[]).filter((sound) => sound !== "ost");
+const bootSounds = (Object.keys(files) as Sound[]).filter((sound) => sound !== "ost" && sound !== "coffee");
 export const audioAssetCount = bootSounds.length;
 const startupTimeoutMs = 15_000;
 const musicTimeoutMs = 60_000;
@@ -67,7 +68,7 @@ async function downloadSound(sound: Sound, signal: AbortSignal): Promise<void> {
   const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
   const response = await fetch(base + "sfx/" + files[sound], {
     signal,
-    priority: sound === "ost" ? "low" : "auto",
+    priority: sound === "ost" || sound === "coffee" ? "low" : "auto",
   });
   if (!response.ok) throw new Error("Audio request failed");
   const bytes = await response.arrayBuffer();
@@ -128,6 +129,8 @@ async function prepare(onProgress?: (ready: number) => void): Promise<boolean> {
 export async function prepareStartupAudio(onProgress: (ready: number) => void): Promise<boolean> {
   const shortSounds = prepare(onProgress);
   void prepareMusic();
+  // The Easter egg is optional, so a failed sip preload cannot delay entry or mute other sounds.
+  void downloadSound("coffee", AbortSignal.timeout(startupTimeoutMs)).catch(() => {});
   const ready = await shortSounds;
   state = ready ? (hasSoundPreference() ? "ready" : "off") : "error";
   return ready;
@@ -227,14 +230,19 @@ export function startAudioSession(): void {
   void unlock().then(playPendingIntro);
 }
 
-export function playEffect(sound: Effect): void {
+export function playEffect(sound: Effect): number | undefined {
   if (!entered || state !== "ready") return;
   if (context?.state !== "running") {
     // Recover from browser/device audio suspension on a new gesture without queuing clicks.
     void unlock().then(playPendingIntro);
     return;
   }
-  play(sound);
+  if (play(sound)) return buffers.get(sound)?.duration;
+}
+
+export function stopEffect(sound: Effect): void {
+  const playback = active.get(sound);
+  if (playback) release(sound, playback, true);
 }
 
 export function initSoundControls(): void {
@@ -291,7 +299,7 @@ export function initSoundControls(): void {
     if (!(event.target instanceof Element)) return;
     const control = event.target.closest("button, a[href], summary");
     if (!control || control.matches(
-      "[data-intro-start], [data-sound-toggle], [data-theme-toggle], [data-project-open], [data-project-close], :disabled, [aria-disabled='true']",
+      "[data-intro-start], [data-sound-toggle], [data-theme-toggle], [data-project-open], [data-project-close], [data-coffee-close], :disabled, [aria-disabled='true']",
     )) return;
     // A summary's default action changes the open state after this click.
     const closesMobileMenu = control.matches("[data-mobile-menu][open] > summary")

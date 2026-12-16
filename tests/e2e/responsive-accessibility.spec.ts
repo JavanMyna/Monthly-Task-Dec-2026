@@ -1,3 +1,4 @@
+import packageInfo from '../../package.json' with { type: 'json' };
 import { openWorkspace } from './workspace';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
@@ -450,7 +451,7 @@ test.describe('public surface regression', () => {
       await expect(page.getByText('Fullstack Development Department', { exact: false })).toHaveCount(1);
       await expect(page.locator('.footer-brand [aria-hidden]')).toHaveText('<.');
       await expect(page.locator('.footer-brand svg')).toHaveCount(0);
-      await expect(page.locator('[data-version]')).toHaveText('v1.4.2');
+      await expect(page.locator('[data-version]')).toHaveText(`v${packageInfo.version}`);
 
       const languages = page.locator('#toolbox .skill-group').filter({
         has: page.locator('h3', { hasText: 'Languages' }),
