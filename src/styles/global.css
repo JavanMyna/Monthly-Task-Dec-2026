@@ -209,21 +209,49 @@ small,
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: clamp(8px, 2vw, 20px);
+  flex: none;
+  padding-inline: 2px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--secondary);
+}
+.system-controls:not(:has(.system-toggle:not([hidden]))) {
+  display: none;
 }
 .system-toggle {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  background: none;
-  border: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  background: transparent padding-box;
   color: var(--text);
-  font-family: Mono, monospace;
-  font-size: 12px;
+  touch-action: manipulation;
+  transition: background-color 150ms ease;
 }
-.theme-toggle > span:first-child {
-  font-size: 24px;
+.system-toggle > svg {
+  transition: transform 150ms ease;
+}
+.system-toggle:focus-visible {
+  outline-offset: -3px;
+}
+@media (hover: hover) {
+  .system-toggle:hover {
+    background-color: light-dark(#e1ddda, #494447);
+  }
+}
+.system-toggle:is(:active, [data-held]) {
+  background-color: light-dark(#d8d4d1, #595457);
+}
+.system-toggle:is(:active, [data-held]) > svg {
+  transform: scale(0.88);
+}
+@media (prefers-reduced-motion: reduce) {
+  .system-toggle:is(:active, [data-held]) > svg {
+    transform: none;
+  }
 }
 .navigation {
   position: fixed;
@@ -967,10 +995,6 @@ figure {
   }
   .brand {
     font-size: 19px;
-  }
-  .system-toggle {
-    gap: 5px;
-    font-size: 12px;
   }
   .navigation {
     position: relative;

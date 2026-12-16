@@ -104,7 +104,7 @@ test('a missing sip file leaves startup audio available and the cutscene complet
   await page.route(`**/${sipFile}`, (route) => route.abort());
   await page.goto('/');
   await enter(page);
-  await expect(page.getByRole('button', { name: 'Sound', exact: true })).toHaveText('Sound On');
+  await expect(page.getByRole('button', { name: 'Sound', exact: true })).toHaveAttribute('title', 'Turn sound off');
   await mug(page).click();
   await expect(cutscene(page)).toBeVisible();
   await expect(cutscene(page)).toBeHidden();

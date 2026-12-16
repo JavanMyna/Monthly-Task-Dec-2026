@@ -2,4 +2,25 @@
 import ThemeToggle from '../ui/ThemeToggle.astro';
 import SoundToggle from '../ui/SoundToggle.astro';
 ---
-<header class="system-bar"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">m_</span> mynarc<span>OS</span></a><div class="system-controls"><ThemeToggle /><SoundToggle /></div></header>
+
+<header class="system-bar">
+  <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">m_</span> mynarc<span>OS</span></a>
+  <div class="system-controls">
+    <ThemeToggle />
+    <SoundToggle />
+  </div>
+</header>
+
+<script>
+  // Touch browsers can delay :active until they recognize a tap.
+  document.querySelectorAll<HTMLButtonElement>('.system-controls .system-toggle').forEach((button) => {
+    button.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'touch') {
+        button.setAttribute('data-held', '');
+      }
+    });
+    for (const event of ['pointerup', 'pointercancel', 'pointerleave']) {
+      button.addEventListener(event, () => button.removeAttribute('data-held'));
+    }
+  });
+</script>

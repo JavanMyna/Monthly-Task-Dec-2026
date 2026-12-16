@@ -249,15 +249,14 @@ export function stopEffect(sound: Effect): void {
 
 export function initSoundControls(): void {
   const toggle = document.querySelector<HTMLButtonElement>("[data-sound-toggle]");
-  const label = toggle?.querySelector("[data-sound-label]");
   const status = document.querySelector("[data-sound-status]");
-  if (!toggle || !label || !status) return;
+  if (!toggle || !status) return;
 
   const render = () => {
     syncVcrLighting();
     toggle.dataset.soundState = state;
     toggle.setAttribute("aria-pressed", String(state === "ready"));
-    label.textContent = state === "ready" ? "Sound On" : state === "loading" ? "Loading…" : "Sound Off";
+    toggle.title = state === "ready" ? "Turn sound off" : state === "loading" ? "Cancel audio loading" : "Turn sound on";
     status.textContent = state === "error" ? "Audio unavailable. Turn on sound to retry." : state === "loading" ? "Preparing audio. Activate sound again to cancel." : "";
   };
 
