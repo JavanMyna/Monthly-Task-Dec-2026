@@ -1,4 +1,5 @@
 ---
+import CoffeeCutscene from '../ui/CoffeeCutscene.astro';
 import workbenchSvg from '../../assets/workbench.svg?raw';
 ---
 
@@ -36,8 +37,18 @@ import workbenchSvg from '../../assets/workbench.svg?raw';
     <a class="wb-hit wb-hit--envelope" href="#connect" aria-label="Contact Fredricko" data-workbench-object="envelope">
       <span class="wb-tag" aria-hidden="true">Contact</span>
     </a>
+    <button
+      type="button"
+      class="wb-hit wb-hit--coffee"
+      aria-label="Drink coffee"
+      aria-haspopup="dialog"
+      aria-controls="coffee-cutscene"
+      data-coffee-open
+      hidden
+    ></button>
   </div>
 </div>
+<CoffeeCutscene />
 
 <style>
   .workbench {
@@ -220,6 +231,7 @@ import workbenchSvg from '../../assets/workbench.svg?raw';
 
   .wb-hit {
     position: absolute;
+    z-index: 1;
     display: block;
     min-width: 44px;
     min-height: 44px;
@@ -270,6 +282,15 @@ import workbenchSvg from '../../assets/workbench.svg?raw';
     top: 19.2857%;
     width: 14.5833%;
     height: 25.7143%;
+  }
+
+  .wb-hit--coffee {
+    z-index: 0;
+    /* Keep its right edge clear of the toolbox at small desk widths. */
+    left: min(62.5%, calc(70.3125% - 44px));
+    top: 57.2%;
+    width: 7.5%;
+    height: 9%;
   }
 
   .wb-hit--envelope {

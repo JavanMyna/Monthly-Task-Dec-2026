@@ -1,4 +1,35 @@
 ---
 import { version } from '../../../package.json';
 ---
-<footer class="status-bar"><span><i class="workspace-led" aria-hidden="true"></i> Workspace ready</span><span data-current-path>~/home</span><span class="status-right"><span class="footer-brand"><span aria-hidden="true">&lt;.</span><span data-version>v{version}</span></span><span>MYT <time data-clock>UTC+08:00</time></span></span></footer>
+<footer class="status-bar"><span><i class="workspace-led" aria-hidden="true"></i> Workspace ready</span><span data-current-path>~/home</span><span class="status-right"><span class="footer-brand"><span aria-hidden="true">&lt;.</span><span data-version>v{version}</span></span><span>MYT <time data-clock>UTC+08:00</time></span></span><span class="coffee-boost" role="status" data-coffee-boost></span></footer>
+
+<style>
+  .coffee-boost {
+    position: absolute;
+    inset-inline-end: 24px;
+    bottom: calc(100% + 8px);
+    padding: 5px 9px;
+    border: 1px solid #a47a50;
+    border-radius: 4px;
+    background: #2b1a1c;
+    color: #fbd18b;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    pointer-events: none;
+  }
+
+  .coffee-boost:empty {
+    clip-path: inset(50%);
+    padding: 0;
+    border: 0;
+  }
+
+  @media (max-width: 767px) {
+    .coffee-boost {
+      position: fixed;
+      z-index: 20;
+      inset-inline-end: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+    }
+  }
+</style>

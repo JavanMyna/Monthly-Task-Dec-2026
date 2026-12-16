@@ -18,7 +18,7 @@ The workspace is an ordinary desk you can explore: laptop for projects, notebook
 
 - Six sections: Home, About, Projects, Toolbox, Timeline, Contact.
 - Inline SVG workbench with four inset supports, a red toolbox, and keyboard-accessible object controls.
-- Pixel boot screen that waits for short sound effects while music loads in the background. Upon pressing Start, an immersive, nostalgic VHS/VCR startup sequence plays: a retro physical VCR deck draws in a VHS tape labelled **mynarcOS**, accompanied by authentic CRT scanlines, curved tube vignette, horizontal VHS tracking noise sweep, and green phosphor on-screen display (OSD) synchronized with the mechanical audio cue (`insertVCR.mp3`). Once playback stabilizes, the workspace smoothly emerges and transitions into the Zelda background soundtrack. The Sound toggle pauses and resumes playback in place, while `prefers-reduced-motion` cleanly bypasses the cinematic sequence.
+- Pixel boot screen that waits for short sound effects while music loads in the background. Upon pressing Start, an immersive, nostalgic VHS/VCR startup sequence plays: a retro physical VCR deck draws in a VHS tape labelled **mynarcOS**, accompanied by authentic CRT scanlines, curved tube vignette, horizontal VHS tracking noise sweep, and green phosphor on-screen display (OSD) synchronized with the mechanical audio cue (`insertVCR.mp3`). Once playback stabilizes, the workspace smoothly emerges and transitions into the background track “Anhedonia” by JavanMyna. The Sound toggle pauses and resumes playback in place, while `prefers-reduced-motion` cleanly bypasses the cinematic sequence.
 - Light and dark themes shared by the lamp and header control; OS defaults, persistence, and cross-tab synchronization.
 - The Community section lists CS Society USM and GDGoC USM’s Fullstack Development Department.
 - The MytaCatalogue inspector shows its start screen and the room after entry. The second project is the team-built **GameFest TETR.IO Showdown**.
@@ -91,7 +91,7 @@ Without `PUBLIC_SITE_URL`, no canonical or invented absolute social URL is emitt
 - **GameFest** preview: fresh unauthenticated crop of the public event hero, credited to the GameFest team. Editorial preview only; no software/asset licence grant is implied. No participant records or standalone team assets were imported. Personal contributions are separated from team work.
 - Workbench, favicon, and social illustration are original for mynarcOS. Font notices are preserved in [asset licences](docs/asset-licenses/).
 - Gmail mark adapted from [gilbarbara’s logo via SVG Repo](https://www.svgrepo.com/svg/353812/google-gmail/).
-- Redistribution rights for the intro soundtrack and effects are pending verification, especially `zeldaOST.mp3`.
+- Redistribution rights for the sound effects are pending verification.
 - The owner-supplied LinkedIn URL is included. Its sign-in wall prevents independent public verification; email is a sourced `mailto`, not a delivery test.
 
 See [findings and source ledger](findings.md). The [original assignment](docs/official-task.md) is preserved verbatim.

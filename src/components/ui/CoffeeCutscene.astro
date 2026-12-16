@@ -1,0 +1,119 @@
+---
+import sprite from '../../assets/coffee-cutscene.png?url';
+---
+
+<link rel="preload" as="image" href={sprite} />
+<dialog
+  class="inspector coffee-cutscene"
+  id="coffee-cutscene"
+  aria-labelledby="coffee-cutscene-title"
+  aria-describedby="coffee-cutscene-description"
+  data-coffee-cutscene
+>
+  <div class="dialog-titlebar">
+    <span id="coffee-cutscene-title">~/desk/coffee</span>
+    <button type="button" class="dialog-close" data-coffee-close aria-label="Close coffee cutscene" autofocus>×</button>
+  </div>
+  <p class="sr-only" id="coffee-cutscene-description">Fredricko takes a sip from the red mug.</p>
+  <div class="coffee-scene" style={`--coffee-sprite: url("${sprite}")`}>
+    <div class="coffee-sprite" aria-hidden="true"></div>
+    <span class="coffee-reward" data-coffee-reward hidden>COFFEE BOOST</span>
+  </div>
+</dialog>
+
+<script>
+  import { initCoffeeCutscene } from '../../scripts/coffee-cutscene';
+  initCoffeeCutscene();
+</script>
+
+<style>
+  .coffee-cutscene {
+    width: min(384px, calc(100% - 32px), max(180px, 120dvh - 140px));
+    box-shadow: 0 18px 72px rgb(0 0 0 / .45);
+    transition: opacity var(--coffee-fade) ease;
+    opacity: 1;
+  }
+
+  .coffee-cutscene::backdrop {
+    transition: background-color var(--coffee-fade) ease;
+  }
+
+  .coffee-cutscene[data-phase="closing"] {
+    opacity: 0;
+  }
+
+  .coffee-cutscene[data-phase="closing"]::backdrop {
+    background-color: transparent;
+  }
+
+  @starting-style {
+    .coffee-cutscene[open] { opacity: 0; }
+    .coffee-cutscene[open]::backdrop { background-color: transparent; }
+  }
+
+  .coffee-cutscene .dialog-titlebar {
+    padding: 4px 8px 4px 14px;
+  }
+
+  .coffee-scene {
+    position: relative;
+    background: #25171d;
+  }
+
+  .coffee-sprite {
+    aspect-ratio: 120 / 76;
+    background: var(--coffee-sprite) 0 0 / 900% 100% no-repeat;
+    image-rendering: pixelated;
+  }
+
+  /* The sheet has nine frames, with the middle frame at the mug's highest point. */
+  .coffee-cutscene[data-phase="lift"] .coffee-sprite {
+    animation: coffee-lift var(--coffee-lift) steps(4, end) both;
+  }
+
+  .coffee-cutscene[data-phase="sip"] .coffee-sprite {
+    background-position-x: 50%;
+  }
+
+  .coffee-cutscene[data-phase="lower"] .coffee-sprite {
+    animation: coffee-lower var(--coffee-lower) steps(4, end) both;
+  }
+
+  .coffee-cutscene:is([data-phase="boost"], [data-phase="closing"]) .coffee-sprite {
+    background-position-x: 100%;
+  }
+
+  @keyframes coffee-lift {
+    from { background-position-x: 0%; }
+    to { background-position-x: 50%; }
+  }
+
+  @keyframes coffee-lower {
+    from { background-position-x: 50%; }
+    to { background-position-x: 100%; }
+  }
+
+  .coffee-reward {
+    position: absolute;
+    inset: 4% 4% auto auto;
+    padding: 6px 10px;
+    border: 1px solid #a47a50;
+    border-radius: 4px;
+    background: #2b1a1c;
+    color: #fbd18b;
+    font: 700 11px Mono, monospace;
+    letter-spacing: .12em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .coffee-cutscene,
+    .coffee-cutscene::backdrop {
+      transition: none;
+    }
+
+    .coffee-cutscene[data-phase] .coffee-sprite {
+      animation: none;
+      background-position-x: 0%;
+    }
+  }
+</style>

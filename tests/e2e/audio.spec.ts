@@ -3,10 +3,11 @@ import { createServer, get } from 'node:http';
 import { expect, test, type Page, type Route } from '@playwright/test';
 
 const assets = [
-  'insertVCR.mp3', 'zeldaOST.mp3', 'clickMouse3.mp3',
-  'clickSwitchOpen.mp3', 'clickSwitchClose.mp3', 'bookClose.mp3', 'clickMouse.wav', 'clickMouse2.wav',
+  'insertVCR.mp3', 'anhedonia.mp3', 'clickMouse3.mp3',
+  'clickSwitchOpen.mp3', 'clickSwitchClose.mp3', 'bookClose.mp3', 'clickMouse.wav', 'clickMouse2.wav', 'coffeeSip.mp3',
 ];
 const [vcr, ost, click, lightsOn, lightsOff, dismiss, closeMenu, toggleCue] = assets;
+const startupAssets = assets.length - 2; // Music and coffee preload independently.
 const boot = (page: Page) => page.locator('[data-intro]');
 const progress = (page: Page) => page.getByRole('progressbar', { name: 'Audio assets prepared' });
 const start = (page: Page) => page.getByRole('button', { name: 'Start', exact: true });
@@ -166,8 +167,8 @@ test('automatic load reports prepared assets and awaits one keyboard Start befor
   await expect(boot(page)).toBeVisible();
   await expect(boot(page).getByText('mynarcOS')).toBeVisible();
   await expect.poll(() => [...requests].sort()).toEqual([...assets].sort());
-  await expect(progress(page)).toHaveJSProperty('value', assets.length - 2);
-  await expect(boot(page).getByRole('status')).toHaveText(`Loading audio… ${assets.length - 2}/${assets.length - 1}`);
+  await expect(progress(page)).toHaveJSProperty('value', startupAssets - 1);
+  await expect(boot(page).getByRole('status')).toHaveText(`Loading audio… ${startupAssets - 1}/${startupAssets}`);
   await expect(page.locator('[data-intro-animation] span').first()).toHaveCSS('animation-name', /boot-pixel/);
   await expect(start(page)).toBeHidden();
   await expect(boot(page).getByRole('button')).toHaveCount(0);
@@ -179,7 +180,7 @@ test('automatic load reports prepared assets and awaits one keyboard Start befor
 
   releaseClick();
   await expect(start(page)).toBeVisible();
-  await expect(page.locator('[data-intro-progress]')).toHaveJSProperty('value', assets.length - 1);
+  await expect(page.locator('[data-intro-progress]')).toHaveJSProperty('value', startupAssets);
   await expect(page.locator('[data-intro-animation]')).toBeHidden();
   await page.keyboard.press('Tab');
   await expect(start(page)).toBeFocused();
@@ -218,7 +219,7 @@ test('the OST can still be loading after 20 seconds without blocking entry or ef
   await page.goto('/');
   await expect(start(page)).toBeVisible();
   await expect(boot(page).getByRole('status')).toBeEmpty();
-  await expect(page.locator('[data-intro-progress]')).toHaveJSProperty('value', assets.length - 1);
+  await expect(page.locator('[data-intro-progress]')).toHaveJSProperty('value', startupAssets);
   await expect.poll(() => [...requests].sort()).toEqual([...assets].sort());
   expect(await playLog(page)).toEqual([]);
   await enter(page);
@@ -370,14 +371,14 @@ for (const failure of ['HTTP', 'decode', 'deadline'] as const) {
     });
 
     await page.goto('/');
-    await expect(progress(page)).toHaveJSProperty('value', assets.length - 2);
+    await expect(progress(page)).toHaveJSProperty('value', startupAssets - 1);
     if (failure === 'deadline') {
       await page.clock.fastForward(15_001);
       await expect(start(page)).toBeVisible();
     }
     releaseFailure();
     await expect(boot(page).getByRole('status')).toHaveText('Audio unavailable · continuing silently');
-    await expect(progress(page)).toHaveJSProperty('value', assets.length - 2);
+    await expect(progress(page)).toHaveJSProperty('value', startupAssets - 1);
     await expect(page.locator('[data-intro-animation]')).toBeHidden();
     await enter(page);
     expect(await playLog(page)).toEqual([]);
@@ -394,17 +395,24 @@ for (const failure of ['HTTP', 'decode', 'deadline'] as const) {
 
 test('cancel an enabling download and retry without late playback or stale enable', async ({ page }) => {
   await probeAudio(page);
+  let releaseFailure!: () => void;
+  const firstFailure = new Promise<void>((resolve) => { releaseFailure = resolve; });
   let releaseRetry!: () => void;
   const held = new Promise<void>((resolve) => { releaseRetry = resolve; });
   let replies = 0;
   await page.route('**/sfx/*', async (route) => {
     if (!route.request().url().endsWith(closeMenu)) return shortAudio(route);
     replies++;
-    if (replies === 1) return route.fulfill({ status: 404 });
+    if (replies === 1) {
+      await firstFailure;
+      return route.fulfill({ status: 404 });
+    }
     if (replies === 2) await held;
     await shortAudio(route).catch(() => {});
   });
   await page.goto('/');
+  await expect(progress(page)).toHaveJSProperty('value', startupAssets - 1);
+  releaseFailure();
   await enter(page);
   await sound(page).click();
   await expect(sound(page)).toHaveAttribute('data-sound-state', 'loading');
@@ -520,7 +528,7 @@ test.describe('touch and reduced motion', () => {
       await shortAudio(route);
     });
     await page.goto('/');
-    await expect(progress(page)).toHaveJSProperty('value', assets.length - 2);
+    await expect(progress(page)).toHaveJSProperty('value', startupAssets - 1);
     await expect(page.locator('[data-intro-animation] span').first()).toHaveCSS('animation-name', 'none');
     releaseClick();
     await start(page).tap();
