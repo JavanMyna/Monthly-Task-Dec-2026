@@ -476,7 +476,7 @@ main {
     monospace;
   color: var(--muted);
   text-align: center;
-  margin-top: -20px;
+  margin-top: -8px;
 }
 .profile-intro {
   display: grid;
@@ -1065,7 +1065,7 @@ figure {
     margin: 20px 0 0;
   }
   .scene-caption {
-    margin-top: 0;
+    margin-top: 12px;
     font-size: 12px;
   }
   .section-heading {
