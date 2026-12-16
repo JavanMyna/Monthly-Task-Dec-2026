@@ -4,9 +4,9 @@ import { expect, test, type Page, type Route } from '@playwright/test';
 
 const assets = [
   'insertVCR.mp3', 'zeldaOST.mp3', 'clickMouse3.mp3',
-  'clickSwitchOpen.mp3', 'clickSwitchClose.mp3', 'bookClose.mp3', 'clickMouse.wav',
+  'clickSwitchOpen.mp3', 'clickSwitchClose.mp3', 'bookClose.mp3', 'clickMouse.wav', 'clickMouse2.wav',
 ];
-const [vcr, ost, click, lightsOn, lightsOff, dismiss, closeMenu] = assets;
+const [vcr, ost, click, lightsOn, lightsOff, dismiss, closeMenu, toggleCue] = assets;
 const boot = (page: Page) => page.locator('[data-intro]');
 const progress = (page: Page) => page.getByRole('progressbar', { name: 'Audio assets prepared' });
 const start = (page: Page) => page.getByRole('button', { name: 'Start', exact: true });
@@ -85,7 +85,7 @@ async function probeAudio(page: Page, options: { native?: boolean; blocked?: boo
       };
       const startSource = AudioBufferSourceNode.prototype.start;
       AudioBufferSourceNode.prototype.start = function (when, offset, duration) {
-        probe.clock = () => ({ time: this.context.currentTime, state: this.context.state });
+        if (nameOf(this.buffer!) !== 'clickMouse2.wav') probe.clock = () => ({ time: this.context.currentTime, state: this.context.state });
         onStart(this, this.buffer!, offset ?? 0, this.loop);
         startSource.apply(this, duration === undefined ? [when, offset] : [when, offset, duration]);
       };
@@ -104,11 +104,13 @@ async function probeAudio(page: Page, options: { native?: boolean; blocked?: boo
       }
     }
 
+    let contextCount = 0;
     class MockContext extends EventTarget {
+      private primary = contextCount++ === 0;
       state = 'suspended';
       destination = {};
       async resume() {
-        probe.resumed++;
+        if (this.primary) probe.resumed++;
         if (blocked) throw new DOMException('Playback blocked', 'NotAllowedError');
         this.state = 'running';
         this.dispatchEvent(new Event('statechange'));
@@ -265,7 +267,7 @@ for (const musicFailure of ['HTTP', 'deadline'] as const) {
     await sound(page).click();
     await sound(page).click();
     await page.locator('.brand').click();
-    expect(await playLog(page)).toEqual([vcr, lightsOff, click]);
+    expect(await playLog(page)).toEqual([vcr, lightsOff, toggleCue, toggleCue, click]);
     expect(requests).toHaveLength(assets.length);
   });
 }
@@ -321,18 +323,18 @@ test('mute pauses intro playback, restores SFX without requests, and persists on
   await expect.poll(() => page.evaluate(() => window.audioProbe.suspended)).toBe(1);
   expect(await page.evaluate(() => window.audioProbe.stopped)).toEqual([]);
   await theme(page).click();
-  expect(await playLog(page)).toEqual([vcr]);
+  expect(await playLog(page)).toEqual([vcr, toggleCue]);
   await sound(page).click();
   await expect(sound(page)).toHaveText('Sound On');
   await expect(page.locator('html[data-vcr-playing]')).toHaveCount(1);
   await theme(page).click();
-  expect(await playLog(page)).toEqual([vcr, lightsOn]);
+  expect(await playLog(page)).toEqual([vcr, toggleCue, toggleCue, lightsOn]);
   await page.evaluate((name) => window.audioProbe.end(name), vcr);
-  await expect.poll(() => playLog(page)).toEqual([vcr, lightsOn, ost]);
+  await expect.poll(() => playLog(page)).toEqual([vcr, toggleCue, toggleCue, lightsOn, ost]);
   await sound(page).click();
   await sound(page).click();
   await expect.poll(() => page.evaluate(() => window.audioProbe.resumed)).toBe(3);
-  expect(await playLog(page)).toEqual([vcr, lightsOn, ost]);
+  expect(await playLog(page)).toEqual([vcr, toggleCue, toggleCue, lightsOn, ost, toggleCue, toggleCue]);
   expect(await page.evaluate(() => window.audioProbe.stopped)).not.toContain(ost);
   expect(requests).toHaveLength(assets.length);
   await sound(page).click();
@@ -345,7 +347,7 @@ test('mute pauses intro playback, restores SFX without requests, and persists on
   expect(requests).toHaveLength(assets.length * 2);
   await sound(page).click();
   await page.locator('.brand').click();
-  expect(await playLog(page)).toEqual([click]);
+  expect(await playLog(page)).toEqual([toggleCue, click]);
   expect(requests).toHaveLength(assets.length * 2);
 });
 
@@ -382,9 +384,9 @@ for (const failure of ['HTTP', 'decode', 'deadline'] as const) {
     expect(await page.evaluate(() => localStorage.getItem('mynarcos-sound'))).toBeNull();
     await sound(page).click();
     await expect(sound(page)).toHaveAttribute('aria-pressed', 'true');
-    expect(await playLog(page)).toEqual([]);
+    expect(await playLog(page)).toEqual([toggleCue]);
     await theme(page).click();
-    expect(await playLog(page)).toEqual([lightsOff]);
+    expect(await playLog(page)).toEqual([toggleCue, lightsOff]);
     expect(requests.filter((name) => name === closeMenu)).toHaveLength(2);
     expect(requests.filter((name) => name !== closeMenu).sort()).toEqual(assets.filter((name) => name !== closeMenu).sort());
   });
@@ -413,9 +415,9 @@ test('cancel an enabling download and retry without late playback or stale enabl
   await sound(page).click();
   await expect(sound(page)).toHaveAttribute('aria-pressed', 'true');
   releaseRetry();
-  expect(await playLog(page)).toEqual([]);
+  expect(await playLog(page)).toEqual([toggleCue, toggleCue, toggleCue]);
   await theme(page).click();
-  expect(await playLog(page)).toEqual([lightsOff]);
+  expect(await playLog(page)).toEqual([toggleCue, toggleCue, toggleCue, lightsOff]);
   expect(replies).toBe(3);
 });
 
@@ -461,7 +463,7 @@ test('native Web Audio pauses and resumes the OST in place offline', async ({ pa
   expect((await clock()).time).toBe(pausedAt);
   await sound(page).click();
   await expect.poll(async () => (await clock()).time).toBeGreaterThan(pausedAt);
-  expect(await playLog(page)).toEqual([vcr, lightsOff, ost, click]);
+  await expect.poll(() => playLog(page)).toEqual([vcr, lightsOff, ost, click, toggleCue, toggleCue]);
   expect(await page.evaluate((name) => window.audioProbe.naturallyEnded.includes(name), ost)).toBe(false);
   expect(requests).toHaveLength(assets.length);
   expect(await page.evaluate(() => window.audioProbe.decoded)).toHaveLength(assets.length);
@@ -535,7 +537,7 @@ test.describe('touch and reduced motion', () => {
     await expect(page.locator('[data-mobile-menu]')).not.toHaveAttribute('open', '');
     expect(await playLog(page)).toEqual([vcr, click, closeMenu]);
     await sound(page).tap();
-    expect(await playLog(page)).toEqual([vcr, click, closeMenu]);
+    await expect.poll(() => playLog(page)).toEqual([vcr, click, closeMenu, toggleCue]);
   });
 });
 

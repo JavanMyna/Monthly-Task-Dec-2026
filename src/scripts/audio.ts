@@ -6,11 +6,12 @@ const files = {
   lightsOff: "clickSwitchClose.mp3",
   dismiss: "bookClose.mp3",
   closeMenu: "clickMouse.wav",
+  toggle: "clickMouse2.wav",
   ost: "zeldaOST.mp3",
 } as const;
 
 type Sound = keyof typeof files;
-type Effect = Exclude<Sound, "vcr" | "ost">;
+type Effect = Exclude<Sound, "vcr" | "ost" | "toggle">;
 type SoundState = "off" | "loading" | "ready" | "error";
 type Playback = { source: AudioBufferSourceNode; gain: GainNode; ended: () => void };
 
@@ -22,6 +23,9 @@ const preferenceKey = "mynarcos-sound";
 const buffers = new Map<Sound, AudioBuffer>();
 const active = new Map<Sound, Playback>();
 let context: AudioContext | undefined;
+// The toggle confirmation is the only sound allowed while the main clock is muted.
+let toggleContext: AudioContext | undefined;
+let toggleVersion = 0;
 let preparation: AbortController | undefined;
 let state: SoundState = "off";
 let playbackVersion = 0;
@@ -144,14 +148,14 @@ function release(sound: Sound, playback: Playback, stop: boolean): void {
   playback.gain.disconnect();
 }
 
-function play(sound: Sound, onEnd?: () => void): boolean {
+function play(sound: Sound, onEnd?: () => void, output = context): boolean {
   const buffer = buffers.get(sound);
-  if (state !== "ready" || !buffer || context?.state !== "running") return false;
+  if ((sound !== "toggle" && state !== "ready") || !buffer || output?.state !== "running") return false;
 
   const previous = active.get(sound);
   if (previous) release(sound, previous, true);
-  const source = context.createBufferSource();
-  const gain = context.createGain();
+  const source = output.createBufferSource();
+  const gain = output.createGain();
   const ended = () => {
     release(sound, playback, false);
     onEnd?.();
@@ -161,8 +165,8 @@ function play(sound: Sound, onEnd?: () => void): boolean {
     source.buffer = buffer;
     source.loop = false;
     // The music opens quietly and needs more gain than the sharp VCR cue.
-    gain.gain.value = sound === "ost" ? 0.60 : sound === "vcr" ? 0.45 : 0.35;
-    source.connect(gain).connect(context.destination);
+    gain.gain.value = sound === "ost" ? 0.80 : sound === "vcr" ? 0.45 : 0.35;
+    source.connect(gain).connect(output.destination);
     source.addEventListener("ended", ended, { once: true });
     active.set(sound, playback);
     source.start(0);
@@ -171,6 +175,21 @@ function play(sound: Sound, onEnd?: () => void): boolean {
   } catch {
     release(sound, playback, true);
     return false;
+  }
+}
+
+function playToggleCue(): void {
+  const version = ++toggleVersion;
+  if (!buffers.has("toggle")) return;
+  try {
+    const output = toggleContext ??= new AudioContext();
+    const playCurrent = () => {
+      if (version === toggleVersion) play("toggle", undefined, output);
+    };
+    if (output.state === "running") playCurrent();
+    else void output.resume().then(playCurrent).catch(() => {});
+  } catch {
+    // Feedback is optional and must never prevent the preference changing.
   }
 }
 
@@ -235,12 +254,13 @@ export function initSoundControls(): void {
   render();
   toggle.hidden = false;
   toggle.addEventListener("click", async () => {
+    playToggleCue();
     if (state === "ready" || state === "loading") {
       state = "off";
       playbackVersion++;
       preparation?.abort();
       for (const [sound, playback] of active) {
-        if (sound !== "vcr" && sound !== "ost") release(sound, playback, true);
+        if (sound !== "vcr" && sound !== "ost" && sound !== "toggle") release(sound, playback, true);
       }
       // Suspend the audio clock to preserve the intro's exact playback position.
       if (context) void context.suspend().catch(() => {});
