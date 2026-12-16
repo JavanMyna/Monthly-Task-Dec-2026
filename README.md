@@ -18,7 +18,7 @@ The workspace is an ordinary desk you can explore: laptop for projects, notebook
 
 - Six sections: Home, About, Projects, Toolbox, Timeline, Contact.
 - Inline SVG workbench with four inset supports, a red toolbox, and keyboard-accessible object controls.
-- Pixel boot screen with automatic audio preparation, one-time intro music and a persistent Sound toggle that pauses and resumes the intro in place.
+- Pixel boot screen that waits for short sound effects while music loads in the background. The Sound toggle pauses and resumes the intro in place.
 - Light and dark themes shared by the lamp and header control; OS defaults, persistence, and cross-tab synchronization.
 - The Community section lists CS Society USM and GDGoC USM’s Fullstack Development Department.
 - The MytaCatalogue inspector shows its start screen and the room after entry. The second project is the team-built **GameFest TETR.IO Showdown**.

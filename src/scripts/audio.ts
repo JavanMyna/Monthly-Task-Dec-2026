@@ -14,9 +14,10 @@ type Effect = Exclude<Sound, "vcr" | "ost">;
 type SoundState = "off" | "loading" | "ready" | "error";
 type Playback = { source: AudioBufferSourceNode; gain: GainNode; ended: () => void };
 
-const assets = Object.keys(files) as Sound[];
-export const audioAssetCount = assets.length;
+const bootSounds = (Object.keys(files) as Sound[]).filter((sound) => sound !== "ost");
+export const audioAssetCount = bootSounds.length;
 const startupTimeoutMs = 15_000;
+const musicTimeoutMs = 60_000;
 const preferenceKey = "mynarcos-sound";
 const buffers = new Map<Sound, AudioBuffer>();
 const active = new Map<Sound, Playback>();
@@ -25,6 +26,7 @@ let preparation: AbortController | undefined;
 let state: SoundState = "off";
 let playbackVersion = 0;
 let entered = false;
+let musicLoading = false;
 let pendingIntro: "vcr" | "ost" | undefined;
 
 function getContext(): AudioContext {
@@ -47,8 +49,44 @@ function savePreference(enabled: boolean): void {
   }
 }
 
+async function downloadSound(sound: Sound, signal: AbortSignal): Promise<void> {
+  const audio = getContext();
+  const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+  const response = await fetch(base + "sfx/" + files[sound], {
+    signal,
+    priority: sound === "ost" ? "low" : "auto",
+  });
+  if (!response.ok) throw new Error("Audio request failed");
+  const bytes = await response.arrayBuffer();
+  signal.throwIfAborted();
+  const buffer = await audio.decodeAudioData(bytes);
+  // Decoding cannot be cancelled. Ignore any result produced after the deadline.
+  signal.throwIfAborted();
+  buffers.set(sound, buffer);
+}
+
+async function prepareMusic(): Promise<void> {
+  musicLoading = true;
+  const attempt = new AbortController();
+  const timeout = window.setTimeout(() => {
+    musicLoading = false;
+    attempt.abort();
+    playPendingIntro();
+  }, musicTimeoutMs);
+  try {
+    await downloadSound("ost", attempt.signal);
+  } catch {
+    // Music is optional. Entry and the short sounds are independent.
+  } finally {
+    clearTimeout(timeout);
+    musicLoading = false;
+    playPendingIntro();
+  }
+}
+
 async function prepare(onProgress?: (ready: number) => void): Promise<boolean> {
-  if (buffers.size === audioAssetCount) return true;
+  const missing = bootSounds.filter((sound) => !buffers.has(sound));
+  if (!missing.length) return true;
 
   const attempt = new AbortController();
   const { signal } = attempt;
@@ -59,18 +97,10 @@ async function prepare(onProgress?: (ready: number) => void): Promise<boolean> {
   });
 
   try {
-    const audio = getContext();
-    const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-    const downloads = assets.filter((sound) => !buffers.has(sound)).map(async (sound) => {
-      const response = await fetch(base + "sfx/" + files[sound], { signal });
-      if (!response.ok) throw new Error("Audio request failed");
-      const bytes = await response.arrayBuffer();
-      signal.throwIfAborted();
-      const buffer = await audio.decodeAudioData(bytes);
-      // Decode itself cannot be aborted. A cancelled attempt must never publish a buffer.
-      signal.throwIfAborted();
-      buffers.set(sound, buffer);
-      onProgress?.(buffers.size);
+    let prepared = audioAssetCount - missing.length;
+    const downloads = missing.map(async (sound) => {
+      await downloadSound(sound, signal);
+      onProgress?.(++prepared);
     });
     return await Promise.race([Promise.all(downloads).then(() => true), cancelled]);
   } catch {
@@ -83,7 +113,9 @@ async function prepare(onProgress?: (ready: number) => void): Promise<boolean> {
 }
 
 export async function prepareStartupAudio(onProgress: (ready: number) => void): Promise<boolean> {
-  const ready = await prepare(onProgress);
+  const shortSounds = prepare(onProgress);
+  void prepareMusic();
+  const ready = await shortSounds;
   state = ready ? (hasSoundPreference() ? "ready" : "off") : "error";
   return ready;
 }
@@ -142,6 +174,7 @@ async function unlock(): Promise<void> {
 function playPendingIntro(): void {
   if (state !== "ready" || context?.state !== "running") return;
   const track = pendingIntro;
+  if (track === "ost" && musicLoading) return;
   pendingIntro = undefined;
   if (track === "vcr") {
     const continueIntro = () => {
@@ -206,7 +239,7 @@ export function initSoundControls(): void {
     savePreference(true);
     const version = playbackVersion;
     void unlock().then(playPendingIntro);
-    if (buffers.size === audioAssetCount) {
+    if (bootSounds.every((sound) => buffers.has(sound))) {
       state = "ready";
       render();
       return;
