@@ -29,8 +29,17 @@ let entered = false;
 let musicLoading = false;
 let pendingIntro: "vcr" | "ost" | undefined;
 
+function syncVcrLighting(): void {
+  const playing = state === "ready" && context?.state === "running" && active.has("vcr");
+  document.documentElement.toggleAttribute("data-vcr-playing", playing);
+}
+
 function getContext(): AudioContext {
-  return (context ??= new AudioContext());
+  if (!context) {
+    context = new AudioContext();
+    context.addEventListener("statechange", syncVcrLighting);
+  }
+  return context;
 }
 
 function hasSoundPreference(): boolean {
@@ -122,6 +131,7 @@ export async function prepareStartupAudio(onProgress: (ready: number) => void): 
 
 function release(sound: Sound, playback: Playback, stop: boolean): void {
   active.delete(sound);
+  if (sound === "vcr") syncVcrLighting();
   playback.source.removeEventListener("ended", playback.ended);
   if (stop) {
     try {
@@ -156,6 +166,7 @@ function play(sound: Sound, onEnd?: () => void): boolean {
     source.addEventListener("ended", ended, { once: true });
     active.set(sound, playback);
     source.start(0);
+    if (sound === "vcr") syncVcrLighting();
     return true;
   } catch {
     release(sound, playback, true);
@@ -214,6 +225,7 @@ export function initSoundControls(): void {
   if (!toggle || !label || !status) return;
 
   const render = () => {
+    syncVcrLighting();
     toggle.dataset.soundState = state;
     toggle.setAttribute("aria-pressed", String(state === "ready"));
     label.textContent = state === "ready" ? "Sound On" : state === "loading" ? "Loading…" : "Sound Off";

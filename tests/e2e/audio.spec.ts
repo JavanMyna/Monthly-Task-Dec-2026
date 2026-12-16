@@ -104,17 +104,19 @@ async function probeAudio(page: Page, options: { native?: boolean; blocked?: boo
       }
     }
 
-    class MockContext {
+    class MockContext extends EventTarget {
       state = 'suspended';
       destination = {};
       async resume() {
         probe.resumed++;
         if (blocked) throw new DOMException('Playback blocked', 'NotAllowedError');
         this.state = 'running';
+        this.dispatchEvent(new Event('statechange'));
       }
       async suspend() {
         probe.suspended++;
         this.state = 'suspended';
+        this.dispatchEvent(new Event('statechange'));
       }
       async decodeAudioData(data: ArrayBuffer) {
         const name = names.get(data) ?? 'unknown';
@@ -169,6 +171,7 @@ test('automatic load reports prepared assets and awaits one keyboard Start befor
   await expect(boot(page).getByRole('button')).toHaveCount(0);
   await page.keyboard.press('Escape');
   await expect(boot(page)).toBeVisible();
+  await expect(page.locator('html[data-vcr-playing]')).toHaveCount(0);
   expect(await playLog(page)).toEqual([]);
   expect(await page.evaluate(() => window.audioProbe.resumed)).toBe(0);
 
@@ -183,7 +186,14 @@ test('automatic load reports prepared assets and awaits one keyboard Start befor
   await expect(boot(page)).toBeHidden();
   await expect(page.locator('#main-content')).toBeFocused();
   await expect.poll(() => playLog(page)).toEqual([vcr]);
+  await expect(page.locator('html[data-vcr-playing]')).toHaveCount(1);
+  const overlay = await page.evaluate(() => {
+    const style = getComputedStyle(document.body, '::after');
+    return { background: style.backgroundColor, pointerEvents: style.pointerEvents };
+  });
+  expect(overlay).toEqual({ background: 'rgba(0, 0, 0, 0.5)', pointerEvents: 'none' });
   await page.evaluate((name) => window.audioProbe.end(name), vcr);
+  await expect(page.locator('html[data-vcr-playing]')).toHaveCount(0);
   await expect.poll(() => playLog(page)).toEqual([vcr, ost]);
   await page.evaluate((name) => window.audioProbe.end(name), ost);
   await theme(page).click();
@@ -303,7 +313,9 @@ test('mute pauses intro playback, restores SFX without requests, and persists on
   await page.goto('/');
   await enter(page);
   await expect.poll(() => playLog(page)).toEqual([vcr]);
+  await expect(page.locator('html[data-vcr-playing]')).toHaveCount(1);
   await sound(page).press('Space');
+  await expect(page.locator('html[data-vcr-playing]')).toHaveCount(0);
   await expect(sound(page)).toHaveAttribute('aria-pressed', 'false');
   await expect(sound(page)).toHaveText('Sound Off');
   await expect.poll(() => page.evaluate(() => window.audioProbe.suspended)).toBe(1);
@@ -312,6 +324,7 @@ test('mute pauses intro playback, restores SFX without requests, and persists on
   expect(await playLog(page)).toEqual([vcr]);
   await sound(page).click();
   await expect(sound(page)).toHaveText('Sound On');
+  await expect(page.locator('html[data-vcr-playing]')).toHaveCount(1);
   await theme(page).click();
   expect(await playLog(page)).toEqual([vcr, lightsOn]);
   await page.evaluate((name) => window.audioProbe.end(name), vcr);
@@ -328,6 +341,7 @@ test('mute pauses intro playback, restores SFX without requests, and persists on
   await enter(page);
   await expect(sound(page)).toHaveAttribute('aria-pressed', 'false');
   expect(await playLog(page)).toEqual([]);
+  await expect(page.locator('html[data-vcr-playing]')).toHaveCount(0);
   expect(requests).toHaveLength(assets.length * 2);
   await sound(page).click();
   await page.locator('.brand').click();
@@ -414,6 +428,7 @@ test('autoplay rejection still allows entry', async ({ page }) => {
   await enter(page);
   await expect.poll(() => page.evaluate(() => window.audioProbe.resumed)).toBe(1);
   expect(await playLog(page)).toEqual([]);
+  await expect(page.locator('html[data-vcr-playing]')).toHaveCount(0);
   expect(errors).toEqual([]);
   await expect(page.locator('#main-content')).toBeFocused();
 });
@@ -430,9 +445,11 @@ test('native Web Audio pauses and resumes the OST in place offline', async ({ pa
   await context.setOffline(true);
   await enter(page);
   await expect.poll(() => playLog(page)).toEqual([vcr]);
+  await expect(page.locator('html[data-vcr-playing]')).toHaveCount(1);
   await theme(page).click();
   await expect.poll(() => playLog(page)).toEqual([vcr, lightsOff]);
   await expect.poll(() => playLog(page), { timeout: 12_000 }).toEqual([vcr, lightsOff, ost]);
+  await expect(page.locator('html[data-vcr-playing]')).toHaveCount(0);
   expect(await page.evaluate((name) => window.audioProbe.naturallyEnded.includes(name), vcr)).toBe(true);
   await page.locator('.brand').click();
   await expect.poll(() => playLog(page)).toEqual([vcr, lightsOff, ost, click]);
