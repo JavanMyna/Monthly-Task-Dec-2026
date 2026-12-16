@@ -1,11 +1,14 @@
-<dialog class="boot-screen" data-intro aria-labelledby="boot-title">
+---
+import { audioAssetCount } from "../../scripts/audio";
+---
+<dialog class="boot-screen" data-intro style={`--boot-assets: ${audioAssetCount}`} aria-labelledby="boot-title">
   <div class="boot-panel" data-intro-panel tabindex="-1" autofocus>
     <h2 id="boot-title">mynarc<span>OS</span></h2>
     <div class="boot-pixels" data-intro-animation aria-hidden="true">
       <span></span><span></span><span></span>
     </div>
-    <progress data-intro-progress max="6" value="0" aria-label="Audio assets prepared"></progress>
-    <p class="boot-status" data-intro-status role="status">Loading audio… 0/6</p>
+    <progress data-intro-progress max={audioAssetCount} value="0" aria-label="Audio assets prepared"></progress>
+    <p class="boot-status" data-intro-status role="status">Loading audio… 0/{audioAssetCount}</p>
     <button class="boot-start" type="button" data-intro-start hidden>Start</button>
   </div>
 </dialog>
@@ -77,7 +80,7 @@
     border: 0;
     color: var(--accent);
     background: var(--border);
-    mask-image: repeating-linear-gradient(to right, black 0 calc(100% / 6 - 4px), transparent calc(100% / 6 - 4px) calc(100% / 6));
+    mask-image: repeating-linear-gradient(to right, black 0 calc(100% / var(--boot-assets) - 4px), transparent calc(100% / var(--boot-assets) - 4px) calc(100% / var(--boot-assets)));
   }
   progress::-webkit-progress-bar { background: var(--border); }
   progress::-webkit-progress-value { background: var(--accent); }

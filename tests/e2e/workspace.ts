@@ -6,7 +6,7 @@ async function configureEntry(page: Page): Promise<void> {
   if (configured.has(page)) return;
   // Portfolio tests exercise the real entry UI with a short existing MP3.
   // The audio spec verifies the production asset allowlist and playback.
-  await page.route('**/sfx/*.mp3', (route) =>
+  await page.route('**/sfx/*', (route) =>
     route.fulfill({ path: 'public/sfx/clickMouse3.mp3', contentType: 'audio/mpeg' }),
   );
   await page.addInitScript(() => {

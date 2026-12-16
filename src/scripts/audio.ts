@@ -5,6 +5,7 @@ const files = {
   lightsOn: "clickSwitchOpen.mp3",
   lightsOff: "clickSwitchClose.mp3",
   dismiss: "bookClose.mp3",
+  closeMenu: "clickMouse.wav",
   ost: "zeldaOST.mp3",
 } as const;
 
@@ -24,6 +25,7 @@ let preparation: AbortController | undefined;
 let state: SoundState = "off";
 let playbackVersion = 0;
 let entered = false;
+let pendingIntro: "vcr" | "ost" | undefined;
 
 function getContext(): AudioContext {
   return (context ??= new AudioContext());
@@ -131,9 +133,24 @@ function play(sound: Sound, onEnd?: () => void): boolean {
 async function unlock(): Promise<void> {
   try {
     const audio = getContext();
-    if (audio.state !== "running") await audio.resume();
+    await audio.resume();
   } catch {
     // A denied or unavailable audio output must never block the workspace.
+  }
+}
+
+function playPendingIntro(): void {
+  if (state !== "ready" || context?.state !== "running") return;
+  const track = pendingIntro;
+  pendingIntro = undefined;
+  if (track === "vcr") {
+    const continueIntro = () => {
+      pendingIntro = "ost";
+      playPendingIntro();
+    };
+    if (!play("vcr", continueIntro)) continueIntro();
+  } else if (track === "ost") {
+    play("ost");
   }
 }
 
@@ -142,21 +159,15 @@ export function startAudioSession(): void {
   entered = true;
   if (state !== "ready") return;
 
-  const version = playbackVersion;
-  const playOst = () => {
-    if (version === playbackVersion) play("ost");
-  };
-  void unlock().then(() => {
-    if (version !== playbackVersion) return;
-    if (!play("vcr", playOst)) playOst();
-  });
+  pendingIntro = "vcr";
+  void unlock().then(playPendingIntro);
 }
 
 export function playEffect(sound: Effect): void {
   if (!entered || state !== "ready") return;
   if (context?.state !== "running") {
     // Recover from browser/device audio suspension on a new gesture without queuing clicks.
-    void unlock();
+    void unlock().then(playPendingIntro);
     return;
   }
   play(sound);
@@ -182,7 +193,11 @@ export function initSoundControls(): void {
       state = "off";
       playbackVersion++;
       preparation?.abort();
-      for (const [sound, playback] of active) release(sound, playback, true);
+      for (const [sound, playback] of active) {
+        if (sound !== "vcr" && sound !== "ost") release(sound, playback, true);
+      }
+      // Suspend the audio clock to preserve the intro's exact playback position.
+      if (context) void context.suspend().catch(() => {});
       savePreference(false);
       render();
       return;
@@ -190,7 +205,7 @@ export function initSoundControls(): void {
 
     savePreference(true);
     const version = playbackVersion;
-    void unlock();
+    void unlock().then(playPendingIntro);
     if (buffers.size === audioAssetCount) {
       state = "ready";
       render();
@@ -202,6 +217,7 @@ export function initSoundControls(): void {
     const ready = await prepare();
     if (version !== playbackVersion) return;
     state = ready ? "ready" : "error";
+    playPendingIntro();
     render();
   });
 
@@ -211,6 +227,9 @@ export function initSoundControls(): void {
     if (!control || control.matches(
       "[data-intro-start], [data-sound-toggle], [data-theme-toggle], [data-project-open], [data-project-close], :disabled, [aria-disabled='true']",
     )) return;
-    playEffect("click");
+    // A summary's default action changes the open state after this click.
+    const closesMobileMenu = control.matches("[data-mobile-menu][open] > summary")
+      && !matchMedia("(min-width: 768px)").matches;
+    playEffect(closesMobileMenu ? "closeMenu" : "click");
   });
 }

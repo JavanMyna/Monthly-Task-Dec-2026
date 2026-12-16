@@ -4,9 +4,9 @@ import { expect, test, type Page, type Route } from '@playwright/test';
 
 const assets = [
   'insertVCR.mp3', 'zeldaOST.mp3', 'clickMouse3.mp3',
-  'clickSwitchOpen.mp3', 'clickSwitchClose.mp3', 'bookClose.mp3',
+  'clickSwitchOpen.mp3', 'clickSwitchClose.mp3', 'bookClose.mp3', 'clickMouse.wav',
 ];
-const [vcr, ost, click, lightsOn, lightsOff, dismiss] = assets;
+const [vcr, ost, click, lightsOn, lightsOff, dismiss, closeMenu] = assets;
 const boot = (page: Page) => page.locator('[data-intro]');
 const progress = (page: Page) => page.getByRole('progressbar', { name: 'Audio assets prepared' });
 const start = (page: Page) => page.getByRole('button', { name: 'Start', exact: true });
@@ -30,6 +30,8 @@ interface AudioProbe {
   stopped: string[];
   naturallyEnded: string[];
   resumed: number;
+  suspended: number;
+  clock?: () => { time: number; state: AudioContextState };
   end: (name: string) => void;
   rejectDecode: string;
 }
@@ -46,7 +48,7 @@ async function probeAudio(page: Page, options: { native?: boolean; blocked?: boo
     const buffers = new WeakMap<object, string>();
     const live = new Map<string, EventTarget>();
     const probe: AudioProbe = {
-      decoded: [], starts: [], stopped: [], naturallyEnded: [], resumed: 0,
+      decoded: [], starts: [], stopped: [], naturallyEnded: [], resumed: 0, suspended: 0,
       rejectDecode: '',
       end: (name) => live.get(name)?.dispatchEvent(new Event('ended')),
     };
@@ -83,6 +85,7 @@ async function probeAudio(page: Page, options: { native?: boolean; blocked?: boo
       };
       const startSource = AudioBufferSourceNode.prototype.start;
       AudioBufferSourceNode.prototype.start = function (when, offset, duration) {
+        probe.clock = () => ({ time: this.context.currentTime, state: this.context.state });
         onStart(this, this.buffer!, offset ?? 0, this.loop);
         startSource.apply(this, duration === undefined ? [when, offset] : [when, offset, duration]);
       };
@@ -108,6 +111,10 @@ async function probeAudio(page: Page, options: { native?: boolean; blocked?: boo
         probe.resumed++;
         if (blocked) throw new DOMException('Playback blocked', 'NotAllowedError');
         this.state = 'running';
+      }
+      async suspend() {
+        probe.suspended++;
+        this.state = 'suspended';
       }
       async decodeAudioData(data: ArrayBuffer) {
         const name = names.get(data) ?? 'unknown';
@@ -146,7 +153,7 @@ test('automatic load reports prepared assets and awaits one keyboard Start befor
   const requests = captureRequests(page);
   let releaseOst!: () => void;
   const pendingOst = new Promise<void>((resolve) => { releaseOst = resolve; });
-  await page.route('**/sfx/*.mp3', async (route) => {
+  await page.route('**/sfx/*', async (route) => {
     if (route.request().url().endsWith(ost)) await pendingOst;
     await shortAudio(route);
   });
@@ -155,8 +162,8 @@ test('automatic load reports prepared assets and awaits one keyboard Start befor
   await expect(boot(page)).toBeVisible();
   await expect(boot(page).getByText('mynarcOS')).toBeVisible();
   await expect.poll(() => [...requests].sort()).toEqual([...assets].sort());
-  await expect(progress(page)).toHaveJSProperty('value', 5);
-  await expect(boot(page).getByRole('status')).toHaveText('Loading audio… 5/6');
+  await expect(progress(page)).toHaveJSProperty('value', assets.length - 1);
+  await expect(boot(page).getByRole('status')).toHaveText(`Loading audio… ${assets.length - 1}/${assets.length}`);
   await expect(page.locator('[data-intro-animation] span').first()).toHaveCSS('animation-name', /boot-pixel/);
   await expect(start(page)).toBeHidden();
   await expect(boot(page).getByRole('button')).toHaveCount(0);
@@ -167,7 +174,7 @@ test('automatic load reports prepared assets and awaits one keyboard Start befor
 
   releaseOst();
   await expect(start(page)).toBeVisible();
-  await expect(page.locator('[data-intro-progress]')).toHaveJSProperty('value', 6);
+  await expect(page.locator('[data-intro-progress]')).toHaveJSProperty('value', assets.length);
   await expect(page.locator('[data-intro-animation]')).toBeHidden();
   await page.keyboard.press('Tab');
   await expect(start(page)).toBeFocused();
@@ -187,7 +194,7 @@ test('automatic load reports prepared assets and awaits one keyboard Start befor
 
 test('routes theme, lamp, inspector and generic actions once, and keeps automatic changes silent', async ({ page }) => {
   await probeAudio(page);
-  await page.route('**/sfx/*.mp3', shortAudio);
+  await page.route('**/sfx/*', shortAudio);
   await page.goto('/');
   await enter(page);
   await expect.poll(() => playLog(page)).toEqual([vcr]);
@@ -221,35 +228,43 @@ test('routes theme, lamp, inspector and generic actions once, and keeps automati
   expect(await playLog(page)).toEqual([vcr, ost, lightsOff, lightsOn, click, dismiss, click, dismiss, click, dismiss, click]);
 });
 
-test('mute cancels VCR handover, restores SFX without requests, and persists on reload', async ({ page }) => {
+test('mute pauses intro playback, restores SFX without requests, and persists on reload', async ({ page }) => {
   await probeAudio(page);
   const requests = captureRequests(page);
-  await page.route('**/sfx/*.mp3', shortAudio);
+  await page.route('**/sfx/*', shortAudio);
   await page.goto('/');
   await enter(page);
   await expect.poll(() => playLog(page)).toEqual([vcr]);
   await sound(page).press('Space');
   await expect(sound(page)).toHaveAttribute('aria-pressed', 'false');
   await expect(sound(page)).toHaveText('Sound Off');
-  await expect.poll(() => page.evaluate(() => window.audioProbe.stopped)).toEqual([vcr]);
+  await expect.poll(() => page.evaluate(() => window.audioProbe.suspended)).toBe(1);
+  expect(await page.evaluate(() => window.audioProbe.stopped)).toEqual([]);
   await theme(page).click();
   expect(await playLog(page)).toEqual([vcr]);
   await sound(page).click();
   await expect(sound(page)).toHaveText('Sound On');
   await theme(page).click();
   expect(await playLog(page)).toEqual([vcr, lightsOn]);
-  expect(requests).toHaveLength(6);
+  await page.evaluate((name) => window.audioProbe.end(name), vcr);
+  await expect.poll(() => playLog(page)).toEqual([vcr, lightsOn, ost]);
+  await sound(page).click();
+  await sound(page).click();
+  await expect.poll(() => page.evaluate(() => window.audioProbe.resumed)).toBe(3);
+  expect(await playLog(page)).toEqual([vcr, lightsOn, ost]);
+  expect(await page.evaluate(() => window.audioProbe.stopped)).not.toContain(ost);
+  expect(requests).toHaveLength(assets.length);
   await sound(page).click();
 
   await page.reload();
   await enter(page);
   await expect(sound(page)).toHaveAttribute('aria-pressed', 'false');
   expect(await playLog(page)).toEqual([]);
-  expect(requests).toHaveLength(12);
+  expect(requests).toHaveLength(assets.length * 2);
   await sound(page).click();
   await page.locator('.brand').click();
   expect(await playLog(page)).toEqual([click]);
-  expect(requests).toHaveLength(12);
+  expect(requests).toHaveLength(assets.length * 2);
 });
 
 for (const failure of ['HTTP', 'decode', 'deadline'] as const) {
@@ -262,7 +277,7 @@ for (const failure of ['HTTP', 'decode', 'deadline'] as const) {
     let releaseFailure!: () => void;
     const held = new Promise<void>((resolve) => { releaseFailure = resolve; });
 
-    await page.route('**/sfx/*.mp3', async (route) => {
+    await page.route('**/sfx/*', async (route) => {
       if (!route.request().url().endsWith(ost)) return shortAudio(route);
       if (++ostAttempts !== 1) return shortAudio(route);
       await held;
@@ -271,14 +286,14 @@ for (const failure of ['HTTP', 'decode', 'deadline'] as const) {
     });
 
     await page.goto('/');
-    await expect(progress(page)).toHaveJSProperty('value', 5);
+    await expect(progress(page)).toHaveJSProperty('value', assets.length - 1);
     if (failure === 'deadline') {
       await page.clock.fastForward(15_001);
       await expect(start(page)).toBeVisible();
     }
     releaseFailure();
     await expect(boot(page).getByRole('status')).toHaveText('Audio unavailable · continuing silently');
-    await expect(progress(page)).toHaveJSProperty('value', 5);
+    await expect(progress(page)).toHaveJSProperty('value', assets.length - 1);
     await expect(page.locator('[data-intro-animation]')).toBeHidden();
     await enter(page);
     expect(await playLog(page)).toEqual([]);
@@ -298,7 +313,7 @@ test('cancel an enabling download and retry without late playback or stale enabl
   let releaseRetry!: () => void;
   const held = new Promise<void>((resolve) => { releaseRetry = resolve; });
   let replies = 0;
-  await page.route('**/sfx/*.mp3', async (route) => {
+  await page.route('**/sfx/*', async (route) => {
     if (!route.request().url().endsWith(ost)) return shortAudio(route);
     replies++;
     if (replies === 1) return route.fulfill({ status: 404 });
@@ -326,7 +341,7 @@ test('autoplay rejection still allows entry', async ({ page }) => {
   await probeAudio(page, { blocked: true });
   const errors: Error[] = [];
   page.on('pageerror', (error) => errors.push(error));
-  await page.route('**/sfx/*.mp3', shortAudio);
+  await page.route('**/sfx/*', shortAudio);
   await page.goto('/');
   await enter(page);
   await expect.poll(() => page.evaluate(() => window.audioProbe.resumed)).toBe(1);
@@ -335,7 +350,7 @@ test('autoplay rejection still allows entry', async ({ page }) => {
   await expect(page.locator('#main-content')).toBeFocused();
 });
 
-test('real MP3s decode and native Web Audio plays the intro and effects offline', async ({ page, context }) => {
+test('native Web Audio pauses and resumes the OST in place offline', async ({ page, context }) => {
   await probeAudio(page, { native: true });
   const requests = captureRequests(page);
   await page.goto('/');
@@ -354,8 +369,17 @@ test('real MP3s decode and native Web Audio plays the intro and effects offline'
   await page.locator('.brand').click();
   await expect.poll(() => playLog(page)).toEqual([vcr, lightsOff, ost, click]);
   await sound(page).click();
-  expect(requests).toHaveLength(6);
-  expect(await page.evaluate(() => window.audioProbe.decoded)).toHaveLength(6);
+  const clock = () => page.evaluate(() => window.audioProbe.clock!());
+  await expect.poll(async () => (await clock()).state).toBe('suspended');
+  const pausedAt = (await clock()).time;
+  await page.waitForTimeout(300);
+  expect((await clock()).time).toBe(pausedAt);
+  await sound(page).click();
+  await expect.poll(async () => (await clock()).time).toBeGreaterThan(pausedAt);
+  expect(await playLog(page)).toEqual([vcr, lightsOff, ost, click]);
+  expect(await page.evaluate((name) => window.audioProbe.naturallyEnded.includes(name), ost)).toBe(false);
+  expect(requests).toHaveLength(assets.length);
+  expect(await page.evaluate(() => window.audioProbe.decoded)).toHaveLength(assets.length);
 });
 
 test('a full reload prepares audio again using normal HTTP caching', async ({ page, baseURL }) => {
@@ -390,7 +414,7 @@ test('a full reload prepares audio again using normal HTTP caching', async ({ pa
     await page.reload();
     await expect(start(page)).toBeVisible();
     expect(await page.evaluate(() => [...window.audioProbe.decoded].sort())).toEqual([...assets].sort());
-    expect(transfers).toHaveLength(6);
+    expect(transfers).toHaveLength(assets.length);
     expect(await playLog(page)).toEqual([]);
   } finally {
     server.closeAllConnections();
@@ -404,12 +428,12 @@ test.describe('touch and reduced motion', () => {
     await probeAudio(page);
     let releaseOst!: () => void;
     const pending = new Promise<void>((resolve) => { releaseOst = resolve; });
-    await page.route('**/sfx/*.mp3', async (route) => {
+    await page.route('**/sfx/*', async (route) => {
       if (route.request().url().endsWith(ost)) await pending;
       await shortAudio(route);
     });
     await page.goto('/');
-    await expect(progress(page)).toHaveJSProperty('value', 5);
+    await expect(progress(page)).toHaveJSProperty('value', assets.length - 1);
     await expect(page.locator('[data-intro-animation] span').first()).toHaveCSS('animation-name', 'none');
     releaseOst();
     await start(page).tap();
@@ -422,8 +446,11 @@ test.describe('touch and reduced motion', () => {
     expect(soundBox.height).toBeGreaterThanOrEqual(44);
     await page.locator('summary').tap();
     expect(await playLog(page)).toEqual([vcr, click]);
+    await page.locator('[data-mobile-menu] summary').tap();
+    await expect(page.locator('[data-mobile-menu]')).not.toHaveAttribute('open', '');
+    expect(await playLog(page)).toEqual([vcr, click, closeMenu]);
     await sound(page).tap();
-    expect(await playLog(page)).toEqual([vcr, click]);
+    expect(await playLog(page)).toEqual([vcr, click, closeMenu]);
   });
 });
 
