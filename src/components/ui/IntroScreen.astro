@@ -1,0 +1,110 @@
+<dialog class="boot-screen" data-intro aria-labelledby="boot-title">
+  <div class="boot-panel" data-intro-panel tabindex="-1" autofocus>
+    <h2 id="boot-title">mynarc<span>OS</span></h2>
+    <div class="boot-pixels" data-intro-animation aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <progress data-intro-progress max="6" value="0" aria-label="Audio assets prepared"></progress>
+    <p class="boot-status" data-intro-status role="status">Loading audio… 0/6</p>
+    <button class="boot-start" type="button" data-intro-start hidden>Start</button>
+  </div>
+</dialog>
+
+<style>
+  .boot-screen {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 16px;
+    border: 0;
+    color: var(--text);
+    background: var(--bg);
+    overflow: auto;
+  }
+  .boot-screen[open] {
+    display: grid;
+    place-items: center;
+  }
+  .boot-screen::backdrop {
+    background: transparent;
+  }
+  .boot-panel {
+    width: min(100%, 400px);
+    padding: clamp(24px, 7vw, 48px) 16px;
+    border: 1px solid var(--border);
+    background: var(--secondary);
+    box-shadow: 5px 5px 0 var(--border);
+    text-align: center;
+  }
+  .boot-panel:focus {
+    outline: none;
+  }
+  h2 {
+    margin-bottom: 28px;
+    font: clamp(19px, 6.5vw, 30px)/1.4 "Press Start 2P", monospace;
+  }
+  h2 span {
+    color: var(--accent);
+  }
+  .boot-pixels {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .boot-pixels span {
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    animation: boot-pixel 1.2s steps(1, end) infinite;
+  }
+  .boot-pixels span:nth-child(2) { animation-delay: 0.2s; }
+  .boot-pixels span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes boot-pixel {
+    0%, 100% { opacity: 0.35; }
+    35% { opacity: 1; }
+  }
+  progress {
+    display: block;
+    appearance: none;
+    width: min(100%, 216px);
+    height: 12px;
+    margin: auto;
+    border: 0;
+    color: var(--accent);
+    background: var(--border);
+    mask-image: repeating-linear-gradient(to right, black 0 calc(100% / 6 - 4px), transparent calc(100% / 6 - 4px) calc(100% / 6));
+  }
+  progress::-webkit-progress-bar { background: var(--border); }
+  progress::-webkit-progress-value { background: var(--accent); }
+  progress::-moz-progress-bar { background: var(--accent); }
+  .boot-status {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font: 13px/1.5 Mono, monospace;
+  }
+  .boot-status:empty {
+    margin: 0;
+  }
+  .boot-start {
+    min-width: 132px;
+    min-height: 48px;
+    margin-top: 20px;
+    padding: 12px 20px;
+    border: 2px solid var(--accent);
+    box-shadow: 3px 3px 0 var(--accent);
+    color: var(--text);
+    background: var(--surface);
+    font: 13px/1.4 "Press Start 2P", monospace;
+  }
+  .boot-status:empty + .boot-start {
+    margin-top: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .boot-pixels span { animation: none; }
+  }
+</style>

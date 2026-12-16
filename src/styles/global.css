@@ -212,8 +212,13 @@ small,
   color: var(--muted);
   margin-left: 28px;
 }
-.theme-toggle {
+.system-controls {
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 20px);
+}
+.system-toggle {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -957,7 +962,8 @@ figure {
   .brand {
     font-size: 19px;
   }
-  .theme-toggle {
+  .system-toggle {
+    gap: 5px;
     font-size: 12px;
   }
   .navigation {

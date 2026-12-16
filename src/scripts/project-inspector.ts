@@ -1,3 +1,5 @@
+import { playEffect } from "./audio";
+
 export function initProjectInspectors(): void {
   document
     .querySelectorAll<HTMLButtonElement>("[data-project-open]")
@@ -8,9 +10,11 @@ export function initProjectInspectors(): void {
       let previousOverflow = "";
       let actualTrigger: HTMLElement | null = null;
       trigger.addEventListener("click", () => {
+        if (dialog.open || actualTrigger || trigger.matches(":disabled, [aria-disabled='true']")) return;
+        dialog.showModal();
         actualTrigger = trigger;
         previousOverflow = document.documentElement.style.overflow;
-        dialog.showModal();
+        playEffect("click");
         document.documentElement.style.overflow = "hidden";
         dialog
           .querySelector<HTMLButtonElement>("[data-project-close]")
@@ -32,7 +36,10 @@ export function initProjectInspectors(): void {
       });
       dialog.addEventListener("close", () => {
         document.documentElement.style.overflow = previousOverflow;
-        actualTrigger?.focus({ preventScroll: true });
+        if (!actualTrigger) return;
+        actualTrigger.focus({ preventScroll: true });
+        actualTrigger = null;
+        playEffect("dismiss");
       });
     });
 }
