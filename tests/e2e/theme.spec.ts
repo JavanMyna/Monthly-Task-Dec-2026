@@ -1,3 +1,4 @@
+import { openWorkspace, reloadWorkspace } from './workspace';
 import { expect, test, type Page } from '@playwright/test';
 
 declare global {
@@ -60,7 +61,7 @@ test.describe('first paint system default', () => {
 
     test('resolves light before first paint', async ({ page }) => {
       await logFirstPaintTheme(page);
-      await page.goto('/');
+      await openWorkspace(page);
       const state = await themeState(page);
       await expect.poll(() => page.evaluate(() => window.__themeLog?.[0])).toBe('light');
       expect(state.theme).toBe('light');
@@ -70,7 +71,7 @@ test.describe('first paint system default', () => {
     });
 
     test('both controls toggle in sync, change scene lighting, and persist', async ({ page }) => {
-      await page.goto('/');
+      await openWorkspace(page);
       const conventional = conventionalToggle(page);
       const lamp = lampToggle(page);
       await expect(conventional).toBeVisible();
@@ -90,7 +91,7 @@ test.describe('first paint system default', () => {
 
       await lamp.click();
       expect((await themeState(page)).theme).toBe('dark');
-      await page.reload();
+      await reloadWorkspace(page);
       expect((await themeState(page)).theme).toBe('dark');
       await expectPressed(page, true);
       expect(await sceneLighting(page)).toEqual(darkScene);
@@ -102,7 +103,7 @@ test.describe('first paint system default', () => {
 
     test('resolves dark before first paint', async ({ page }) => {
       await logFirstPaintTheme(page);
-      await page.goto('/');
+      await openWorkspace(page);
       const state = await themeState(page);
       await expect.poll(() => page.evaluate(() => window.__themeLog?.[0])).toBe('dark');
       expect(state.theme).toBe('dark');
@@ -112,11 +113,11 @@ test.describe('first paint system default', () => {
     });
 
     test('a manual light choice overrides the dark OS and survives reload', async ({ page }) => {
-      await page.goto('/');
+      await openWorkspace(page);
       await conventionalToggle(page).click();
       expect(await themeState(page)).toMatchObject({ theme: 'light', source: 'manual' });
       await expectPressed(page, false);
-      await page.reload();
+      await reloadWorkspace(page);
       expect(await themeState(page)).toMatchObject({ theme: 'light', source: 'manual' });
       await expectPressed(page, false);
     });
@@ -128,7 +129,7 @@ for (const os of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: os });
     const stored = os === 'light' ? 'dark' : 'light';
     await logFirstPaintTheme(page, stored);
-    await page.goto('/');
+    await openWorkspace(page);
     await expect.poll(() => page.evaluate(() => window.__themeLog?.[0])).toBe(stored);
     expect(await themeState(page)).toMatchObject({ theme: stored, source: 'manual' });
   });
@@ -139,7 +140,7 @@ test.describe('stored preferences', () => {
 
   test('invalid stored value behaves as no preference and uses the OS', async ({ page }) => {
     await page.addInitScript((key) => localStorage.setItem(key, 'sepia'), STORAGE_KEY);
-    await page.goto('/');
+    await openWorkspace(page);
     expect(await themeState(page)).toMatchObject({ theme: 'dark', source: 'system' });
     await expectPressed(page, true);
   });
@@ -157,7 +158,7 @@ test.describe('stored preferences', () => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
 
-    await page.goto('/');
+    await openWorkspace(page);
     expect((await themeState(page)).theme).toBe('dark');
     await conventionalToggle(page).click();
     expect(await themeState(page)).toMatchObject({ theme: 'light', source: 'manual' });
@@ -174,7 +175,7 @@ test.describe('operating system changes', () => {
 
   test('follows the OS until a manual choice, then stops', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' });
-    await page.goto('/');
+    await openWorkspace(page);
     expect(await themeState(page)).toMatchObject({ theme: 'light', source: 'system' });
 
     await page.emulateMedia({ colorScheme: 'dark' });
@@ -202,8 +203,8 @@ test.describe('cross-tab synchronization', () => {
 
   test('observes stored changes and returns to the OS on removal and clear', async ({ page }) => {
     const secondPage = await page.context().newPage();
-    await page.goto('/');
-    await secondPage.goto('/');
+    await openWorkspace(page);
+    await openWorkspace(secondPage);
     expect((await themeState(secondPage)).theme).toBe('light');
 
     await conventionalToggle(page).click();
@@ -234,7 +235,7 @@ test.describe('reduced motion', () => {
   test.use({ colorScheme: 'light', reducedMotion: 'reduce' });
 
   test('removes smooth scrolling, transitions, and hover transforms', async ({ page }) => {
-    await page.goto('/');
+    await openWorkspace(page);
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe('auto');
 
     const tagDurations = await page.locator('.wb-tag').evaluateAll((elements) =>
@@ -259,7 +260,7 @@ test.describe('reduced motion', () => {
 
 test('reduced motion keeps permanent workbench translations', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
+  await openWorkspace(page);
   const scene = page.locator('.workbench');
   await scene.scrollIntoViewIfNeeded();
   await page.mouse.move(0, 0);
@@ -292,7 +293,7 @@ test('reduced motion keeps permanent workbench translations', async ({ page }) =
 
 test('reduced motion preserves static lamp perspective', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
+  await openWorkspace(page);
   const lampOpening = page.locator('#scene-lamp ellipse[transform]').first();
   const original = await lampOpening.evaluate(el => getComputedStyle(el).transform);
   expect(original).not.toBe('none');

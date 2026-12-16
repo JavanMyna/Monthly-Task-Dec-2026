@@ -1,3 +1,4 @@
+import { openWorkspace } from './workspace';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
@@ -30,7 +31,7 @@ test.describe('workspace navigation', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
   test('six native links and hero CTAs reach their sections', async ({ page }) => {
-    await page.goto('/');
+    await openWorkspace(page);
     const nav = page.locator('aside.navigation [data-nav-link]');
     await expect(nav).toHaveCount(NAV_ITEMS.length);
 
@@ -43,19 +44,19 @@ test.describe('workspace navigation', () => {
       await expect(page.locator(item.href)).toBeVisible();
     }
 
-    await page.goto('/');
+    await openWorkspace(page);
     await page.locator('.hero-actions').getByRole('link', { name: 'View Projects' }).click();
     await expect(page).toHaveURL(/#projects$/);
     await expect(page.locator('#projects')).toBeVisible();
 
-    await page.goto('/');
+    await openWorkspace(page);
     await page.getByRole('link', { name: 'Contact Me' }).click();
     await expect(page).toHaveURL(/#connect$/);
     await expect(page.locator('#connect')).toBeVisible();
   });
 
   test('direct #projects link clears the sticky bar', async ({ page }) => {
-    await page.goto('/#projects');
+    await openWorkspace(page, '/#projects');
     const heading = page.locator('#projects .section-heading');
     await expect(heading).toBeVisible();
     await expect
@@ -65,7 +66,7 @@ test.describe('workspace navigation', () => {
   });
 
   test('Back returns to the previous hash', async ({ page }) => {
-    await page.goto('/');
+    await openWorkspace(page);
     await page.locator('aside.navigation [data-nav-link][href="#profile"]').click();
     await expect(page).toHaveURL(/#profile$/);
     await page.locator('aside.navigation [data-nav-link][href="#projects"]').click();
@@ -76,7 +77,7 @@ test.describe('workspace navigation', () => {
   });
 
   test('scrolling exposes exactly one current link without pushing history', async ({ page }) => {
-    await page.goto('/');
+    await openWorkspace(page);
     const historyLength = await page.evaluate(() => history.length);
     await page.locator('#profile').evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'auto' }));
 
@@ -88,7 +89,7 @@ test.describe('workspace navigation', () => {
   });
 
   test('scrolling to another section moves the current marker', async ({ page }) => {
-    await page.goto('/');
+    await openWorkspace(page);
     for (const id of ['projects', 'toolbox'] as const) {
       await page.locator(`#${id}`).evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'auto' }));
       await expect(page.locator('[data-nav-link][aria-current="location"]')).toHaveCount(1);
@@ -98,9 +99,12 @@ test.describe('workspace navigation', () => {
   });
 
   test('skip link moves focus to main content', async ({ page }) => {
-    await page.goto('/');
-    await page.keyboard.press('Tab');
+    await openWorkspace(page);
     const skip = page.locator('.skip-link');
+    // Entry leaves focus on main. Traverse backwards to the first page control.
+    for (let step = 0; step < 15 && !await skip.evaluate((link) => link === document.activeElement); step++) {
+      await page.keyboard.press('Shift+Tab');
+    }
     await expect(skip).toBeFocused();
     await expect(skip).toBeVisible();
     await page.keyboard.press('Enter');
@@ -111,7 +115,7 @@ test.describe('workspace navigation', () => {
     await page.emulateMedia({ colorScheme: 'light' });
     const scene = page.locator('.workbench');
     for (const action of WORKBENCH_ACTIONS) {
-      await page.goto('/');
+      await openWorkspace(page);
       await scene.scrollIntoViewIfNeeded();
       const control = scene.locator(`[data-workbench-object="${action.object}"]`);
       await expect(control).toBeVisible();
@@ -122,7 +126,7 @@ test.describe('workspace navigation', () => {
   });
 
   test('workbench controls meet 44px targets without overlapping', async ({ page }) => {
-    await page.goto('/');
+    await openWorkspace(page);
     const scene = page.locator('.workbench');
     await scene.scrollIntoViewIfNeeded();
     const sceneBox = await scene.boundingBox();
@@ -173,7 +177,7 @@ test.describe('workspace navigation', () => {
 
   test('workbench hover and keyboard focus reveal the matching label and highlight', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
-    await page.goto('/');
+    await openWorkspace(page);
     const scene = page.locator('.workbench');
     await scene.scrollIntoViewIfNeeded();
     const sceneBox = await scene.boundingBox();
@@ -256,7 +260,7 @@ test.describe('contact brand links', () => {
       test(`${width}px ${theme}: brand icons keep names, hrefs and sizing`, async ({ page }) => {
         await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
         await page.emulateMedia({ colorScheme: theme });
-        await page.goto('/');
+        await openWorkspace(page);
         const links = page.locator('.connect-links');
         await links.scrollIntoViewIfNeeded();
 
@@ -303,7 +307,7 @@ test.describe('mobile navigation', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test('keyboard opens and closes the native details menu', async ({ page }) => {
-    await page.goto('/');
+    await openWorkspace(page);
     const details = page.locator('aside.navigation details[data-mobile-menu]');
     const summary = details.locator('summary');
     await expect(details).not.toHaveAttribute('open', '');
@@ -318,7 +322,7 @@ test.describe('mobile navigation', () => {
   });
 
   test('selecting a menu link closes the menu and reveals the section', async ({ page }) => {
-    await page.goto('/');
+    await openWorkspace(page);
     const details = page.locator('aside.navigation details[data-mobile-menu]');
     await details.locator('summary').focus();
     await page.keyboard.press('Enter');
@@ -337,7 +341,7 @@ test.describe('fixed test clock', () => {
 
   test('displays 12:34 Malaysian time for 2026-12-05T04:34:00Z', async ({ page }) => {
     await page.clock.setFixedTime(new Date('2026-12-05T04:34:00Z'));
-    await page.goto('/');
+    await openWorkspace(page);
     const clock = page.locator('[data-clock]');
     await expect(clock).toHaveText('12:34');
     await expect(clock).toHaveAttribute('datetime', /^2026-12-05T04:34:00/);
@@ -409,13 +413,13 @@ test.describe('without JavaScript', () => {
 test('every workbench destination supports keyboard activation', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   for (const action of WORKBENCH_ACTIONS) {
-    await page.goto('/');
+    await openWorkspace(page);
     const control = page.locator(`[data-workbench-object="${action.object}"]`);
     await control.focus();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(new RegExp(`${action.href}$`));
   }
-  await page.goto('/');
+  await openWorkspace(page);
   const lamp = page.locator('.workbench [data-theme-toggle]');
   const before = await page.locator('html').getAttribute('data-theme');
   await lamp.focus();
@@ -429,14 +433,14 @@ test('coarse-pointer workbench labels and all five one-tap actions work', async 
   try {
     const page = await context.newPage();
     for (const action of WORKBENCH_ACTIONS) {
-      await page.goto('/');
+      await openWorkspace(page);
       const control = page.locator(`[data-workbench-object="${action.object}"]`);
       await control.scrollIntoViewIfNeeded();
       await expect(control.locator('.wb-tag')).toHaveCSS('opacity', '1');
       await control.tap();
       await expect(page).toHaveURL(new RegExp(`${action.href}$`));
     }
-    await page.goto('/');
+    await openWorkspace(page);
     const lamp = page.locator('.workbench [data-theme-toggle]');
     await expect(lamp.locator('.wb-tag')).toHaveCSS('opacity', '1');
     const before = await page.locator('html').getAttribute('data-theme');

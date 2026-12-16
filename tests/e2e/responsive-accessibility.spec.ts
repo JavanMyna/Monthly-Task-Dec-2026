@@ -1,3 +1,4 @@
+import { openWorkspace } from './workspace';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
@@ -135,7 +136,7 @@ for (const theme of THEMES) {
     test(`${theme} at ${viewport.width}px: layout, workbench, and inspector fit`, async ({ page }) => {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
       await page.emulateMedia({ colorScheme: theme });
-      await page.goto('/');
+      await openWorkspace(page);
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1),
@@ -278,14 +279,14 @@ test.describe('axe WCAG 2 A/AA, 2.1 AA, 2.2 AA', () => {
   test('desktop light theme', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.emulateMedia({ colorScheme: 'light' });
-    await page.goto('/');
+    await openWorkspace(page);
     await expectNoAxeViolations(page, 'desktop light');
   });
 
   test('desktop dark theme', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.emulateMedia({ colorScheme: 'dark' });
-    await page.goto('/');
+    await openWorkspace(page);
     await expectNoAxeViolations(page, 'desktop dark');
   });
 
@@ -293,7 +294,7 @@ test.describe('axe WCAG 2 A/AA, 2.1 AA, 2.2 AA', () => {
     test(`mobile navigation open, ${theme} theme`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.emulateMedia({ colorScheme: theme });
-      await page.goto('/');
+      await openWorkspace(page);
       const details = page.locator('aside.navigation details[data-mobile-menu]');
       await details.locator('summary').click();
       await expect(details).toHaveAttribute('open', '');
@@ -304,7 +305,7 @@ test.describe('axe WCAG 2 A/AA, 2.1 AA, 2.2 AA', () => {
     test(`project inspector open, ${theme} theme`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.emulateMedia({ colorScheme: theme });
-      await page.goto('/');
+      await openWorkspace(page);
       await page.locator('[data-project-open="project-gamefest-tetrio"]').click();
       await expect(page.locator('#project-gamefest-tetrio')).toBeVisible();
       await expectNoAxeViolations(page, `project inspector open ${theme}`);
@@ -319,7 +320,7 @@ test.describe('workspace LED', () => {
         test(`${theme} ${viewportWidth}px ${reducedMotion}: one static illuminated LED`, async ({ page }) => {
           await page.setViewportSize({ width: viewportWidth, height: viewportWidth === 390 ? 844 : 900 });
           await page.emulateMedia({ colorScheme: theme, reducedMotion });
-          await page.goto('/');
+          await openWorkspace(page);
 
           const led = page.locator('footer.status-bar .workspace-led');
           await expect(led).toHaveCount(1);
@@ -390,7 +391,7 @@ test.describe('public surface regression', () => {
 
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.emulateMedia({ colorScheme: theme });
-      await page.goto('/');
+      await openWorkspace(page);
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
 
       const toggle = page.locator('header [data-theme-toggle]');

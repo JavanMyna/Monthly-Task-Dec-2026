@@ -1,3 +1,4 @@
+import { openWorkspace } from './workspace';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
@@ -62,7 +63,7 @@ test.describe('project cards', () => {
     test(`${project.id}: card shows description, stack, role, status, and direct links`, async ({
       page,
     }) => {
-      await page.goto('/');
+      await openWorkspace(page);
       const projectCard = card(page, project.id);
       await expect(projectCard).toBeVisible();
       await expect(projectCard.locator('h3')).toHaveText(project.name);
@@ -100,7 +101,7 @@ test.describe('project inspectors', () => {
       page,
     }) => {
       await page.emulateMedia({ colorScheme: 'dark' });
-      await page.goto('/');
+      await openWorkspace(page);
       const projectCard = card(page, project.id);
       const inspect = trigger(page, project.id);
       const inspector = dialog(page, project.id);
@@ -176,7 +177,7 @@ test.describe('project inspectors on mobile', () => {
   for (const project of PROJECTS) {
     test(`${project.id}: fits the 360px viewport and scrolls to links`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: 'light' });
-      await page.goto('/');
+      await openWorkspace(page);
       const inspect = trigger(page, project.id);
       const inspector = dialog(page, project.id);
       const close = inspector.getByRole('button', { name: 'Close project inspector' });
