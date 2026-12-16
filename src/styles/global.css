@@ -205,13 +205,6 @@ small,
   text-align: center;
   margin-right: 3px;
 }
-.system-caption {
-  font-family: Mono, monospace;
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  color: var(--muted);
-  margin-left: 28px;
-}
 .system-controls {
   margin-left: auto;
   display: flex;
@@ -350,10 +343,7 @@ small,
   display: inline-flex;
   align-items: center;
   gap: 8px;
-}
-.signature-mark {
-  display: block;
-  flex: none;
+  font: 12px "Press Start 2P", monospace;
 }
 .status-right time {
   color: var(--text);
@@ -891,9 +881,6 @@ figure {
   body {
     padding-bottom: 28px;
   }
-  .system-caption {
-    margin-left: 0;
-  }
   .navigation {
     position: sticky;
     top: 48px;
@@ -969,9 +956,6 @@ figure {
     padding: 0 16px;
     height: 56px;
     gap: 8px;
-  }
-  .system-caption {
-    display: none;
   }
   .brand {
     font-size: 19px;

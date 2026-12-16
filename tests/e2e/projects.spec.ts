@@ -67,6 +67,9 @@ test.describe('project cards', () => {
       const projectCard = card(page, project.id);
       await expect(projectCard).toBeVisible();
       await expect(projectCard.locator('h3')).toHaveText(project.name);
+      if (project.id === 'myta-catalogue') {
+        await expect(projectCard.locator('figcaption')).toHaveText('Inside MytaCatalogue');
+      }
       await expect(projectCard).toContainText(project.period);
       await expect(projectCard).toContainText(project.status);
       await expect(projectCard.locator('.project-role')).toHaveText(project.role);
@@ -117,6 +120,22 @@ test.describe('project inspectors', () => {
       await expect(inspector).toHaveAttribute('aria-describedby', `project-${project.id}-summary`);
       await expect(inspector.locator('h2')).toHaveText(project.name);
       await expect(close).toBeFocused();
+
+      if (project.id === 'myta-catalogue') {
+        await expect(inspector.locator('figcaption')).toHaveText([
+          'MytaCatalogue start screen',
+          'Inside MytaCatalogue',
+        ]);
+        for (const preview of await inspector.locator('.project-preview img').all()) {
+          await preview.scrollIntoViewIfNeeded();
+          await expect.poll(() =>
+            preview.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0),
+          ).toBe(true);
+        }
+        await close.focus();
+      } else {
+        await expect(inspector.locator('figcaption')).toHaveCount(1);
+      }
 
       for (let step = 0; step < 10; step += 1) {
         await page.keyboard.press('Tab');

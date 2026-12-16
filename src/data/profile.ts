@@ -31,7 +31,8 @@ export const profile = {
     "SproutCube · Bio-Inovasi 2026, KML: Platinum Award, Best Booth, and Judges’ Choice Award.",
   involvement: [
     {
-      detail: "Coordinator of Technical · CS Society USM · 2026/2027",
+      organisation: "CS Society USM",
+      detail: "Coordinator of Technical Department · 2026/2027",
       link: {
         label: "Meet the society ↗",
         href: "https://cssocietyusm.com/about/fredricko-emmory-pinso/",
