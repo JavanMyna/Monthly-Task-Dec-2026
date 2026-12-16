@@ -1,3 +1,5 @@
+import { playEffect } from "./audio";
+
 export type Theme = "light" | "dark";
 let initialized = false;
 const key = "mynarcos-theme";
@@ -32,8 +34,12 @@ export function initThemeControls(): void {
       button.setAttribute("aria-pressed", String(theme === "dark"));
     });
   document.addEventListener("click", (event) => {
-    if ((event.target as Element).closest("[data-theme-toggle]"))
-      setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+    if (!(event.target instanceof Element)) return;
+    const toggle = event.target.closest("[data-theme-toggle]");
+    if (!toggle || toggle.matches(":disabled, [aria-disabled='true']")) return;
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    playEffect(next === "light" ? "lightsOn" : "lightsOff");
   });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
     if (root.dataset.themeSource === "system") setTheme(systemTheme(), false);

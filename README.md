@@ -14,12 +14,13 @@ The workspace is an ordinary desk you can explore: laptop for projects, notebook
 
 ![Mobile light workspace](docs/screenshots/v1.1/after/mobile-light-hero.png)
 
-The visual language borrows from a builder’s desk, not a simulated operating system. Warm wood, paper, restrained red, technical rules, and readable typography connect the original isometric illustration to the rest of the page. No boot sequence, fake terminal output, or essential content hidden behind objects.
+The visual language borrows from a builder’s desk, not a simulated operating system. Warm wood, paper, restrained red, technical rules, and readable typography connect the original isometric illustration to the rest of the page. All portfolio content remains available from the main workspace.
 
 ### Features
 
 - Six sections: Home, About, Projects, Toolbox, Timeline, Contact.
 - Original inline SVG workbench with native, keyboard-accessible object controls.
+- Pixel boot screen with automatic audio preparation, one-time intro music and a persistent Sound toggle that pauses and resumes the intro in place.
 - Light and dark themes shared by the lamp and header control; OS defaults, persistence, and cross-tab synchronization.
 - Two documented projects: **MytaCatalogue** and the team-built **GameFest TETR.IO Showdown**.
 - Native project dialogs with direct repository/demo links, focus restoration, and mobile scrolling.
@@ -61,11 +62,11 @@ src/
   data/            Typed profile, navigation, projects, skills, timeline
   layouts/         Static document and metadata
   pages/           Single entry page
-  scripts/         Theme, navigation, clock, native dialog enhancement
+  scripts/         Boot, audio, theme, navigation, clock, native dialogs
   styles/          Responsive tokens and visual system
-public/            Favicon and generated social image
+public/            Favicon, social image, and existing audio assets
 scripts/           Link and Lighthouse audits
-tests/e2e/         Four focused browser specs
+tests/e2e/         Portfolio and audio browser regression specs
 docs/              Requirements, architecture, evidence, scope register
 ```
 
@@ -89,6 +90,8 @@ Without `PUBLIC_SITE_URL`, no canonical or invented absolute social URL is emitt
 - **MytaCatalogue** concept sketch: JavanMyna, [source repository](https://github.com/JavanMyna/myta-catalogue), [preserved MIT notice](docs/asset-licenses/myta-catalogue.txt). Its AI-assisted development process is acknowledged.
 - **GameFest** preview: fresh unauthenticated crop of the public event hero, credited to the GameFest team. Editorial preview only; no software/asset licence grant is implied. No participant records or standalone team assets were imported. Personal contributions are separated from team work.
 - Workbench, favicon, and social illustration are original for mynarcOS. Font notices are preserved in [asset licences](docs/asset-licenses/).
+- Gmail mark adapted from [gilbarbara’s logo via SVG Repo](https://www.svgrepo.com/svg/353812/google-gmail/).
+- Redistribution rights for the intro soundtrack and effects are pending verification, especially `zeldaOST.mp3`.
 - The owner-supplied LinkedIn URL is included. Its sign-in wall prevents independent public verification; email is a sourced `mailto`, not a delivery test.
 
 See [findings and source ledger](findings.md). The [original assignment](docs/official-task.md) is preserved verbatim.

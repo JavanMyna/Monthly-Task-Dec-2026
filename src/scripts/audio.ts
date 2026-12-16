@@ -1,0 +1,235 @@
+// Keep this allowlist in request priority order. Every asset is fetched and decoded once.
+const files = {
+  vcr: "insertVCR.mp3",
+  click: "clickMouse3.mp3",
+  lightsOn: "clickSwitchOpen.mp3",
+  lightsOff: "clickSwitchClose.mp3",
+  dismiss: "bookClose.mp3",
+  closeMenu: "clickMouse.wav",
+  ost: "zeldaOST.mp3",
+} as const;
+
+type Sound = keyof typeof files;
+type Effect = Exclude<Sound, "vcr" | "ost">;
+type SoundState = "off" | "loading" | "ready" | "error";
+type Playback = { source: AudioBufferSourceNode; gain: GainNode; ended: () => void };
+
+const assets = Object.keys(files) as Sound[];
+export const audioAssetCount = assets.length;
+const startupTimeoutMs = 15_000;
+const preferenceKey = "mynarcos-sound";
+const buffers = new Map<Sound, AudioBuffer>();
+const active = new Map<Sound, Playback>();
+let context: AudioContext | undefined;
+let preparation: AbortController | undefined;
+let state: SoundState = "off";
+let playbackVersion = 0;
+let entered = false;
+let pendingIntro: "vcr" | "ost" | undefined;
+
+function getContext(): AudioContext {
+  return (context ??= new AudioContext());
+}
+
+function hasSoundPreference(): boolean {
+  try {
+    return localStorage.getItem(preferenceKey) !== "off";
+  } catch {
+    return true;
+  }
+}
+
+function savePreference(enabled: boolean): void {
+  try {
+    localStorage.setItem(preferenceKey, enabled ? "on" : "off");
+  } catch {
+    // The controls still work when storage is blocked.
+  }
+}
+
+async function prepare(onProgress?: (ready: number) => void): Promise<boolean> {
+  if (buffers.size === audioAssetCount) return true;
+
+  const attempt = new AbortController();
+  const { signal } = attempt;
+  preparation = attempt;
+  const timeout = window.setTimeout(() => attempt.abort(), startupTimeoutMs);
+  const cancelled = new Promise<false>((resolve) => {
+    signal.addEventListener("abort", () => resolve(false), { once: true });
+  });
+
+  try {
+    const audio = getContext();
+    const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+    const downloads = assets.filter((sound) => !buffers.has(sound)).map(async (sound) => {
+      const response = await fetch(base + "sfx/" + files[sound], { signal });
+      if (!response.ok) throw new Error("Audio request failed");
+      const bytes = await response.arrayBuffer();
+      signal.throwIfAborted();
+      const buffer = await audio.decodeAudioData(bytes);
+      // Decode itself cannot be aborted. A cancelled attempt must never publish a buffer.
+      signal.throwIfAborted();
+      buffers.set(sound, buffer);
+      onProgress?.(buffers.size);
+    });
+    return await Promise.race([Promise.all(downloads).then(() => true), cancelled]);
+  } catch {
+    return false;
+  } finally {
+    attempt.abort();
+    clearTimeout(timeout);
+    if (preparation === attempt) preparation = undefined;
+  }
+}
+
+export async function prepareStartupAudio(onProgress: (ready: number) => void): Promise<boolean> {
+  const ready = await prepare(onProgress);
+  state = ready ? (hasSoundPreference() ? "ready" : "off") : "error";
+  return ready;
+}
+
+function release(sound: Sound, playback: Playback, stop: boolean): void {
+  active.delete(sound);
+  playback.source.removeEventListener("ended", playback.ended);
+  if (stop) {
+    try {
+      playback.source.stop();
+    } catch {
+      // The source may already have finished.
+    }
+  }
+  playback.source.disconnect();
+  playback.gain.disconnect();
+}
+
+function play(sound: Sound, onEnd?: () => void): boolean {
+  const buffer = buffers.get(sound);
+  if (state !== "ready" || !buffer || context?.state !== "running") return false;
+
+  const previous = active.get(sound);
+  if (previous) release(sound, previous, true);
+  const source = context.createBufferSource();
+  const gain = context.createGain();
+  const ended = () => {
+    release(sound, playback, false);
+    onEnd?.();
+  };
+  const playback = { source, gain, ended };
+  try {
+    source.buffer = buffer;
+    source.loop = false;
+    gain.gain.value = sound === "ost" ? 0.25 : sound === "vcr" ? 0.55 : 0.35;
+    source.connect(gain).connect(context.destination);
+    source.addEventListener("ended", ended, { once: true });
+    active.set(sound, playback);
+    source.start(0);
+    return true;
+  } catch {
+    release(sound, playback, true);
+    return false;
+  }
+}
+
+async function unlock(): Promise<void> {
+  try {
+    const audio = getContext();
+    await audio.resume();
+  } catch {
+    // A denied or unavailable audio output must never block the workspace.
+  }
+}
+
+function playPendingIntro(): void {
+  if (state !== "ready" || context?.state !== "running") return;
+  const track = pendingIntro;
+  pendingIntro = undefined;
+  if (track === "vcr") {
+    const continueIntro = () => {
+      pendingIntro = "ost";
+      playPendingIntro();
+    };
+    if (!play("vcr", continueIntro)) continueIntro();
+  } else if (track === "ost") {
+    play("ost");
+  }
+}
+
+export function startAudioSession(): void {
+  if (entered) return;
+  entered = true;
+  if (state !== "ready") return;
+
+  pendingIntro = "vcr";
+  void unlock().then(playPendingIntro);
+}
+
+export function playEffect(sound: Effect): void {
+  if (!entered || state !== "ready") return;
+  if (context?.state !== "running") {
+    // Recover from browser/device audio suspension on a new gesture without queuing clicks.
+    void unlock().then(playPendingIntro);
+    return;
+  }
+  play(sound);
+}
+
+export function initSoundControls(): void {
+  const toggle = document.querySelector<HTMLButtonElement>("[data-sound-toggle]");
+  const label = toggle?.querySelector("[data-sound-label]");
+  const status = document.querySelector("[data-sound-status]");
+  if (!toggle || !label || !status) return;
+
+  const render = () => {
+    toggle.dataset.soundState = state;
+    toggle.setAttribute("aria-pressed", String(state === "ready"));
+    label.textContent = state === "ready" ? "Sound On" : state === "loading" ? "Loading…" : "Sound Off";
+    status.textContent = state === "error" ? "Audio unavailable. Turn on sound to retry." : state === "loading" ? "Preparing audio. Activate sound again to cancel." : "";
+  };
+
+  render();
+  toggle.hidden = false;
+  toggle.addEventListener("click", async () => {
+    if (state === "ready" || state === "loading") {
+      state = "off";
+      playbackVersion++;
+      preparation?.abort();
+      for (const [sound, playback] of active) {
+        if (sound !== "vcr" && sound !== "ost") release(sound, playback, true);
+      }
+      // Suspend the audio clock to preserve the intro's exact playback position.
+      if (context) void context.suspend().catch(() => {});
+      savePreference(false);
+      render();
+      return;
+    }
+
+    savePreference(true);
+    const version = playbackVersion;
+    void unlock().then(playPendingIntro);
+    if (buffers.size === audioAssetCount) {
+      state = "ready";
+      render();
+      return;
+    }
+
+    state = "loading";
+    render();
+    const ready = await prepare();
+    if (version !== playbackVersion) return;
+    state = ready ? "ready" : "error";
+    playPendingIntro();
+    render();
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const control = event.target.closest("button, a[href], summary");
+    if (!control || control.matches(
+      "[data-intro-start], [data-sound-toggle], [data-theme-toggle], [data-project-open], [data-project-close], :disabled, [aria-disabled='true']",
+    )) return;
+    // A summary's default action changes the open state after this click.
+    const closesMobileMenu = control.matches("[data-mobile-menu][open] > summary")
+      && !matchMedia("(min-width: 768px)").matches;
+    playEffect(closesMobileMenu ? "closeMenu" : "click");
+  });
+}
