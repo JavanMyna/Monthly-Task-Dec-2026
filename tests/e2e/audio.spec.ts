@@ -3,7 +3,7 @@ import { createServer, get } from 'node:http';
 import { expect, test, type Page, type Route } from '@playwright/test';
 
 const assets = [
-  'insertVCR.mp3', 'zeldaOST.mp3', 'clickMouse3.mp3',
+  'insertVCR.mp3', 'anhedonia.mp3', 'clickMouse3.mp3',
   'clickSwitchOpen.mp3', 'clickSwitchClose.mp3', 'bookClose.mp3', 'clickMouse.wav', 'clickMouse2.wav', 'coffeeSip.mp3',
 ];
 const [vcr, ost, click, lightsOn, lightsOff, dismiss, closeMenu, toggleCue] = assets;

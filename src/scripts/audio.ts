@@ -7,11 +7,14 @@ const files = {
   dismiss: "bookClose.mp3",
   closeMenu: "clickMouse.wav",
   toggle: "clickMouse2.wav",
-  ost: "zeldaOST.mp3",
+  ost: "anhedonia.mp3",
   coffee: "coffeeSip.mp3",
 } as const;
 
 type Sound = keyof typeof files;
+
+// Keep the music under the VCR cue's peaks and make the quiet sip audible over it.
+const soundGains: Partial<Record<Sound, number>> = { ost: 0.27, vcr: 0.45, coffee: 2.5 };
 type Effect = Exclude<Sound, "vcr" | "ost" | "toggle">;
 type SoundState = "off" | "loading" | "ready" | "error";
 type Playback = { source: AudioBufferSourceNode; gain: GainNode; ended: () => void };
@@ -167,8 +170,7 @@ function play(sound: Sound, onEnd?: () => void, output = context): boolean {
   try {
     source.buffer = buffer;
     source.loop = false;
-    // The music opens quietly and needs more gain than the sharp VCR cue.
-    gain.gain.value = sound === "ost" ? 0.80 : sound === "vcr" ? 0.45 : 0.35;
+    gain.gain.value = soundGains[sound] ?? 0.35;
     source.connect(gain).connect(output.destination);
     source.addEventListener("ended", ended, { once: true });
     active.set(sound, playback);
