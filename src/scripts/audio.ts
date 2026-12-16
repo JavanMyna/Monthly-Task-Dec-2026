@@ -150,7 +150,8 @@ function play(sound: Sound, onEnd?: () => void): boolean {
   try {
     source.buffer = buffer;
     source.loop = false;
-    gain.gain.value = sound === "ost" ? 0.25 : sound === "vcr" ? 0.55 : 0.35;
+    // The music opens quietly and needs more gain than the sharp VCR cue.
+    gain.gain.value = sound === "ost" ? 0.60 : sound === "vcr" ? 0.45 : 0.35;
     source.connect(gain).connect(context.destination);
     source.addEventListener("ended", ended, { once: true });
     active.set(sound, playback);
