@@ -308,6 +308,13 @@ import workbenchSvg from '../../assets/workbench.svg?raw';
     pointer-events: none;
   }
 
+  .wb-hit--toolbox .wb-tag {
+    top: auto;
+    right: 0;
+    bottom: 100%;
+    left: auto;
+  }
+
   .wb-hit:hover .wb-tag,
   .wb-hit:focus-visible .wb-tag {
     opacity: 1;
@@ -332,6 +339,11 @@ import workbenchSvg from '../../assets/workbench.svg?raw';
     .wb-tag {
       opacity: 1;
       transform: none;
+    }
+
+    .wb-hit--toolbox .wb-tag {
+      right: -32px;
+      pointer-events: auto;
     }
   }
 

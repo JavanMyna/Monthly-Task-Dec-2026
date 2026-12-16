@@ -100,8 +100,9 @@ Single document scroll; no nested viewport scroll panes.
 
 - `src/components/workbench/Workbench.astro` + editable `src/assets/workbench.svg`.
 - `viewBox='0 0 960 700'`, reserved `aspect-ratio: 960 / 700` to prevent layout shift; inline SVG (no hero image/base64).
-- One desk plane with corners approximately (80,360) → (500,150) → (920,360) → (500,570), visible thickness/legs.
+- One desk plane with corners approximately (80,360) → (500,150) → (920,360) → (500,570), visible thickness and four inset posts. The tabletop hides the rear post in this projection. The other three posts share the tabletop axes and connect with recessed rails.
 - Consistently projected laptop, notebook, toolbox, jointed lamp and envelope; single upper-left light; warm wood, quiet paper/metal faces; ~2px strokes.
+- The red toolbox uses a rectangular footprint on the desk axes, with a lid seam, two front latches, and a raised carry handle. Its artwork fits inside the existing Toolbox control.
 - Laptop screen shows a tiny readable code motif, not a fake animated terminal.
 - Dark/light material fills via CSS variables shared with the theme contract.
 - Named SVG groups per object; five native HTML anchor/button overlays positioned by percentage from viewBox geometry.

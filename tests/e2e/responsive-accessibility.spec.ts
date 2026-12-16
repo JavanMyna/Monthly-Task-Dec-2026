@@ -80,7 +80,7 @@ async function expectWorkbenchGeometry(page: Page, width: number, height: number
       const art = root.querySelector(`.wb-obj--${object}`);
       const controlRect = control.getBoundingClientRect();
       if (!art) {
-        return { object, missing: true, centerX: 0, centerY: 0, control: null };
+        return { object, missing: true, centerX: 0, centerY: 0, fits: false, control: null };
       }
       const artRect = art.getBoundingClientRect();
       return {
@@ -88,6 +88,11 @@ async function expectWorkbenchGeometry(page: Page, width: number, height: number
         missing: false,
         centerX: artRect.x + artRect.width / 2,
         centerY: artRect.y + artRect.height / 2,
+        fits:
+          artRect.left >= controlRect.left - 0.5 &&
+          artRect.top >= controlRect.top - 0.5 &&
+          artRect.right <= controlRect.right + 0.5 &&
+          artRect.bottom <= controlRect.bottom + 0.5,
         control: {
           x: controlRect.x,
           y: controlRect.y,
@@ -100,6 +105,9 @@ async function expectWorkbenchGeometry(page: Page, width: number, height: number
   for (const check of artChecks) {
     expect(check.missing, `${width}x${height} ${check.object} art group present`).toBe(false);
     const control = check.control!;
+    if (check.object === 'toolbox') {
+      expect(check.fits, `${width}x${height} Toolbox artwork fits its control`).toBe(true);
+    }
     expect(
       check.centerX,
       `${width}x${height} ${check.object} art center left of control`,
@@ -422,6 +430,24 @@ test.describe('public surface regression', () => {
       const favicon = await page.request.get('/favicon.svg');
       expect(favicon.ok()).toBe(true);
       expect(favicon.headers()['content-type']).toContain('svg');
+
+      const community = page.locator('#profile .profile-block').filter({
+        has: page.getByRole('heading', { name: 'Community', exact: true }),
+      });
+      const entries = community.getByRole('listitem');
+      await expect(entries).toHaveCount(2);
+      await expect(entries.first()).toContainText('Coordinator of Technical · CS Society USM · 2026/2027');
+      await expect(entries.first().getByRole('link')).toHaveAttribute(
+        'href',
+        'https://cssocietyusm.com/about/fredricko-emmory-pinso/',
+      );
+      const gdg = community.getByRole('listitem').filter({ hasText: 'Fullstack Development Department' });
+      await expect(gdg).toHaveCount(1);
+      await expect(gdg).toContainText('Google Developer Groups on Campus (GDGoC USM)');
+      await expect(gdg).toContainText('Fullstack Development Department · Universiti Sains Malaysia');
+      await expect(gdg.getByRole('link')).toHaveCount(0);
+      await expect(page.getByText('Fullstack Development Department', { exact: false })).toHaveCount(1);
+      await expect(page.locator('.footer-brand')).toHaveText('v1.3.0');
 
       const languages = page.locator('#toolbox .skill-group').filter({
         has: page.locator('h3', { hasText: 'Languages' }),

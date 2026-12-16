@@ -525,6 +525,20 @@ main {
 .profile-block strong {
   color: var(--text);
 }
+.community-entries {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.community-entries p {
+  margin-bottom: 0;
+}
+.community-entries a {
+  display: inline-block;
+  margin-top: 6px;
+}
 .project-grid {
   display: grid;
   grid-template-columns: 1.15fr 1fr;

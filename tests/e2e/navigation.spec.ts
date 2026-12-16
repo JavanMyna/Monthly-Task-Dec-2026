@@ -436,8 +436,10 @@ test('coarse-pointer workbench labels and all five one-tap actions work', async 
       await openWorkspace(page);
       const control = page.locator(`[data-workbench-object="${action.object}"]`);
       await control.scrollIntoViewIfNeeded();
-      await expect(control.locator('.wb-tag')).toHaveCSS('opacity', '1');
-      await control.tap();
+      const label = control.locator('.wb-tag');
+      await expect(label).toHaveCSS('opacity', '1');
+      if (action.object === 'toolbox') await label.tap();
+      else await control.tap();
       await expect(page).toHaveURL(new RegExp(`${action.href}$`));
     }
     await openWorkspace(page);
