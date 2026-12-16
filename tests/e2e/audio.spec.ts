@@ -104,17 +104,19 @@ async function probeAudio(page: Page, options: { native?: boolean; blocked?: boo
       }
     }
 
-    class MockContext {
+    class MockContext extends EventTarget {
       state = 'suspended';
       destination = {};
       async resume() {
         probe.resumed++;
         if (blocked) throw new DOMException('Playback blocked', 'NotAllowedError');
         this.state = 'running';
+        this.dispatchEvent(new Event('statechange'));
       }
       async suspend() {
         probe.suspended++;
         this.state = 'suspended';
+        this.dispatchEvent(new Event('statechange'));
       }
       async decodeAudioData(data: ArrayBuffer) {
         const name = names.get(data) ?? 'unknown';
@@ -151,10 +153,10 @@ const shortAudio = (route: Route) => route.fulfill({
 test('automatic load reports prepared assets and awaits one keyboard Start before one intro sequence', async ({ page }) => {
   await probeAudio(page);
   const requests = captureRequests(page);
-  let releaseOst!: () => void;
-  const pendingOst = new Promise<void>((resolve) => { releaseOst = resolve; });
+  let releaseClick!: () => void;
+  const pendingClick = new Promise<void>((resolve) => { releaseClick = resolve; });
   await page.route('**/sfx/*', async (route) => {
-    if (route.request().url().endsWith(ost)) await pendingOst;
+    if (route.request().url().endsWith(click)) await pendingClick;
     await shortAudio(route);
   });
 
@@ -162,19 +164,20 @@ test('automatic load reports prepared assets and awaits one keyboard Start befor
   await expect(boot(page)).toBeVisible();
   await expect(boot(page).getByText('mynarcOS')).toBeVisible();
   await expect.poll(() => [...requests].sort()).toEqual([...assets].sort());
-  await expect(progress(page)).toHaveJSProperty('value', assets.length - 1);
-  await expect(boot(page).getByRole('status')).toHaveText(`Loading audio… ${assets.length - 1}/${assets.length}`);
+  await expect(progress(page)).toHaveJSProperty('value', assets.length - 2);
+  await expect(boot(page).getByRole('status')).toHaveText(`Loading audio… ${assets.length - 2}/${assets.length - 1}`);
   await expect(page.locator('[data-intro-animation] span').first()).toHaveCSS('animation-name', /boot-pixel/);
   await expect(start(page)).toBeHidden();
   await expect(boot(page).getByRole('button')).toHaveCount(0);
   await page.keyboard.press('Escape');
   await expect(boot(page)).toBeVisible();
+  await expect(page.locator('html[data-vcr-playing]')).toHaveCount(0);
   expect(await playLog(page)).toEqual([]);
   expect(await page.evaluate(() => window.audioProbe.resumed)).toBe(0);
 
-  releaseOst();
+  releaseClick();
   await expect(start(page)).toBeVisible();
-  await expect(page.locator('[data-intro-progress]')).toHaveJSProperty('value', assets.length);
+  await expect(page.locator('[data-intro-progress]')).toHaveJSProperty('value', assets.length - 1);
   await expect(page.locator('[data-intro-animation]')).toBeHidden();
   await page.keyboard.press('Tab');
   await expect(start(page)).toBeFocused();
@@ -183,7 +186,14 @@ test('automatic load reports prepared assets and awaits one keyboard Start befor
   await expect(boot(page)).toBeHidden();
   await expect(page.locator('#main-content')).toBeFocused();
   await expect.poll(() => playLog(page)).toEqual([vcr]);
+  await expect(page.locator('html[data-vcr-playing]')).toHaveCount(1);
+  const overlay = await page.evaluate(() => {
+    const style = getComputedStyle(document.body, '::after');
+    return { background: style.backgroundColor, pointerEvents: style.pointerEvents };
+  });
+  expect(overlay).toEqual({ background: 'rgba(0, 0, 0, 0.5)', pointerEvents: 'none' });
   await page.evaluate((name) => window.audioProbe.end(name), vcr);
+  await expect(page.locator('html[data-vcr-playing]')).toHaveCount(0);
   await expect.poll(() => playLog(page)).toEqual([vcr, ost]);
   await page.evaluate((name) => window.audioProbe.end(name), ost);
   await theme(page).click();
@@ -191,6 +201,74 @@ test('automatic load reports prepared assets and awaits one keyboard Start befor
   expect(await page.evaluate(() => window.audioProbe.starts.every((item) => !item.loop && item.offset === 0))).toBe(true);
   expect([...requests].sort()).toEqual([...assets].sort());
 });
+
+test('the OST can still be loading after 20 seconds without blocking entry or effects', async ({ page }) => {
+  await probeAudio(page);
+  await page.clock.install();
+  const requests = captureRequests(page);
+  let releaseMusic!: () => void;
+  const heldMusic = new Promise<void>((resolve) => { releaseMusic = resolve; });
+  await page.route('**/sfx/*', async (route) => {
+    if (route.request().url().endsWith(ost)) await heldMusic;
+    await shortAudio(route);
+  });
+
+  await page.goto('/');
+  await expect(start(page)).toBeVisible();
+  await expect(boot(page).getByRole('status')).toBeEmpty();
+  await expect(page.locator('[data-intro-progress]')).toHaveJSProperty('value', assets.length - 1);
+  await expect.poll(() => [...requests].sort()).toEqual([...assets].sort());
+  expect(await playLog(page)).toEqual([]);
+  await enter(page);
+  await expect.poll(() => playLog(page)).toEqual([vcr]);
+  await page.evaluate((name) => window.audioProbe.end(name), vcr);
+  await page.clock.fastForward(20_000);
+  await theme(page).click();
+  expect(await playLog(page)).toEqual([vcr, lightsOff]);
+
+  releaseMusic();
+  await expect.poll(() => playLog(page)).toEqual([vcr, lightsOff, ost]);
+  expect(requests).toHaveLength(assets.length);
+});
+
+for (const musicFailure of ['HTTP', 'deadline'] as const) {
+  test(`an OST ${musicFailure} failure leaves interaction sounds available`, async ({ page }) => {
+    await probeAudio(page);
+    await page.clock.install();
+    let releaseMusic!: () => void;
+    const heldMusic = new Promise<void>((resolve) => { releaseMusic = resolve; });
+    const requests = captureRequests(page);
+    const musicFailures: string[] = [];
+    page.on('requestfailed', (request) => {
+      if (request.url().endsWith(ost)) musicFailures.push(request.failure()?.errorText ?? '');
+    });
+    await page.route('**/sfx/*', async (route) => {
+      if (!route.request().url().endsWith(ost)) return shortAudio(route);
+      if (musicFailure === 'HTTP') return route.fulfill({ status: 503 });
+      await heldMusic;
+      await shortAudio(route).catch(() => {});
+    });
+
+    await page.goto('/');
+    await expect(start(page)).toBeVisible();
+    await expect(boot(page).getByRole('status')).toBeEmpty();
+    await enter(page);
+    await expect.poll(() => playLog(page)).toEqual([vcr]);
+    await page.evaluate((name) => window.audioProbe.end(name), vcr);
+    if (musicFailure === 'deadline') {
+      await page.clock.fastForward(60_001);
+      await expect.poll(() => musicFailures).toEqual(['net::ERR_ABORTED']);
+    }
+    releaseMusic();
+    await expect(sound(page)).toHaveText('Sound On');
+    await theme(page).click();
+    await sound(page).click();
+    await sound(page).click();
+    await page.locator('.brand').click();
+    expect(await playLog(page)).toEqual([vcr, lightsOff, click]);
+    expect(requests).toHaveLength(assets.length);
+  });
+}
 
 test('routes theme, lamp, inspector and generic actions once, and keeps automatic changes silent', async ({ page }) => {
   await probeAudio(page);
@@ -235,7 +313,9 @@ test('mute pauses intro playback, restores SFX without requests, and persists on
   await page.goto('/');
   await enter(page);
   await expect.poll(() => playLog(page)).toEqual([vcr]);
+  await expect(page.locator('html[data-vcr-playing]')).toHaveCount(1);
   await sound(page).press('Space');
+  await expect(page.locator('html[data-vcr-playing]')).toHaveCount(0);
   await expect(sound(page)).toHaveAttribute('aria-pressed', 'false');
   await expect(sound(page)).toHaveText('Sound Off');
   await expect.poll(() => page.evaluate(() => window.audioProbe.suspended)).toBe(1);
@@ -244,6 +324,7 @@ test('mute pauses intro playback, restores SFX without requests, and persists on
   expect(await playLog(page)).toEqual([vcr]);
   await sound(page).click();
   await expect(sound(page)).toHaveText('Sound On');
+  await expect(page.locator('html[data-vcr-playing]')).toHaveCount(1);
   await theme(page).click();
   expect(await playLog(page)).toEqual([vcr, lightsOn]);
   await page.evaluate((name) => window.audioProbe.end(name), vcr);
@@ -260,6 +341,7 @@ test('mute pauses intro playback, restores SFX without requests, and persists on
   await enter(page);
   await expect(sound(page)).toHaveAttribute('aria-pressed', 'false');
   expect(await playLog(page)).toEqual([]);
+  await expect(page.locator('html[data-vcr-playing]')).toHaveCount(0);
   expect(requests).toHaveLength(assets.length * 2);
   await sound(page).click();
   await page.locator('.brand').click();
@@ -270,30 +352,30 @@ test('mute pauses intro playback, restores SFX without requests, and persists on
 for (const failure of ['HTTP', 'decode', 'deadline'] as const) {
   test(`${failure} failure allows silent Start and retries missing files only`, async ({ page }) => {
     await probeAudio(page);
-    if (failure === 'decode') await page.addInitScript((name) => { window.audioProbe.rejectDecode = name; }, ost);
+    if (failure === 'decode') await page.addInitScript((name) => { window.audioProbe.rejectDecode = name; }, closeMenu);
     await page.clock.install();
     const requests = captureRequests(page);
-    let ostAttempts = 0;
+    let shortSoundAttempts = 0;
     let releaseFailure!: () => void;
     const held = new Promise<void>((resolve) => { releaseFailure = resolve; });
 
     await page.route('**/sfx/*', async (route) => {
-      if (!route.request().url().endsWith(ost)) return shortAudio(route);
-      if (++ostAttempts !== 1) return shortAudio(route);
+      if (!route.request().url().endsWith(closeMenu)) return shortAudio(route);
+      if (++shortSoundAttempts !== 1) return shortAudio(route);
       await held;
       if (failure === 'HTTP') return route.fulfill({ status: 503 });
       await shortAudio(route).catch(() => {}); // The timeout may already have aborted this request.
     });
 
     await page.goto('/');
-    await expect(progress(page)).toHaveJSProperty('value', assets.length - 1);
+    await expect(progress(page)).toHaveJSProperty('value', assets.length - 2);
     if (failure === 'deadline') {
       await page.clock.fastForward(15_001);
       await expect(start(page)).toBeVisible();
     }
     releaseFailure();
     await expect(boot(page).getByRole('status')).toHaveText('Audio unavailable · continuing silently');
-    await expect(progress(page)).toHaveJSProperty('value', assets.length - 1);
+    await expect(progress(page)).toHaveJSProperty('value', assets.length - 2);
     await expect(page.locator('[data-intro-animation]')).toBeHidden();
     await enter(page);
     expect(await playLog(page)).toEqual([]);
@@ -303,8 +385,8 @@ for (const failure of ['HTTP', 'decode', 'deadline'] as const) {
     expect(await playLog(page)).toEqual([]);
     await theme(page).click();
     expect(await playLog(page)).toEqual([lightsOff]);
-    expect(requests.filter((name) => name === ost)).toHaveLength(2);
-    expect(requests.filter((name) => name !== ost).sort()).toEqual(assets.filter((name) => name !== ost).sort());
+    expect(requests.filter((name) => name === closeMenu)).toHaveLength(2);
+    expect(requests.filter((name) => name !== closeMenu).sort()).toEqual(assets.filter((name) => name !== closeMenu).sort());
   });
 }
 
@@ -314,7 +396,7 @@ test('cancel an enabling download and retry without late playback or stale enabl
   const held = new Promise<void>((resolve) => { releaseRetry = resolve; });
   let replies = 0;
   await page.route('**/sfx/*', async (route) => {
-    if (!route.request().url().endsWith(ost)) return shortAudio(route);
+    if (!route.request().url().endsWith(closeMenu)) return shortAudio(route);
     replies++;
     if (replies === 1) return route.fulfill({ status: 404 });
     if (replies === 2) await held;
@@ -346,6 +428,7 @@ test('autoplay rejection still allows entry', async ({ page }) => {
   await enter(page);
   await expect.poll(() => page.evaluate(() => window.audioProbe.resumed)).toBe(1);
   expect(await playLog(page)).toEqual([]);
+  await expect(page.locator('html[data-vcr-playing]')).toHaveCount(0);
   expect(errors).toEqual([]);
   await expect(page.locator('#main-content')).toBeFocused();
 });
@@ -356,15 +439,17 @@ test('native Web Audio pauses and resumes the OST in place offline', async ({ pa
   await page.goto('/');
   await expect(start(page)).toBeVisible();
   expect([...requests].sort()).toEqual([...assets].sort());
-  expect(await page.evaluate(() => [...window.audioProbe.decoded].sort())).toEqual([...assets].sort());
+  await expect.poll(() => page.evaluate(() => [...window.audioProbe.decoded].sort())).toEqual([...assets].sort());
   expect(await playLog(page)).toEqual([]);
 
   await context.setOffline(true);
   await enter(page);
   await expect.poll(() => playLog(page)).toEqual([vcr]);
+  await expect(page.locator('html[data-vcr-playing]')).toHaveCount(1);
   await theme(page).click();
   await expect.poll(() => playLog(page)).toEqual([vcr, lightsOff]);
   await expect.poll(() => playLog(page), { timeout: 12_000 }).toEqual([vcr, lightsOff, ost]);
+  await expect(page.locator('html[data-vcr-playing]')).toHaveCount(0);
   expect(await page.evaluate((name) => window.audioProbe.naturallyEnded.includes(name), vcr)).toBe(true);
   await page.locator('.brand').click();
   await expect.poll(() => playLog(page)).toEqual([vcr, lightsOff, ost, click]);
@@ -413,7 +498,7 @@ test('a full reload prepares audio again using normal HTTP caching', async ({ pa
     expect(transfers.sort()).toEqual(assets.map((name) => '/sfx/' + name).sort());
     await page.reload();
     await expect(start(page)).toBeVisible();
-    expect(await page.evaluate(() => [...window.audioProbe.decoded].sort())).toEqual([...assets].sort());
+    await expect.poll(() => page.evaluate(() => [...window.audioProbe.decoded].sort())).toEqual([...assets].sort());
     expect(transfers).toHaveLength(assets.length);
     expect(await playLog(page)).toEqual([]);
   } finally {
@@ -426,16 +511,16 @@ test.describe('touch and reduced motion', () => {
   test.use({ viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
   test('pixel loader is static, Start works by touch and both toggles fit', async ({ page }) => {
     await probeAudio(page);
-    let releaseOst!: () => void;
-    const pending = new Promise<void>((resolve) => { releaseOst = resolve; });
+    let releaseClick!: () => void;
+    const pending = new Promise<void>((resolve) => { releaseClick = resolve; });
     await page.route('**/sfx/*', async (route) => {
-      if (route.request().url().endsWith(ost)) await pending;
+      if (route.request().url().endsWith(click)) await pending;
       await shortAudio(route);
     });
     await page.goto('/');
-    await expect(progress(page)).toHaveJSProperty('value', assets.length - 1);
+    await expect(progress(page)).toHaveJSProperty('value', assets.length - 2);
     await expect(page.locator('[data-intro-animation] span').first()).toHaveCSS('animation-name', 'none');
-    releaseOst();
+    releaseClick();
     await start(page).tap();
     await expect(boot(page)).toBeHidden();
     await expect.poll(() => playLog(page)).toEqual([vcr]);

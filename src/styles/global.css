@@ -298,6 +298,14 @@ small,
   background: radial-gradient(circle at 35% 30%, var(--workspace-led-core) 0 12%, var(--workspace-led-body) 42%, var(--workspace-led-rim) 100%);
   box-shadow: inset 0 0 0 1px var(--workspace-led-rim), 0 0 4px 1px var(--workspace-led-glow);
 }
+html[data-vcr-playing] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgb(0 0 0 / 50%);
+  pointer-events: none;
+}
 .status-bar {
   --workspace-led-rim: #176b35;
   --workspace-led-body: #39ff68;

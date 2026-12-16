@@ -4,7 +4,7 @@ A professional portfolio for **Fredricko Emmory Pinso / JavanMyna**, a Computer 
 
 The workspace is an ordinary desk you can explore: laptop for projects, notebook for biography, toolbox for tools, envelope for contact, and a lamp that changes the theme.
 
-- **Version** v1.4.0
+- **Version** v1.4.2
 - **Source and release branch** [feat/mynarcos-portfolio](https://github.com/JavanMyna/Monthly-Task-Dec-2026/tree/feat/mynarcos-portfolio)
 - **Live site** [mynarcos.javanmyna.fyi](https://mynarcos.javanmyna.fyi/)
 
@@ -18,7 +18,7 @@ The workspace is an ordinary desk you can explore: laptop for projects, notebook
 
 - Six sections: Home, About, Projects, Toolbox, Timeline, Contact.
 - Inline SVG workbench with four inset supports, a red toolbox, and keyboard-accessible object controls.
-- Pixel boot screen with automatic audio preparation, one-time intro music and a persistent Sound toggle that pauses and resumes the intro in place.
+- Pixel boot screen that waits for short sound effects while music loads in the background. Upon pressing Start, an immersive, nostalgic VHS/VCR startup sequence plays: a retro physical VCR deck draws in a VHS tape labelled **mynarcOS**, accompanied by authentic CRT scanlines, curved tube vignette, horizontal VHS tracking noise sweep, and green phosphor on-screen display (OSD) synchronized with the mechanical audio cue (`insertVCR.mp3`). Once playback stabilizes, the workspace smoothly emerges and transitions into the Zelda background soundtrack. The Sound toggle pauses and resumes playback in place, while `prefers-reduced-motion` cleanly bypasses the cinematic sequence.
 - Light and dark themes shared by the lamp and header control; OS defaults, persistence, and cross-tab synchronization.
 - The Community section lists CS Society USM and GDGoC USM’s Fullstack Development Department.
 - The MytaCatalogue inspector shows its start screen and the room after entry. The second project is the team-built **GameFest TETR.IO Showdown**.

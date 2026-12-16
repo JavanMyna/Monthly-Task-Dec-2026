@@ -450,7 +450,7 @@ test.describe('public surface regression', () => {
       await expect(page.getByText('Fullstack Development Department', { exact: false })).toHaveCount(1);
       await expect(page.locator('.footer-brand [aria-hidden]')).toHaveText('<.');
       await expect(page.locator('.footer-brand svg')).toHaveCount(0);
-      await expect(page.locator('[data-version]')).toHaveText('v1.4.0');
+      await expect(page.locator('[data-version]')).toHaveText('v1.4.2');
 
       const languages = page.locator('#toolbox .skill-group').filter({
         has: page.locator('h3', { hasText: 'Languages' }),

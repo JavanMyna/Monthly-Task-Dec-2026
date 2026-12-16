@@ -1,0 +1,622 @@
+---
+// VcrStartup.astro — Nostalgic VHS insertion & CRT television startup sequence for mynarcOS v1.4.2
+---
+
+<div class="vcr-startup" data-vcr-startup aria-hidden="true">
+  <!-- CRT Screen Layer -->
+  <div class="crt-screen">
+    <!-- Fine scanline raster overlay -->
+    <div class="crt-scanlines"></div>
+
+    <!-- Vignette and CRT glass tube curvature -->
+    <div class="crt-glass"></div>
+
+    <!-- VHS Tracking Noise Artifact -->
+    <div class="vhs-tracking-noise"></div>
+
+    <!-- VCR On-Screen Display (OSD) -->
+    <div class="vcr-osd">
+      <div class="osd-top-row">
+        <span class="osd-play">PLAY <span class="osd-arrow">&#9654;</span></span>
+        <span class="osd-sp">SP</span>
+      </div>
+      <div class="osd-tracking">AUTO TRACKING</div>
+    </div>
+
+    <!-- Physical VCR Hardware and VHS Cassette Insertion (0s - 2.2s) -->
+    <div class="vcr-machine-scene">
+      <div class="vcr-chassis">
+        <!-- VCR Header with Branding and Status LEDs -->
+        <div class="vcr-header">
+          <div class="vcr-branding">
+            <span class="vcr-logo">mynarc<span>VCR</span></span>
+            <span class="vcr-hq">HQ &bull; HI-FI</span>
+          </div>
+          <div class="vcr-leds">
+            <div class="vcr-led-indicator">
+              <span class="vcr-led power-led"></span>
+              <span class="vcr-led-text">PWR</span>
+            </div>
+            <div class="vcr-led-indicator">
+              <span class="vcr-led tape-led"></span>
+              <span class="vcr-led-text">TAPE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Front-loading Cassette Slot -->
+        <div class="vcr-slot-bezel">
+          <div class="vcr-slot-bay">
+            <div class="vcr-slot-door">
+              <span class="vcr-door-label">INSERT CASSETTE</span>
+            </div>
+
+            <!-- VHS Cassette -->
+            <div class="vhs-tape">
+              <div class="vhs-label">
+                <span class="vhs-strip"></span>
+                <span class="vhs-title">mynarc<span>OS</span></span>
+                <span class="vhs-format">T-120</span>
+              </div>
+              <div class="vhs-spools">
+                <div class="vhs-window left-window">
+                  <div class="vhs-spool-hub"></div>
+                </div>
+                <div class="vhs-bridge"></div>
+                <div class="vhs-window right-window">
+                  <div class="vhs-spool-hub"></div>
+                </div>
+              </div>
+              <div class="vhs-arrow">&#9650; INSERT THIS END &#9650;</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Status Bar / VCR Feet -->
+        <div class="vcr-footer">
+          <span class="vcr-counter">CH 03 &bull; 0:00:00</span>
+          <span class="vcr-system">AUTO LOADING MECHANISM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Base state: Hidden by default when not in VCR playback */
+  .vcr-startup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 62;
+    pointer-events: none;
+    user-select: none;
+    overflow: hidden;
+  }
+
+  /* Only visible when data-vcr-playing is active on html root */
+  html[data-vcr-playing] .vcr-startup {
+    display: block;
+  }
+
+  /* CRT Screen wrapper */
+  .crt-screen {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(14, 18, 22, 0.72) 0%, rgba(6, 8, 10, 0.92) 85%);
+    animation: crt-warmup 7.24s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+
+  /* Phosphor scanlines: Authentic 240p/480i horizontal raster */
+  .crt-scanlines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0) 50%,
+      rgba(0, 0, 0, 0.45) 50%
+    );
+    background-size: 100% 4px;
+    z-index: 4;
+    opacity: 0.65;
+    animation: scanline-jitter 0.12s steps(2, end) infinite;
+  }
+
+  /* Curved CRT glass reflections and vignetting */
+  .crt-glass {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    box-shadow: inset 0 0 100px 30px rgba(0, 0, 0, 0.88),
+                inset 0 0 20px 5px rgba(0, 0, 0, 0.95);
+    background: radial-gradient(
+      circle at 50% 50%,
+      transparent 60%,
+      rgba(0, 0, 0, 0.4) 90%,
+      rgba(0, 0, 0, 0.8) 100%
+    );
+  }
+
+  /* VCR Hardware Stage Scene (Centering the deck) */
+  .vcr-machine-scene {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 2;
+    animation: vcr-scene-fade 7.24s ease-in-out forwards;
+  }
+
+  /* Physical VCR Chassis */
+  .vcr-chassis {
+    width: min(94vw, 440px);
+    background: #181517;
+    border: 3px solid #3c2a2d;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85),
+                inset 0 2px 0 rgba(255, 255, 255, 0.12),
+                inset 0 -2px 0 rgba(0, 0, 0, 0.7);
+    padding: 18px 20px 14px;
+    position: relative;
+    font-family: "Press Start 2P", monospace;
+  }
+
+  .vcr-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #2e1f22;
+  }
+
+  .vcr-branding {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .vcr-logo {
+    font-size: 11px;
+    color: #f7eee5;
+    letter-spacing: 0.5px;
+  }
+
+  .vcr-logo span {
+    color: #f07570;
+  }
+
+  .vcr-hq {
+    font-size: 7px;
+    color: #8a7169;
+    letter-spacing: 1px;
+  }
+
+  .vcr-leds {
+    display: flex;
+    gap: 12px;
+  }
+
+  .vcr-led-indicator {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .vcr-led {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .power-led {
+    background: #39ff68;
+    box-shadow: 0 0 6px #39ff68;
+  }
+
+  .tape-led {
+    background: #332224;
+    animation: tape-led-blink 7.24s steps(1, end) forwards;
+  }
+
+  .vcr-led-text {
+    font-size: 7px;
+    color: #a4777b;
+    font-family: Mono, monospace;
+  }
+
+  /* VCR Front-loading Slot */
+  .vcr-slot-bezel {
+    background: #0d0b0d;
+    border: 2px solid #2d1d20;
+    box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.9);
+    padding: 10px 12px;
+    position: relative;
+    overflow: hidden;
+    height: 96px;
+  }
+
+  .vcr-slot-bay {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .vcr-slot-door {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #1f1a1d 0%, #120e10 100%);
+    border: 1px solid #3c2a2d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    transform-origin: top center;
+    animation: vcr-door-push 7.24s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  }
+
+  .vcr-door-label {
+    font-size: 8px;
+    color: #7a6365;
+    letter-spacing: 1.5px;
+  }
+
+  /* Realistic Retro VHS Cassette */
+  .vhs-tape {
+    position: absolute;
+    width: min(86%, 320px);
+    height: 72px;
+    background: #141214;
+    border: 2px solid #3a3236;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 6px 10px;
+    animation: vhs-tape-insert 7.24s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+  }
+
+  .vhs-label {
+    background: #f4eee3;
+    border: 1px solid #c8baa9;
+    padding: 3px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 22px;
+  }
+
+  .vhs-strip {
+    width: 6px;
+    height: 100%;
+    background: #d11a1a;
+  }
+
+  .vhs-title {
+    font-size: 9px;
+    color: #1a1518;
+    letter-spacing: 0.5px;
+  }
+
+  .vhs-title span {
+    color: #d11a1a;
+  }
+
+  .vhs-format {
+    font-size: 7px;
+    color: #4a3c3e;
+    font-family: Mono, monospace;
+    font-weight: bold;
+  }
+
+  .vhs-spools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 24px;
+  }
+
+  .vhs-window {
+    width: 22px;
+    height: 22px;
+    background: rgba(30, 24, 27, 0.95);
+    border: 1px solid #4a3e42;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .vhs-spool-hub {
+    width: 10px;
+    height: 10px;
+    background: #f5efe5;
+    border-radius: 50%;
+    border: 2px solid #2a2023;
+  }
+
+  .vhs-bridge {
+    flex: 1;
+    height: 4px;
+    background: #251e22;
+    margin: 0 10px;
+  }
+
+  .vhs-arrow {
+    text-align: center;
+    font-size: 6px;
+    color: #8c7a7e;
+    letter-spacing: 1px;
+  }
+
+  .vcr-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    font-size: 7px;
+    color: #7a6365;
+    font-family: Mono, monospace;
+  }
+
+  .vcr-counter {
+    color: #39ff68;
+  }
+
+  /* VHS Tracking Noise Bar (Simulating head tracking acquisition) */
+  .vhs-tracking-noise {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 44px;
+    z-index: 6;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.12) 0px,
+      rgba(0, 0, 0, 0.6) 2px,
+      rgba(255, 255, 255, 0.22) 4px,
+      rgba(0, 0, 0, 0.5) 6px
+    );
+    filter: blur(0.5px);
+    mix-blend-mode: screen;
+    pointer-events: none;
+    opacity: 0;
+    animation: vhs-tracking-sweep 7.24s ease-out forwards;
+  }
+
+  /* VCR On-Screen Display (OSD) */
+  .vcr-osd {
+    position: absolute;
+    top: 24px;
+    left: 28px;
+    z-index: 7;
+    font-family: "Press Start 2P", monospace;
+    color: #39ff68;
+    text-shadow: 0 0 8px rgba(57, 255, 104, 0.75), 2px 2px 0 rgba(0, 0, 0, 0.85);
+    opacity: 0;
+    pointer-events: none;
+    animation: vcr-osd-show 7.24s steps(1, end) forwards;
+  }
+
+  .osd-top-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: clamp(14px, 4vw, 20px);
+    letter-spacing: 2px;
+  }
+
+  .osd-arrow {
+    display: inline-block;
+    font-size: 0.85em;
+  }
+
+  .osd-tracking {
+    margin-top: 8px;
+    font-size: clamp(9px, 2.5vw, 12px);
+    letter-spacing: 1.5px;
+    opacity: 0.9;
+    animation: osd-tracking-blink 1.2s steps(1, end) infinite;
+  }
+
+  /* ---------------- ANIMATIONS ---------------- */
+
+  /* 1. Cassette insertion timing matching insertVCR.mp3 */
+  /* 0.0s - 1.1s: Tape approaches and lines up */
+  /* 1.1s - 1.7s: Mechanical motor pulls tape inside with slight drop */
+  /* 1.7s+: Tape is fully inside the deck */
+  @keyframes vhs-tape-insert {
+    0% {
+      transform: translateY(28px) scale(1.04);
+      opacity: 0.95;
+    }
+    14% {
+      /* ~1.0s: approaching slot */
+      transform: translateY(10px) scale(1);
+      opacity: 1;
+    }
+    18% {
+      /* ~1.3s: motorized carriage grabs cassette */
+      transform: translateY(-8px) scale(0.96);
+      opacity: 1;
+    }
+    23% {
+      /* ~1.65s: dropped down onto spindles */
+      transform: translateY(2px) scale(0.92);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(2px) scale(0.92);
+      opacity: 0;
+    }
+  }
+
+  /* 2. VCR door opens when tape enters, snaps shut when swallowed */
+  @keyframes vcr-door-push {
+    0%, 10% {
+      transform: rotateX(0deg);
+    }
+    15%, 21% {
+      /* Door pushed inward into chassis */
+      transform: rotateX(65deg);
+      background: #0d0a0c;
+    }
+    24%, 100% {
+      /* Snaps closed */
+      transform: rotateX(0deg);
+    }
+  }
+
+  /* 3. TAPE status LED on VCR switches on at 1.6s when cassette loads */
+  @keyframes tape-led-blink {
+    0%, 21% {
+      background: #332224;
+      box-shadow: none;
+    }
+    22%, 100% {
+      background: #39ff68;
+      box-shadow: 0 0 6px #39ff68;
+    }
+  }
+
+  /* 4. VCR hardware scene fades out as TV CRT takes over at ~2.0s */
+  @keyframes vcr-scene-fade {
+    0%, 25% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    33% {
+      opacity: 0;
+      transform: scale(1.06);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+    }
+  }
+
+  /* 5. CRT warmup & gradual workspace revelation */
+  @keyframes crt-warmup {
+    0%, 28% {
+      /* Dark composite/raster while tape is loading & threading */
+      opacity: 0.96;
+    }
+    48% {
+      /* ~3.5s: capstan engages, tape starts scanning */
+      opacity: 0.78;
+    }
+    68% {
+      /* ~5.0s: auto-tracking settles */
+      opacity: 0.45;
+    }
+    88% {
+      /* ~6.4s: workspace clear */
+      opacity: 0.15;
+    }
+    98%, 100% {
+      /* 7.24s: complete handoff */
+      opacity: 0;
+    }
+  }
+
+  /* 6. VCR OSD appears at 3.6s (synchronized with capstan playback) */
+  @keyframes vcr-osd-show {
+    0%, 48% {
+      opacity: 0;
+    }
+    49%, 78% {
+      opacity: 1;
+    }
+    88%, 100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes osd-tracking-blink {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 0.2; }
+  }
+
+  /* 7. VHS Tracking Noise Sweep (3.6s - 5.5s) */
+  @keyframes vhs-tracking-sweep {
+    0%, 48% {
+      opacity: 0;
+      top: 85%;
+    }
+    50% {
+      opacity: 0.85;
+      top: 75%;
+    }
+    56% {
+      opacity: 0.95;
+      top: 35%;
+    }
+    64% {
+      opacity: 0.7;
+      top: 15%;
+    }
+    72% {
+      opacity: 0.35;
+      top: 82%;
+    }
+    80%, 100% {
+      opacity: 0;
+      top: 88%;
+    }
+  }
+
+  /* 8. Scanline jitter */
+  @keyframes scanline-jitter {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(1px); }
+  }
+
+  /* ---------------- ACCESSIBILITY & PREFERENCES ---------------- */
+  @media (prefers-reduced-motion: reduce) {
+    .vcr-startup {
+      display: none !important;
+    }
+  }
+
+  /* Responsiveness: on very narrow viewports */
+  @media (max-width: 380px) {
+    .vcr-chassis {
+      padding: 12px 14px 10px;
+    }
+    .vcr-slot-bezel {
+      height: 84px;
+    }
+    .vhs-tape {
+      height: 62px;
+      padding: 4px 6px;
+    }
+    .vhs-label {
+      height: 18px;
+    }
+    .vhs-title {
+      font-size: 8px;
+    }
+    .vhs-window {
+      width: 18px;
+      height: 18px;
+    }
+    .vhs-spools {
+      padding: 2px 14px;
+    }
+    .vcr-osd {
+      top: 16px;
+      left: 16px;
+    }
+  }
+</style>
