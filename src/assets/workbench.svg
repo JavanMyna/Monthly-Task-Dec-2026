@@ -29,7 +29,7 @@
       <stop offset="0" style="stop-color:var(--wb-book)"/>
       <stop offset="1" style="stop-color:var(--wb-book-2)"/>
     </linearGradient>
-    <linearGradient id="wb-tool-lid" x1="745" y1="350" x2="850" y2="405" gradientUnits="userSpaceOnUse">
+    <linearGradient id="wb-tool-lid" x1="710" y1="310" x2="810" y2="356" gradientUnits="userSpaceOnUse">
       <stop offset="0" style="stop-color:var(--wb-tool-hi)"/>
       <stop offset=".5" style="stop-color:var(--wb-tool)"/>
       <stop offset="1" style="stop-color:var(--wb-tool-2)"/>
@@ -53,6 +53,14 @@
       <stop offset=".55" style="stop-color:#fff;stop-opacity:.01"/>
       <stop offset="1" style="stop-color:#fff;stop-opacity:0"/>
     </linearGradient>
+    <!-- All posts share the tabletop's 2:1 diagonals and the same height. -->
+    <g id="wb-desk-post" stroke-width="2" stroke-linejoin="round">
+      <path d="M-18 0 0 9 V159 L-18 150Z" fill="var(--wb-leg)" stroke="var(--wb-desk-edge)"/>
+      <path d="M0 9 18 0 V150 L0 159Z" fill="var(--wb-desk-face-r)" stroke="var(--wb-desk-edge)"/>
+      <path d="M-13 8 V136" fill="none" stroke="var(--wb-leg-hi)" stroke-width="1.4" opacity=".72"/>
+      <path d="M-18 139 0 148 V159 L-18 150Z" fill="var(--wb-metal-2)" stroke="var(--wb-metal-3)"/>
+      <path d="M0 148 18 139 V150 L0 159Z" fill="var(--wb-metal-3)" stroke="var(--wb-metal-3)"/>
+    </g>
     <filter id="wb-soft" x="-40%" y="-60%" width="180%" height="220%">
       <feGaussianBlur stdDeviation="7"/>
     </filter>
@@ -71,32 +79,27 @@
     <ellipse cx="470" cy="330" rx="620" ry="440" fill="url(#wb-ambient-glow)"/>
   </g>
 
-  <g class="wb-floor">
-    <ellipse cx="500" cy="648" rx="372" ry="30" fill="var(--wb-shadow)" opacity=".55" filter="url(#wb-soft-lg)"/>
-    <ellipse cx="176" cy="650" rx="58" ry="11" fill="var(--wb-shadow)" opacity=".7" filter="url(#wb-soft)"/>
-    <ellipse cx="828" cy="650" rx="58" ry="11" fill="var(--wb-shadow)" opacity=".7" filter="url(#wb-soft)"/>
+  <g class="wb-floor" fill="var(--wb-shadow)">
+    <ellipse cx="500" cy="520" rx="343" ry="108" opacity=".31" filter="url(#wb-soft-lg)"/>
+    <g opacity=".7" filter="url(#wb-soft)">
+      <ellipse cx="200" cy="515" rx="34" ry="10"/>
+      <ellipse cx="800" cy="515" rx="34" ry="10"/>
+      <ellipse cx="500" cy="665" rx="40" ry="12"/>
+    </g>
   </g>
 
   <g class="wb-desk">
     <g class="wb-legs">
+      <!-- The tabletop occludes the rear post in this view. -->
+      <use href="#wb-desk-post" x="500" y="210"/>
       <g stroke="var(--wb-desk-edge)" stroke-width="2" stroke-linejoin="round">
-        <polygon points="112,374 140,374 140,636 112,636" fill="var(--wb-leg)"/>
-        <polygon points="140,374 152,380 152,642 140,636" fill="var(--wb-leg-hi)" fill-opacity=".55"/>
-        <polygon points="820,374 848,374 848,636 820,636" fill="var(--wb-leg)"/>
-        <polygon points="808,380 820,374 820,636 808,642" fill="var(--wb-leg-hi)" fill-opacity=".55"/>
+        <path d="M204 453 500 601 V615 L204 467Z" fill="var(--wb-desk-face-l)"/>
+        <path d="M500 601 796 453 V467 L500 615Z" fill="var(--wb-desk-face-r)"/>
+        <path d="M204 453 500 601 796 453" fill="none" stroke="var(--wb-desk-edge-hi)" stroke-width="1.4" opacity=".54"/>
       </g>
-      <g fill="none" stroke="var(--wb-desk-edge-hi)" stroke-width="1.2" opacity=".35">
-        <path d="M120 386 V630"/>
-        <path d="M828 386 V630"/>
-      </g>
-      <g stroke="var(--wb-metal-3)" stroke-width="2" stroke-linejoin="round">
-        <polygon points="108,626 144,626 144,646 108,646" fill="var(--wb-metal-deep)"/>
-        <polygon points="816,626 852,626 852,646 816,646" fill="var(--wb-metal-deep)"/>
-      </g>
-      <g fill="none" stroke="var(--wb-metal-hi)" stroke-width="1.3" opacity=".45">
-        <path d="M113 630 H139"/>
-        <path d="M821 630 H847"/>
-      </g>
+      <use href="#wb-desk-post" x="200" y="360"/>
+      <use href="#wb-desk-post" x="800" y="360"/>
+      <use href="#wb-desk-post" x="500" y="510"/>
     </g>
 
     <g class="wb-desk-faces">
@@ -246,56 +249,34 @@
     </g>
   </g>
 
-  <g transform="translate(-48 -32)">
-  <g id="scene-toolbox" class="wb-obj wb-obj--toolbox" stroke="var(--wb-stroke)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-    <polygon points="752,392 860,392 838,436 726,436" fill="var(--wb-shadow)" opacity=".45" filter="url(#wb-soft)"/>
-    <polygon points="738,384 795,412 795,443 738,415" fill="var(--wb-tool-2)" stroke="var(--wb-tool-3)"/>
-    <polygon points="795,412 852,384 852,415 795,443" fill="var(--wb-tool-3)" stroke="var(--wb-tool-3)"/>
-    <path d="M744 392 L792 416" fill="none" stroke="var(--wb-tool-hi)" stroke-width="1.4" opacity=".55"/>
-    <path d="M744 404 L792 428" fill="none" stroke="var(--wb-tool-3)" stroke-width="1.4" opacity=".8"/>
-    <polygon points="738,374.5 795,403 795,412 738,383.5" fill="var(--wb-tool-2)" stroke="var(--wb-tool-3)"/>
-    <polygon points="795,403 852,374.5 852,383.5 795,412" fill="var(--wb-tool-3)" stroke="var(--wb-tool-3)"/>
-    <polygon points="795,346 852,374.5 795,403 738,374.5" fill="url(#wb-tool-lid)" stroke="var(--wb-tool-3)"/>
-    <path d="M738 374.5 L795 403 L852 374.5" fill="none" stroke="var(--wb-tool-3)" stroke-width="2.4"/>
-    <path d="M738 383.5 L795 412 L852 383.5" fill="none" stroke="var(--wb-metal-3)" stroke-width="2"/>
-    <g fill="var(--wb-metal)" stroke="var(--wb-metal-3)" stroke-width="1.6">
-      <polygon points="795,346 806,351.5 795,357 784,351.5"/>
-      <polygon points="738,374.5 749,380 738,385.5 727,380"/>
-      <polygon points="852,374.5 863,380 852,385.5 841,380"/>
+  <g transform="translate(0 14)">
+  <g id="scene-toolbox" class="wb-obj wb-obj--toolbox" stroke="var(--wb-tool-3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M703 366 783 326 834 352 754 392Z" fill="var(--wb-shadow)" stroke="none" opacity=".56" filter="url(#wb-soft-sm)"/>
+
+    <!-- A rectangular case with a wider latching face, drawn on the desk axes. -->
+    <path d="M699 337 749 362 V389 L699 364Z" fill="var(--wb-tool-3)"/>
+    <path d="M749 362 829 322 V349 L749 389Z" fill="var(--wb-tool-2)"/>
+    <path d="M699 329 749 354 V365 L699 340Z" fill="var(--wb-tool-2)"/>
+    <path d="M749 354 829 314 V325 L749 365Z" fill="var(--wb-tool)"/>
+    <path d="M699 329 779 289 829 314 749 354Z" fill="url(#wb-tool-lid)"/>
+    <path d="M699 329 749 354 829 314" fill="none" stroke="var(--wb-tool-hi)" stroke-width="1.25" opacity=".65"/>
+    <path d="M699 340 749 365 829 325 M754 382 824 347" fill="none" opacity=".8"/>
+
+    <!-- A carry handle supported by two saddles on the lid. -->
+    <g fill="var(--wb-metal-2)" stroke="var(--wb-metal-3)" stroke-width="1.4">
+      <path d="M735 324 742 320.5 749 324 742 327.5Z"/>
+      <path d="M769 307 776 303.5 783 307 776 310.5Z"/>
     </g>
-    <g stroke="var(--wb-metal-3)" stroke-width="1.5">
-      <rect x="762" y="396" width="13" height="21" rx="3" fill="var(--wb-metal-2)"/>
-      <rect x="815" y="396" width="13" height="21" rx="3" fill="var(--wb-metal-2)"/>
-      <path d="M762 392 h13" stroke="var(--wb-metal-hi)" stroke-width="2" fill="none"/>
-      <path d="M815 392 h13" stroke="var(--wb-metal-hi)" stroke-width="2" fill="none"/>
+    <path d="M742 324 V317 Q742 314 745 312.5 L772 299 Q776 297 776 302 V307" fill="none" stroke="var(--wb-metal-3)" stroke-width="6"/>
+    <path d="M742 317 Q742 314 745 312.5 L772 299 Q775 297.5 776 301" fill="none" stroke="var(--wb-metal-hi)" stroke-width="1.5" opacity=".8"/>
+
+    <g fill="var(--wb-metal-2)" stroke="var(--wb-metal-3)" stroke-width="1.4">
+      <path d="M763 354 774 348.5 V361.5 L763 367Z"/>
+      <path d="M802 334.5 813 329 V342 L802 347.5Z"/>
     </g>
-    <g fill="var(--wb-tool-3)" stroke="none">
-      <circle cx="768.5" cy="406" r="2.2"/>
-      <circle cx="821.5" cy="406" r="2.2"/>
-    </g>
-    <g fill="none" stroke="var(--wb-metal-hi)" stroke-width="1" opacity=".5">
-      <path d="M766 399 h5"/>
-      <path d="M819 399 h5"/>
-    </g>
-    <path d="M779 363 L779 351" fill="none" stroke="var(--wb-metal-3)" stroke-width="6"/>
-    <path d="M811 379 L811 367" fill="none" stroke="var(--wb-metal-3)" stroke-width="6"/>
-    <path d="M774 351 Q779 344 790 347 L800 355 Q811 361 816 371" fill="none" stroke="var(--wb-metal-3)" stroke-width="10"/>
-    <path d="M774 351 Q779 344 790 347 L800 355 Q811 361 816 371" fill="none" stroke="var(--wb-metal-2)" stroke-width="6.5"/>
-    <path d="M776 350 Q780 346 789 349 L799 356 Q809 361 814 369" fill="none" stroke="var(--wb-metal-hi)" stroke-width="1.4" opacity=".8"/>
-    <g fill="var(--wb-metal-deep)" stroke="var(--wb-metal-3)" stroke-width="1.4">
-      <polygon points="779,363 786,366.5 779,370 772,366.5"/>
-      <polygon points="811,379 818,382.5 811,386 804,382.5"/>
-    </g>
-    <g fill="none" stroke="var(--wb-tool-hi)" stroke-width="1.2" opacity=".45">
-      <path d="M752 370 l10 5"/>
-      <path d="M812 358 l9 4"/>
-      <path d="M742 400 l8 4"/>
-    </g>
-    <g fill="var(--wb-metal-3)" stroke="none" opacity=".7">
-      <circle cx="745" cy="382" r="1.5"/>
-      <circle cx="845" cy="382" r="1.5"/>
-    </g>
+    <path d="M765 356 772 352.5 M804 336.5 811 333" fill="none" stroke="var(--wb-metal-hi)" stroke-width="1.25"/>
   </g>
+
   </g>
 
   <g id="scene-notebook" class="wb-obj wb-obj--notebook" stroke="var(--wb-stroke)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">

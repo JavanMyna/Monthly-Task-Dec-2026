@@ -29,7 +29,19 @@ export const profile = {
   ],
   award:
     "SproutCube · Bio-Inovasi 2026, KML: Platinum Award, Best Booth, and Judges’ Choice Award.",
-  involvement: "Coordinator of Technical · CS Society USM · 2026/2027",
+  involvement: [
+    {
+      detail: "Coordinator of Technical · CS Society USM · 2026/2027",
+      link: {
+        label: "Meet the society ↗",
+        href: "https://cssocietyusm.com/about/fredricko-emmory-pinso/",
+      },
+    },
+    {
+      organisation: "Google Developer Groups on Campus (GDGoC USM)",
+      detail: "Fullstack Development Department · Universiti Sains Malaysia",
+    },
+  ],
   contacts: [
     { label: "GitHub", href: "https://github.com/JavanMyna" },
     {
