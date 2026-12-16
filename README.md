@@ -1,4 +1,4 @@
-# mynarcOS
+# mynarcOS <.
 
 **A developer portfolio designed as an interactive retro workbench.**
 
@@ -112,6 +112,6 @@ Original mynarcOS software is available under the [MIT License](LICENSE). This g
 - GameFest preview: attributed editorial screenshot of the team project; no additional license grant is implied.
 - Gmail mark: adapted from [gilbarbara via SVG Repo](https://www.svgrepo.com/svg/353812/google-gmail/).
 - Fonts and other asset notices: [asset licenses](docs/asset-licenses/).
-- Background music: “Anhedonia” by JavanMyna; sound-effect redistribution rights are pending verification.
+- Background music: “Anhedonia” by JavanMyna; sound-effect redistribution rights are pending verification :p
 
-The owner-supplied LinkedIn link was not independently verified in the earlier audit. No real profile photograph is included; [portrait studies](docs/visual-alternatives/issue-03-profile/) remain separate from the website.
+No real profile photograph is included; [portrait studies](docs/visual-alternatives/issue-03-profile/) remain separate from the website.
