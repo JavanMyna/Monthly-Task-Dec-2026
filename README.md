@@ -1,112 +1,117 @@
 # mynarcOS
 
-A professional portfolio for **Fredricko Emmory Pinso / JavanMyna**, a Computer Science (Intelligent Computing) undergraduate at Universiti Sains Malaysia.
+**A developer portfolio designed as an interactive retro workbench.**
 
-The workspace is an ordinary desk you can explore: laptop for projects, notebook for biography, toolbox for tools, envelope for contact, and a lamp that changes the theme.
+Built by **Fredricko Emmory Pinso (JavanMyna)**, a Computer Science (Intelligent Computing) undergraduate at Universiti Sains Malaysia, for the CS Society USM Zynax Technical Department December 2026 monthly task.
 
-- **Version** v1.5.0
-- **Source and release branch** [feat/mynarcos-portfolio](https://github.com/JavanMyna/Monthly-Task-Dec-2026/tree/feat/mynarcos-portfolio)
-- **Live site** [mynarcos.javanmyna.fyi](https://mynarcos.javanmyna.fyi/)
+[Live website](https://mynarcos.javanmyna.fyi/) · [Source branch](https://github.com/JavanMyna/Monthly-Task-Dec-2026/tree/feat/mynarcos-portfolio) · [MIT License](LICENSE) · **v1.5.0**
 
-## The workspace
+## Preview
 
-![Workbench in dark mode on desktop](docs/screenshots/v1.3/after/desktop-dark-1440-workbench.webp)
+![Desktop workbench in dark mode (v1.3)](docs/screenshots/v1.3/after/desktop-dark-1440-workbench.webp)
 
-[Mobile workbench in light mode](docs/screenshots/v1.3/after/mobile-light-390-workbench.webp) · [Workbench before-and-after captures](docs/screenshots/v1.3/)
+[Light mode on mobile (v1.3)](docs/screenshots/v1.3/after/mobile-light-390-workbench.webp) · [Screenshot archive](docs/screenshots/)
 
-### Features
+These are historical captures of the workbench, not screenshots of every v1.5.0 control.
 
-- Six sections: Home, About, Projects, Toolbox, Timeline, Contact.
-- Inline SVG workbench with four inset supports, a red toolbox, and keyboard-accessible object controls.
-- Pixel boot screen that waits for short sound effects while music loads in the background. Upon pressing Start, an immersive, nostalgic VHS/VCR startup sequence plays: a retro physical VCR deck draws in a VHS tape labelled **mynarcOS**, accompanied by authentic CRT scanlines, curved tube vignette, horizontal VHS tracking noise sweep, and green phosphor on-screen display (OSD) synchronized with the mechanical audio cue (`insertVCR.mp3`). Once playback stabilizes, the workspace smoothly emerges and transitions into the background track “Anhedonia” by JavanMyna. The Sound toggle pauses and resumes playback in place, while `prefers-reduced-motion` cleanly bypasses the cinematic sequence.
-- Light and dark themes shared by the lamp and header control; OS defaults, persistence, and cross-tab synchronization.
-- The Community section lists CS Society USM and GDGoC USM’s Fullstack Development Department.
-- The MytaCatalogue inspector shows its start screen and the room after entry. The second project is the team-built **GameFest TETR.IO Showdown**.
-- Native project dialogs with direct repository/demo links, focus restoration, and mobile scrolling.
-- Static, readable content without JavaScript; no analytics, backend, contact form, or client framework.
-- Self-hosted fonts and responsive AVIF/WebP project previews.
-- The footer shows the `<.` text mark, release version, and Malaysian time.
+## Features
 
-Portrait exploration stays outside the website: [Option A, portrait-free](docs/visual-alternatives/issue-03-profile/option-a.html) and [Option B, identity-card mockup](docs/visual-alternatives/issue-03-profile/option-b.html). Option A is recommended for now; [issue #3](https://github.com/JavanMyna/Monthly-Task-Dec-2026/issues/3) awaits the owner’s decision. No real photograph is included.
+- Six sections: Home, About, Projects, Toolbox, Timeline and Contact.
+- An interactive isometric SVG desk: laptop, notebook, toolbox, envelope and lamp act as accessible shortcuts.
+- Pixel-art boot screen with short sound-effect loading, background music loading and a VHS/VCR startup animation.
+- Persistent light/dark themes with system preference, cross-tab synchronization and a desk lamp shortcut.
+- Compact icon-only theme and sound controls in a shared pill, with individual hover/press feedback, accessible labels and tooltips.
+- Background music (“Anhedonia” by JavanMyna), sound toggle feedback and an optional reduced-motion experience.
+- Hidden coffee cutscene with a temporary, purely cosmetic Coffee Boost.
+- Native project inspectors, responsive navigation, keyboard support and a Malaysian-time status clock.
+- Static content remains readable without JavaScript; no backend, analytics or hydrated UI framework.
 
-## Run locally
+## Featured projects
 
-Node **26.13.0** is pinned in `.node-version`.
+| Project | Description | Links |
+| --- | --- | --- |
+| MytaCatalogue | Personal interactive catalogue | [Repository](https://github.com/JavanMyna/myta-catalogue) · [Demo](https://javanmyna.fyi/) |
+| GameFest TETR.IO Showdown | Team-built tournament website | [Repository](https://github.com/GDGoC-USM/gamefest-tetrio-2026) · [Demo](https://gamefest-tetrio-2026.web.app/) |
+
+The portfolio distinguishes individual contributions from team work and includes community involvement with CS Society USM and GDGoC USM.
+
+## Tech stack
+
+Astro 7.4.14, TypeScript 6.0.3, Tailwind CSS 4.3.5, Lucide icons, SVG, HTML and CSS. Fonts: Space Grotesk, Inter, JetBrains Mono and Press Start 2P. Testing uses Playwright, axe and Lighthouse. Images are served through Astro's responsive image pipeline using optimized AVIF/WebP where applicable.
+
+## Getting started
+
+Use Node.js **26.13.0**, as pinned in `.node-version`.
 
 ```sh
+git clone --branch feat/mynarcos-portfolio https://github.com/JavanMyna/Monthly-Task-Dec-2026.git
+cd Monthly-Task-Dec-2026
 npm ci
 npm run dev
 ```
 
+Open the local URL shown in the terminal.
+
 | Command | Purpose |
 | --- | --- |
-| `npm run check` | Astro and strict TypeScript diagnostics |
-| `npm run build` | Static production output in `dist/` |
-| `npm run preview` | Preview the built site |
-| `npm test` | Focused Chromium/axe browser specs; build first |
-| `npm run test:links -- http://127.0.0.1:4321` | Bounded rendered-link audit; preview must be running |
-| `npm run test:perf -- http://127.0.0.1:4321` | One-page mobile Lighthouse audit; preview must be running |
+| `npm run check` | Astro and TypeScript diagnostics |
+| `npm run build` | Generate static output in `dist/` |
+| `npm run preview` | Preview the production build |
+| `npm test` | Browser regression tests; build first |
+| `npm run test:links -- http://127.0.0.1:4321` | Link audit against a running preview |
+| `npm run test:perf -- http://127.0.0.1:4321` | Mobile Lighthouse audit against a running preview |
 
-For browser tests, first run `npx playwright install chromium`. Test configuration starts one static preview and does not rebuild per case. [Testing evidence and limitations](docs/testing.md) records actual results, browser/environment, screenshots, and measurements; axe is not a WCAG certification.
+Install the browser once with `npx playwright install chromium`. See [testing notes](docs/testing.md) for dated results and limitations. The [coffee cutscene PR](https://github.com/JavanMyna/Monthly-Task-Dec-2026/pull/17) records 92 passing Chromium tests before v1.5.0; the [v1.5.0 PR](https://github.com/JavanMyna/Monthly-Task-Dec-2026/pull/18) records build and desktop/mobile control checks. These are prior reports, not a new full-suite run.
 
-## Stack
-
-Astro **7.4.14**, Tailwind CSS/Vite plugin **4.3.5**, TypeScript **6.0.3**, and `@lucide/astro` **1.88.0**. Verification uses Astro Check **0.9.12**, Playwright **1.65.2**, axe Playwright **4.14.1**, Lighthouse **13.7.0**, and Sharp **0.35.6**.
-
-Self-hosted Space Grotesk, Inter, JetBrains Mono, and Press Start 2P **5.3.0** provide display, body, utility, and short version accents. Exact dependencies are locked; no server adapter or hydrated application framework is required.
+## Project structure
 
 ```text
 src/
-  assets/          Original scene/social SVG and genuine project previews
-  components/      Layout, six sections, project UI, workbench
-  data/            Typed profile, navigation, projects, skills, timeline
-  layouts/         Static document and metadata
-  pages/           Single entry page
-  scripts/         Boot, audio, theme, navigation, clock, native dialogs
-  styles/          Responsive tokens and visual system
-public/            Favicon, social image, and existing audio assets
-scripts/           Link and Lighthouse audits
-tests/e2e/         Portfolio and audio browser regression specs
-docs/              Requirements, architecture, evidence, scope register
+  assets/       Scene illustrations and project previews
+  components/   Layout, sections, workbench and UI controls
+  data/         Typed portfolio content
+  layouts/      Document layout and metadata
+  pages/        Site entry point
+  scripts/      Audio, theme, navigation, coffee and dialog logic
+  styles/       Responsive visual system
+public/         Favicon, social image and audio
+tests/e2e/      Browser regression tests
+scripts/        Link and performance audits
+docs/           Assignment, screenshots, architecture and evidence
 ```
 
-## Cloudflare Pages deployment
+## Deployment
 
-The Git-integrated project **already exists**. Do not recreate it or modify hosting, DNS or environment settings for visual polish. The recipe below is historical setup guidance, not observed dashboard configuration.
+Hosted using Cloudflare Pages, with the public site at [mynarcos.javanmyna.fyi](https://mynarcos.javanmyna.fyi/). The documented production setup is:
 
-1. Sign in to Cloudflare → Workers & Pages → Create application → Continue to Pages → Import existing Git repository.
-2. Connect GitHub and authorize **only** `JavanMyna/Monthly-Task-Dec-2026`.
-3. Name the project `mynarcos-workbench` (fallback: `javanmyna-mynarcos-workbench`).
-4. Production branch: `feat/mynarcos-portfolio`; root directory: repository root; preset: Astro.
-5. Build command: `npm run build`; output directory: `dist`; build system: v3; environment: `NODE_VERSION=26.13.0`.
-6. Inspect the actual assigned HTTPS deployment on mobile and desktop, including themes, navigation, dialogs, and links.
-7. Only then set `PUBLIC_SITE_URL` to that confirmed HTTPS origin, rebuild, and verify canonical/Open Graph URLs.
-
-Without `PUBLIC_SITE_URL`, no canonical or invented absolute social URL is emitted. No adapter, functions, account IDs, or tokens belong in this repository. [Architecture and deployment runbook](docs/architecture.md) contains the complete handover.
-
-## Content and credits
-
-- Biography and early timeline use owner-published résumé/MytaCatalogue statements, not independently verified credentials. Current CS Society involvement has a [public society profile](https://cssocietyusm.com/about/fredricko-emmory-pinso/).
-- **MytaCatalogue** screenshots were taken from [the project README](https://github.com/JavanMyna/myta-catalogue/blob/main/README.md#screenshots) by JavanMyna. The historical [concept sketch notice](docs/asset-licenses/myta-catalogue.txt) is preserved.
-- **GameFest** preview: fresh unauthenticated crop of the public event hero, credited to the GameFest team. Editorial preview only; no software/asset licence grant is implied. No participant records or standalone team assets were imported. Personal contributions are separated from team work.
-- Workbench, favicon, and social illustration are original for mynarcOS. Font notices are preserved in [asset licences](docs/asset-licenses/).
-- Gmail mark adapted from [gilbarbara’s logo via SVG Repo](https://www.svgrepo.com/svg/353812/google-gmail/).
-- Redistribution rights for the sound effects are pending verification.
-- The owner-supplied LinkedIn URL is included. Its sign-in wall prevents independent public verification; email is a sourced `mailto`, not a delivery test.
-
-See [findings and source ledger](findings.md). The [original assignment](docs/official-task.md) is preserved verbatim.
-
-## Official-compliance status
-
-| Requirement | Delivery / evidence |
+| Setting | Value |
 | --- | --- |
-| Hero and CTA | Real identity, current studies, Projects and Contact anchors |
-| Biography and skills | Factual profile, education/experience/awards, evidence-backed skill groups |
-| Two projects | Description, stack, role/status, public repositories, browser-checked demos |
-| GitHub / LinkedIn / email | Correct sourced hrefs; LinkedIn independently unverified |
-| Public source and clean README | Feature branch in public target fork; local scope register |
-| Optimized images | Genuine previews through Astro’s responsive image pipeline |
-| HTTPS portfolio deployment | [Observed Pages baseline](https://mynarcos-workbench.pages.dev/); exact v1.1 deployment evidence in [testing](docs/testing.md#v11-visual-polish) |
-| Upstream submission PR | **Prepared only:** owner review required; not created |
+| Production branch | `feat/mynarcos-portfolio` |
+| Framework | Astro |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Node version | `26.13.0` |
 
-The [14-scope register](docs/project-tracking.md), [completion report](done.md), and [prepared submission](docs/submission-pr.md) preserve the original release assessment. Seven separate issues track [v1.1 Visual Polish](https://github.com/JavanMyna/Monthly-Task-Dec-2026/issues?q=is%3Aissue+milestone%3A%22v1.1+%E2%80%94+Visual+Polish%22); their current results are recorded separately, without rescoring F1–F14.
+See the [architecture and deployment runbook](docs/architecture.md) for historical setup details. Set `PUBLIC_SITE_URL` to the confirmed HTTPS origin for absolute canonical and social metadata. No server adapter or secrets are required for the static build.
+
+## Monthly task
+
+The portfolio implements the four required sections (introduction, biography and stack, two projects with repository/demo links, and contact/social links), plus persistent themes, responsive layouts and a custom domain. It intentionally uses email links rather than the optional contact form.
+
+- [Original assignment](docs/official-task.md)
+- [Project scope register](docs/project-tracking.md)
+- [Submission notes](docs/submission-pr.md)
+- [Source and credits ledger](findings.md)
+
+## Credits and license
+
+Original mynarcOS software is available under the [MIT License](LICENSE). This grant does not extend to third-party materials, upstream assignment text, fonts, external logos, project screenshots, or audio whose redistribution rights are not established. Those materials remain subject to their respective rights and notices.
+
+- Workbench, favicon and social illustration: original mynarcOS artwork.
+- MytaCatalogue previews: [project README](https://github.com/JavanMyna/myta-catalogue/blob/main/README.md#screenshots), by JavanMyna.
+- GameFest preview: attributed editorial screenshot of the team project; no additional license grant is implied.
+- Gmail mark: adapted from [gilbarbara via SVG Repo](https://www.svgrepo.com/svg/353812/google-gmail/).
+- Fonts and other asset notices: [asset licenses](docs/asset-licenses/).
+- Background music: “Anhedonia” by JavanMyna; sound-effect redistribution rights are pending verification.
+
+The owner-supplied LinkedIn link was not independently verified in the earlier audit. No real profile photograph is included; [portrait studies](docs/visual-alternatives/issue-03-profile/) remain separate from the website.
